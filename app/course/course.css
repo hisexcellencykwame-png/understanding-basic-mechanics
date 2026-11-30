@@ -74,3 +74,17 @@
 .worked-steps ol{margin:0;padding-left:21px}
 .worked-steps li{font-size:13px;line-height:1.85;color:#385b4d;padding:2px 0}
 @media(max-width:560px){.teaching-notes,.worked-steps{padding:15px}.teaching-notes p,.worked-steps li{font-size:12px}}
+
+
+/* Expanded textbook depth panels */
+.deep-learning{margin-top:18px;padding:20px;background:#fff;border:1px solid #dce7f2;border-radius:11px;box-shadow:0 5px 18px #17395f08}
+.deep-learning h3{font:800 16px Manrope,sans-serif;color:#17395f;margin:0 0 16px}
+.deep-learning h4{font:800 11px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2f6b9d;margin:16px 0 6px}
+.deep-learning>p{font-size:13px;line-height:1.9;color:#4f637a;margin:0}
+.exam-caution,.self-check{margin-top:15px;padding:13px 15px;border-radius:8px}
+.exam-caution{background:#fff7eb;border:1px solid #f2e2c6}
+.self-check{background:#eef6ff;border:1px solid #d9e8f8}
+.exam-caution b,.self-check b{font:800 11px Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.exam-caution b{color:#97681c}.self-check b{color:#245f91}
+.exam-caution p,.self-check p{font-size:13px;line-height:1.8;color:#586b80;margin:6px 0 0}
+@media(max-width:560px){.deep-learning{padding:15px}.deep-learning>p,.exam-caution p,.self-check p{font-size:12px}}
