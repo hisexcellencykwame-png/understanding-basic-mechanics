@@ -41,3 +41,4 @@
 .practice-note{margin:25px 0;display:block}
 @media(max-width:800px){.lesson-content{grid-template-columns:1fr}.lesson-sidebar{position:static;grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.course-header{padding:0 17px}.course-brand{font-size:9px}.course-intro,.lesson-intro{padding:45px 21px 30px}.course-unit-list{padding:24px 16px 50px}.course-unit{grid-template-columns:48px 1fr;padding:18px;gap:12px}.course-unit-number{font-size:26px}.lesson-content{padding:22px 15px 45px}.lesson-card,.sidebar-card{padding:19px}.lesson-sidebar{grid-template-columns:1fr}.lesson-actions{gap:15px;flex-wrap:wrap}.practice-section{padding:42px 20px}}
+.unit-open-link{display:inline-flex;margin:14px 0 2px;color:var(--blue);font-size:12px;font-weight:800}.unit-open-link:hover{text-decoration:underline}
