@@ -4,8 +4,8 @@ import Link from "next/link";
 const units = [
   { id: "unit-1", number: "01", title: "Introduction and Fundamental Concepts", topics: 5, description: "Understand mechanics, statics, units, fundamental principles and a reliable problem-solving method." },
   { id: "unit-2", number: "02", title: "Forces and Moments", topics: 14, description: "Work with force systems, vector components, resultants, moments, couples and Varignon's theorem." },
-  { id: "unit-3", number: "03", title: "Equilibrium of Particles and Rigid Bodies", topics: 1, description: "Draw free-body diagrams and apply the equations of equilibrium to particles and rigid bodies." },
-  { id: "unit-4", number: "04", title: "Structures", topics: 5, description: "Analyse trusses using the method of joints, method of sections and zero-force member rules." },
+  { id: "unit-3", number: "03", title: "Equilibrium of Particles and Rigid Bodies", topics: 5, description: "Draw free-body diagrams and apply the equations of equilibrium to particles and rigid bodies." },
+  { id: "unit-4", number: "04", title: "Structures", topics: 6, description: "Analyse trusses using the method of joints, method of sections and zero-force member rules." },
 ];
 
 export default function CoursePage() {
