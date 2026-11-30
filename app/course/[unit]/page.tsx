@@ -1,3 +1,4 @@
+import "../course.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
