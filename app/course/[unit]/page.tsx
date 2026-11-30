@@ -41,7 +41,14 @@ const workedSteps: Record<string, string[]> = {
 "Resultant of Two Forces": ["Given perpendicular forces 30 N and 40 N.", "R = √(30² + 40²).", "R = √(900 + 1600) = √2500.", "Therefore R = 50 N."],
 "Rectangular Components of a Force": ["Given F = 100 N at 30° above +x.", "Fx = F cos 30° = 100 × 0.8660 = 86.60 N.", "Fy = F sin 30° = 100 × 0.5 = 50.0 N.", "Both components are positive because the force points right and upward."],
 "Moments and Couple": ["Given F = 50 N and perpendicular distance d = 0.4 m.", "Use M = Fd.", "M = 50 × 0.4 = 20.", "Moment magnitude is 20 N·m; identify clockwise or counter-clockwise from the diagram."],
-"Solving a Simply Supported Beam": ["Given L = 6 m, P = 12 kN and a = 2 m from A.", "Take moments about A: RB × 6 − 12 × 2 = 0.", "RB = 24/6 = 4 kN upward.", "ΣFy = 0: RA + 4 − 12 = 0, so RA = 8 kN upward.", "Check: RA + RB = 8 + 4 = 12 kN, equal to the applied load."]
+"Solving a Simply Supported Beam": ["Given L = 6 m, P = 12 kN and a = 2 m from A.", "Take moments about A: RB × 6 − 12 × 2 = 0.", "RB = 24/6 = 4 kN upward.", "ΣFy = 0: RA + 4 − 12 = 0, so RA = 8 kN upward.", "Check: RA + RB = 8 + 4 = 12 kN, equal to the applied load."],
+"Resultant of Several Concurrent Forces": ["Given two forces: 6 kN to the right and 8 kN upward.", "ΣFx = +6 kN and ΣFy = +8 kN.", "R = √(6² + 8²) = √100 = 10 kN.", "θ = tan⁻¹(8/6) = 53.13° above the positive x-axis."],
+"Addition by Summing Components": ["A 100 N force acts right, 60 N acts left and 80 N acts upward.", "ΣFx = 100 − 60 = +40 N; ΣFy = +80 N.", "R = √(40² + 80²) = √8000 = 89.44 N.", "θ = tan⁻¹(80/40) = 63.43° above +x."],
+"Rectangular Components in Space": ["Given F = 3i + 4j + 12k N.", "F = √(3² + 4² + 12²).", "F = √(9 + 16 + 144) = √169.", "Therefore the magnitude is 13 N."],
+"Moment of a Force about a Point": ["A 25 N force acts vertically downward at a point 0.6 m to the right of O.", "Take counter-clockwise as positive. The force creates a clockwise moment.", "MO = −Fd = −25 × 0.6 = −15 N·m.", "The moment is 15 N·m clockwise."],
+"Moment of a Couple": ["Two equal and opposite forces of 35 N form a couple.", "The perpendicular distance between their lines of action is 0.2 m.", "Mc = Fd = 35 × 0.2 = 7.", "The couple moment magnitude is 7 N·m; use the force arrangement to state its sense."],
+"Equilibrium of a Particle": ["A ring has a 3 N force acting right and a 4 N force acting upward.", "The balancing force must be opposite to their resultant: Fx = −3 N and Fy = −4 N.", "Magnitude = √(3² + 4²) = 5 N.", "The balancing force is 5 N directed down and left, at 53.13° below the negative x-axis."],
+"Solving a Simply Supported Beam (10 m)": ["A 10 m simply supported beam carries a 20 kN point load 4 m from A.", "Take moments about A: RB × 10 − 20 × 4 = 0.", "RB = 80/10 = 8 kN upward.", "ΣFy = 0: RA + 8 − 20 = 0, so RA = 12 kN upward.", "Check moments about B: 12 × 10 − 20 × 6 = 0 kN·m."]
 };
 
 
