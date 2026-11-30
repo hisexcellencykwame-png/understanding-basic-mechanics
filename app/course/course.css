@@ -42,3 +42,25 @@
 @media(max-width:800px){.lesson-content{grid-template-columns:1fr}.lesson-sidebar{position:static;grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.course-header{padding:0 17px}.course-brand{font-size:9px}.course-intro,.lesson-intro{padding:45px 21px 30px}.course-unit-list{padding:24px 16px 50px}.course-unit{grid-template-columns:48px 1fr;padding:18px;gap:12px}.course-unit-number{font-size:26px}.lesson-content{padding:22px 15px 45px}.lesson-card,.sidebar-card{padding:19px}.lesson-sidebar{grid-template-columns:1fr}.lesson-actions{gap:15px;flex-wrap:wrap}.practice-section{padding:42px 20px}}
 .unit-open-link{display:inline-flex;margin:14px 0 2px;color:var(--blue);font-size:12px;font-weight:800}.unit-open-link:hover{text-decoration:underline}
+
+/* Responsive width safeguards */
+.course-page,.lesson-page{width:100%;max-width:100%;overflow-x:clip}
+.course-header,.course-intro,.lesson-intro,.course-unit-list,.lesson-content,.practice-section{min-width:0;max-width:100%}
+.lesson-content{width:100%;grid-template-columns:minmax(0,1fr) minmax(220px,270px)}
+.lesson-main,.lesson-card,.lesson-sidebar,.sidebar-card{min-width:0;max-width:100%}
+.lesson-card p,.sidebar-card p,.takeaway span{overflow-wrap:anywhere}
+.formula-box strong{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:900px){
+ .lesson-content{grid-template-columns:minmax(0,1fr);width:100%}
+ .lesson-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .lesson-content{padding-left:16px;padding-right:16px}
+ .lesson-sidebar{grid-template-columns:minmax(0,1fr)}
+ .lesson-card{padding:18px}
+ .lesson-card h2{font-size:19px}
+ .formula-box strong{font-size:16px}
+ .course-header{gap:12px}
+ .course-header>a:last-child{white-space:nowrap}
+ .course-unit-content h2{font-size:18px}
+}
