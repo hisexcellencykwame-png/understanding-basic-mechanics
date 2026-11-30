@@ -88,3 +88,12 @@
 .exam-caution b{color:#97681c}.self-check b{color:#245f91}
 .exam-caution p,.self-check p{font-size:13px;line-height:1.8;color:#586b80;margin:6px 0 0}
 @media(max-width:560px){.deep-learning{padding:15px}.deep-learning>p,.exam-caution p,.self-check p{font-size:12px}}
+
+
+/* Real-world engineering connections and independent application tasks */
+.engineering-connection{margin-top:17px;padding:18px 19px;background:linear-gradient(135deg,#f0f7ff,#f8fbff);border:1px solid #d9e8f7;border-radius:10px}
+.engineering-connection h3{font:800 14px Manrope,sans-serif;color:#17395f;margin:0 0 9px}
+.engineering-connection>p,.engineering-connection div p{font-size:13px;line-height:1.85;color:#52677e;margin:0}
+.engineering-connection div{margin-top:13px;padding-top:12px;border-top:1px solid #dce8f4}
+.engineering-connection div b{display:block;font:800 10px Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a2711d;margin-bottom:5px}
+@media(max-width:560px){.engineering-connection{padding:15px}.engineering-connection>p,.engineering-connection div p{font-size:12px}}
