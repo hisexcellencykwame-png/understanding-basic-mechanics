@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const units = [
   {
     number: "01",
@@ -130,6 +132,7 @@ export default function HomePage() {
                 <summary>View {unit.topics.length} topics <span>＋</span></summary>
                 <ol>{unit.topics.map((topic) => <li key={topic}>{topic}</li>)}</ol>
               </details>
+              <Link className="unit-open-link" href={`/course/unit-${Number(unit.number)}`}>Open this unit →</Link>
               <div className="unit-footer"><span>Lecture notes and learning resources</span><span className="resource-status">Being prepared</span></div>
             </article>
           ))}
