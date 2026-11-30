@@ -1,0 +1,161 @@
+const units = [
+  {
+    number: "01",
+    title: "Introduction and Fundamental Concepts",
+    topics: [
+      "What is Mechanics?",
+      "Fundamental Concepts",
+      "Fundamental Principles",
+      "System of Units",
+      "Method of Problem Solution",
+    ],
+    note: "Start with the language, principles and methods used throughout engineering statics.",
+  },
+  {
+    number: "02",
+    title: "Forces and Moments",
+    topics: [
+      "System of Forces",
+      "Resultant of Two Forces",
+      "Addition of Forces",
+      "Resultant of Several Concurrent Forces",
+      "Rectangular Components of a Force",
+      "Addition of Forces by Summing Components",
+      "Rectangular Components in Space",
+      "Directional Cosines and Unit Vector",
+      "Moments and Couple",
+      "Vector Product of Two Vectors",
+      "Moment of a Force about a Point",
+      "Varignon's Theorem",
+      "Moment of a Couple",
+      "Resolution of a Force into a Force at O and a Couple",
+    ],
+    note: "Explore force systems, vector components, resultants, moments and couples.",
+  },
+  {
+    number: "03",
+    title: "Equilibrium of Particles and Rigid Bodies",
+    topics: ["Free Body Diagrams"],
+    note: "Learn to isolate a body and show all external forces and reactions clearly.",
+  },
+  {
+    number: "04",
+    title: "Structures",
+    topics: [
+      "Trusses",
+      "Method of Joints",
+      "Method of Sections",
+      "Zero Force Members",
+      "Practice Problems 4",
+    ],
+    note: "Build a foundation for analysing simple engineering structures.",
+  },
+];
+
+export default function HomePage() {
+  return (
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#" aria-label="Understanding Basic Mechanics home">
+          <span className="brand-mark">∑</span>
+          <span>UNDERSTANDING <b>BASIC MECHANICS</b></span>
+        </a>
+        <nav>
+          <a href="#course">Course units</a>
+          <a href="#approach">Learning approach</a>
+          <a className="nav-cta" href="#course">Explore course</a>
+        </nav>
+      </header>
+
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="eyebrow">FIRST-YEAR UNIVERSITY ENGINEERING</span>
+          <h1>Understanding the Fundamentals of <em>Basic Mechanics</em></h1>
+          <p className="tagline">Build Strong Foundations. Become a Better Engineer.</p>
+          <p className="hero-description">
+            A free learning resource focused on Engineering Statics, designed to
+            help you understand the principles, follow the mathematics and solve
+            problems with confidence.
+          </p>
+          <a className="primary-button" href="#course">Explore the course <span>→</span></a>
+          <div className="hero-note"><span className="live-dot" /> Free learning materials · No student account required</div>
+        </div>
+        <div className="hero-visual" aria-label="Engineering statics illustration">
+          <div className="diagram-card">
+            <div className="diagram-top"><span /><span /><span /> <b>STATICS / 01</b></div>
+            <svg viewBox="0 0 520 330" role="img" aria-label="Beam with downward load and support reactions">
+              <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#e5a92c" /></marker>
+                <marker id="blueArrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#2d68b2" /></marker>
+              </defs>
+              <line x1="70" y1="185" x2="450" y2="185" stroke="#153b70" strokeWidth="9" strokeLinecap="round" />
+              <path d="M90 196 L65 230 L115 230 Z" fill="#dce9f8" stroke="#2d68b2" strokeWidth="3"/>
+              <path d="M430 196 L405 230 L455 230 Z" fill="#dce9f8" stroke="#2d68b2" strokeWidth="3"/>
+              <line x1="260" y1="55" x2="260" y2="157" stroke="#e5a92c" strokeWidth="4" markerEnd="url(#arrow)"/>
+              <text x="276" y="75" fill="#9b6a10" fontSize="17" fontWeight="700">F</text>
+              <line x1="90" y1="278" x2="90" y2="210" stroke="#2d68b2" strokeWidth="4" markerEnd="url(#blueArrow)"/>
+              <line x1="430" y1="278" x2="430" y2="210" stroke="#2d68b2" strokeWidth="4" markerEnd="url(#blueArrow)"/>
+              <text x="102" y="270" fill="#2d68b2" fontSize="15" fontWeight="700">R₁</text>
+              <text x="442" y="270" fill="#2d68b2" fontSize="15" fontWeight="700">R₂</text>
+              <text x="235" y="215" fill="#64748b" fontSize="13">BEAM</text>
+              <line x1="90" y1="250" x2="430" y2="250" stroke="#9aaec6" strokeWidth="1.5" strokeDasharray="5 5"/>
+              <text x="240" y="275" fill="#64748b" fontSize="12">L</text>
+            </svg>
+            <div className="diagram-caption"><span>FREE-BODY DIAGRAM</span><span>ΣF = 0 · ΣM = 0</span></div>
+          </div>
+          <div className="floating-chip chip-one">Force systems</div>
+          <div className="floating-chip chip-two">Equilibrium</div>
+        </div>
+      </section>
+
+      <section className="stats-strip" aria-label="Course highlights">
+        <div><strong>04</strong><span>Core course units</span></div>
+        <div><strong>100%</strong><span>Free to access</span></div>
+        <div><strong>01</strong><span>Clear learning goal</span></div>
+        <div><strong>∞</strong><span>Room to keep learning</span></div>
+      </section>
+
+      <section className="section course-section" id="course">
+        <div className="section-heading">
+          <div><span className="eyebrow">YOUR LEARNING PATH</span><h2>Explore the course units</h2></div>
+          <p>Follow the course in order. Each unit will be supported with expanded explanations, diagrams, worked examples and practice.</p>
+        </div>
+        <div className="unit-grid">
+          {units.map((unit) => (
+            <article className="unit-card" key={unit.number}>
+              <div className="unit-card-top"><span className="unit-number">{unit.number}</span><span className="unit-label">UNIT {unit.number}</span></div>
+              <h3>{unit.title}</h3>
+              <p>{unit.note}</p>
+              <details>
+                <summary>View {unit.topics.length} topics <span>＋</span></summary>
+                <ol>{unit.topics.map((topic) => <li key={topic}>{topic}</li>)}</ol>
+              </details>
+              <div className="unit-footer"><span>Lecture notes and learning resources</span><span className="resource-status">Being prepared</span></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="learning-section" id="approach">
+        <div className="section-heading">
+          <div><span className="eyebrow">HOW WE WILL LEARN</span><h2>Understand the ideas. Master the method.</h2></div>
+          <p>Our materials will follow your course outline and add clear explanations to make each concept easier to study.</p>
+        </div>
+        <div className="feature-grid">
+          <article><span className="feature-icon">▤</span><h3>Readable PDF notes</h3><p>Read lecture notes on the website and download them for offline revision.</p></article>
+          <article><span className="feature-icon">∑</span><h3>Worked calculations</h3><p>Follow the equations, symbols, units and solution steps in detail.</p></article>
+          <article><span className="feature-icon">◇</span><h3>Engineering diagrams</h3><p>Use clear diagrams to understand forces, supports and structures.</p></article>
+          <article><span className="feature-icon">✓</span><h3>Practice and assessment</h3><p>Assignments and automatically marked quizzes will help test understanding.</p></article>
+        </div>
+      </section>
+
+      <section className="closing-cta">
+        <span className="eyebrow">START WITH THE FUNDAMENTALS</span>
+        <h2>Build strong foundations.<br /><em>Become a better engineer.</em></h2>
+        <a className="light-button" href="#course">Start exploring the units <span>→</span></a>
+      </section>
+
+      <footer><span>Understanding the Fundamentals of Basic Mechanics</span><span>Engineering Statics · Free educational resource</span></footer>
+    </main>
+  );
+}
