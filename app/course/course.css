@@ -64,3 +64,13 @@
  .course-header>a:last-child{white-space:nowrap}
  .course-unit-content h2{font-size:18px}
 }
+
+/* Rich textbook lesson sections */
+.teaching-notes{margin-top:18px;padding:18px 19px;background:#f8fafc;border:1px solid #e7edf4;border-radius:10px}
+.teaching-notes h3,.worked-steps h3{font:800 14px Manrope,sans-serif;color:#17395f;margin:0 0 12px}
+.teaching-notes p{font-size:13px;line-height:1.85;color:#52667d;margin:0 0 10px}
+.teaching-notes p:last-child{margin-bottom:0}
+.worked-steps{margin-top:16px;padding:18px 19px;background:#f0f7f4;border:1px solid #d8ece2;border-radius:10px}
+.worked-steps ol{margin:0;padding-left:21px}
+.worked-steps li{font-size:13px;line-height:1.85;color:#385b4d;padding:2px 0}
+@media(max-width:560px){.teaching-notes,.worked-steps{padding:15px}.teaching-notes p,.worked-steps li{font-size:12px}}
