@@ -37,7 +37,20 @@ const units = [
   {
     number: "03",
     title: "Equilibrium of Particles and Rigid Bodies",
-    topics: ["Free Body Diagrams"],
+    topics: [
+      "Introduction to Equilibrium and Conditions for Equilibrium",
+      "Free-Body Diagrams: Isolation and External Forces",
+      "Equilibrium of a Particle in 2D",
+      "Equilibrium of a Particle in 3D",
+      "Equilibrium of a Rigid Body in 2D",
+      "Equilibrium of a Rigid Body in 3D",
+      "Types of Supports and Reaction Components",
+      "Solving Support Reactions for Beams",
+      "Distributed Loads and Equivalent Resultants",
+      "Simply Supported Beams with Multiple Loads",
+      "Frames, Machines and Connected Rigid Bodies",
+      "Static Determinacy, Stability and Equilibrium Checks",
+    ],
     note: "Learn to isolate a body and show all external forces and reactions clearly.",
   },
   {
