@@ -163,7 +163,7 @@ export default function HomePage() {
                 <ol>{unit.topics.map((topic) => <li key={topic}>{topic}</li>)}</ol>
               </details>
               <Link className="unit-open-link" href={`/course/unit-${Number(unit.number)}`}>Open this unit →</Link>
-              <div className="unit-footer"><span>Lecture notes and learning resources</span><span className="resource-status">Being prepared</span></div>
+              <div className="unit-footer"><span>Lecture notes and learning resources</span><span className="resource-status">Available</span></div>
             </article>
           ))}
         </div>
@@ -196,10 +196,10 @@ export default function HomePage() {
           <p>Our materials will follow your course outline and add clear explanations to make each concept easier to study.</p>
         </div>
         <div className="feature-grid">
-          <article><span className="feature-icon">▤</span><h3>Readable PDF notes</h3><p>Read lecture notes on the website and download them for offline revision.</p></article>
+          <article><span className="feature-icon">▤</span><h3>Structured lesson notes</h3><p>Study the course topics in sequence with explanations, key relations and practical engineering context.</p></article>
           <article><span className="feature-icon">∑</span><h3>Worked calculations</h3><p>Follow the equations, symbols, units and solution steps in detail.</p></article>
           <article><span className="feature-icon">◇</span><h3>Engineering diagrams</h3><p>Use clear diagrams to understand forces, supports and structures.</p></article>
-          <article><span className="feature-icon">✓</span><h3>Practice and assessment</h3><p>Assignments and automatically marked quizzes will help test understanding.</p></article>
+          <article><span className="feature-icon">✓</span><h3>Unit practice questions</h3><p>Attempt the practice questions at the end of each unit and use the worked examples to check your method.</p></article>
         </div>
       </section>
 
