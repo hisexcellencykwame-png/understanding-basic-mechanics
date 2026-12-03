@@ -300,13 +300,13 @@ export default function April2023PastPaperPage() {
           <p>First calculate the cable force components:</p>
           <div className="equation-box">
             <p>F<sub>AC</sub> = 61.54i + 46.15j − 46.15k kN</p>
-            <p>F<sub>BD</sub> = −23.08i + 7.69j − 61.54k N</p>
+            <p>F<sub>BD</sub> = −23.08i + 7.69j − 61.54k kN</p>
             <p>Applied force = −40j kN; weight = −19.62k kN</p>
           </div>
           <div className="equation-box">
-            <p>ΣFₓ = 0: Oₓ + 53.33 − 20.00 = 0 → <b>Oₓ = −38.46 kN</b></p>
-            <p>ΣFᵧ = 0: Oᵧ + 40.00 + 10.00 − 40 = 0 → <b>Oᵧ = −13.85 kN</b></p>
-            <p>ΣFz = 0: Oᶻ − 40.00 − 80.00 − 19.62 = 0 → <b>Oᶻ = 127.31 kN</b></p>
+            <p>ΣFₓ = 0: Oₓ + 61.54 − 23.08 = 0 → <b>Oₓ = −38.46 kN</b></p>
+            <p>ΣFᵧ = 0: Oᵧ + 46.15 + 7.69 − 40.00 = 0 → <b>Oᵧ = −13.85 kN</b></p>
+            <p>ΣFz = 0: Oᶻ − 46.15 − 61.54 − 19.62 = 0 → <b>Oᶻ = 127.31 kN</b></p>
           </div>
           <div className="answer-line"><b>Final answers:</b> T<sub>AC</sub> = 89.71 kN; T<sub>BD</sub> = 66.17 kN; O<sub>x</sub> = −38.46 kN; O<sub>y</sub> = −13.85 kN; O<sub>z</sub> = 127.31 kN.</div>
           <p className="teaching-tip"><b>Why position vectors matter:</b> The direction of each cable is determined by subtracting the coordinates of its start point from its end point. Divide by the cable length to obtain a unit vector, then multiply by the tension. This is the central 3D-force method used in this examination question.</p>
