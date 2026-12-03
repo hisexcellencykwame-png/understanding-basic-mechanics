@@ -55,7 +55,7 @@
 .pastpaper-links .secondary-button{border-color:#cbded2;color:#286b60;background:#fffefa}
 .solution-intro,.problem-section,.revision-checklist{color:#213b36}
 .problem-section{border-top-color:#dce7df}
-.section-kicker{color:#b66d43}
+.section-kicker{color:#965331}
 .source-reference,.figure-caption{color:#71847b!important}
 .important-note{border-left-color:#c87945;background:#fffefa;color:#526b62}
 .exam-figure,.solution-block,.revision-grid article{background:#fffefa;border-color:#dce7df;box-shadow:0 8px 25px rgba(24,63,58,.045)}
@@ -67,3 +67,8 @@
 .teaching-tip{background:#fcf2eb;border-left-color:#c87945;color:#79543f!important}
 .pastpaper-footer{border-top-color:#dce7df;color:#63786e}
 .pastpaper-footer a{color:#347a70}
+
+
+/* Keep section navigation available on narrow screens */
+@media(max-width:600px){.pastpaper-page .site-header nav a:not(.nav-cta){display:inline-flex}}
+.pastpaper-page a:focus-visible,.pastpaper-page summary:focus-visible{outline:3px solid #347a70;outline-offset:3px;border-radius:3px}
