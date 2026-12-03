@@ -567,6 +567,144 @@ Object.assign(workedSteps, {
 });
 
 
+
+Object.assign(workedSteps, {
+  "What is Mechanics?": [
+    "A loaded sign is held stationary by brackets. First identify the object being studied: the sign is the body.",
+    "Because the sign has dimensions and its weight acts at a particular location, model it as a rigid body rather than a particle.",
+    "A trolley moving in a straight line at constant velocity has zero acceleration and may also be analysed using equilibrium principles, provided its net force is zero.",
+    "A trolley speeding up has non-zero acceleration, so use dynamics and ΣF = ma rather than static equilibrium."
+  ],
+  "Fundamental Principles": [
+    "A 5 kg trolley accelerates at 2 m/s² on a smooth horizontal track.",
+    "Newton's second law gives the resultant force: ΣF = ma.",
+    "ΣF = 5 × 2 = 10 kg·m/s² = 10 N.",
+    "The resultant force is 10 N in the direction of the acceleration. If the trolley instead moved at constant velocity, its acceleration and resultant force would be zero."
+  ],
+  "System of Forces": [
+    "Three cables meet at one small ring. Their lines of action all pass through the ring, so the forces form a concurrent system.",
+    "If the three forces lie in one plane, the system is coplanar and concurrent.",
+    "If forces act at different points on a beam and their lines of action do not meet at one common point, the beam experiences a non-concurrent force system.",
+    "Classify a force system from its actual lines of action and plane, not simply from how close the arrows appear in a sketch."
+  ],
+  "Addition of Forces": [
+    "A 5 N force acts in the positive x direction and a 12 N force acts in the positive y direction.",
+    "The forces are perpendicular, so draw them head-to-tail to form a right-angled vector triangle.",
+    "The resultant magnitude is R = √(5² + 12²) = √169 = 13 N.",
+    "Its direction from +x is θ = tan⁻¹(12/5) = 67.38° counter-clockwise.",
+    "The same resultant is obtained using the parallelogram law or by adding the Cartesian components."
+  ],
+  "Vector Product of Two Vectors": [
+    "Let A = 2i + j and B = 3j + 4k. The vectors are A = (2,1,0) and B = (0,3,4).",
+    "Use A × B = (AyBz − AzBy)i + (AzBx − AxBz)j + (AxBy − AyBx)k.",
+    "The i-component is 1(4) − 0(3) = 4; the j-component is 0(0) − 2(4) = −8.",
+    "The k-component is 2(3) − 1(0) = 6.",
+    "Therefore A × B = 4i − 8j + 6k. Reversing the order gives B × A = −4i + 8j − 6k."
+  ],
+  "Varignon's Theorem": [
+    "A force F = 30i + 40j N acts at a point with position vector r = 2i + 1j m from O.",
+    "The direct moment is M_O = r × F. In the xy-plane, M_O = xFy − yFx.",
+    "M_O = 2(40) − 1(30) = 50 N·m, positive counter-clockwise.",
+    "Resolve the force into components: the 40 N vertical component creates +80 N·m, while the 30 N horizontal component creates −30 N·m.",
+    "The sum is +80 − 30 = +50 N·m, equal to the direct moment. This demonstrates Varignon's theorem."
+  ],
+  "Equivalent Force-Couple System": [
+    "A 100 N force acts vertically downward at P, which is 3 m to the right of reference point O.",
+    "The equivalent force at O remains the same: F = −100j N.",
+    "Add a couple equal to the original force's moment about O: M_O = (3i) × (−100j) = −300k N·m.",
+    "The equivalent system at O is therefore a downward 100 N force together with a 300 N·m clockwise couple.",
+    "The added couple preserves the original force's external effect on the rigid body; moving the force without that couple would change the loading."
+  ],
+  "Introduction to Equilibrium and the Conditions for Equilibrium": [
+    "A 4 m simply supported beam carries a 10 kN downward point load at its midpoint. The pin and roller reactions are vertical in this example.",
+    "Take moments about A: ΣM_A = 0 gives R_B(4) − 10(2) = 0, so R_B = 5 kN upward.",
+    "Vertical force balance gives ΣF_y = 0: R_A + 5 − 10 = 0, so R_A = 5 kN upward.",
+    "Horizontal force balance is zero because there are no horizontal loads or reactions: ΣF_x = 0.",
+    "The reactions also balance the moment: 5(4) − 10(2) = 0 kN·m. Both resultant force and resultant moment are zero."
+  ],
+  "Free-Body Diagrams: Isolation and External Forces": [
+    "Choose the crate as the isolated body. Do not include the floor or the person pulling the rope in the crate's FBD.",
+    "Replace the floor contact by the normal reaction N upward and friction F_f along the floor.",
+    "Show the crate's weight W = mg vertically downward through its centre of gravity.",
+    "Show the rope tension T along the rope, directed away from the crate toward the pulling point. If the rope is inclined, mark its angle and resolve it only when writing the equations.",
+    "The diagram now contains the external actions on the crate. Do not add the equal-and-opposite reaction forces that the crate applies to the floor or rope."
+  ],
+  "Equilibrium of a Rigid Body in Two Dimensions": [
+    "A 4 m horizontal beam is supported by a pin at A and a roller at B. A 10 kN downward load acts at the midpoint.",
+    "Take moments about A: R_B(4) − 10(2) = 0.",
+    "R_B = 20/4 = 5 kN upward.",
+    "Vertical balance gives R_A + 5 − 10 = 0, so R_A = 5 kN upward. Horizontal balance gives A_x = 0.",
+    "Check: ΣF_y = 5 + 5 − 10 = 0 and ΣM_A = 5(4) − 10(2) = 0."
+  ],
+  "Frames, Machines and Connected Rigid Bodies": [
+    "Two frame members AC and BC are connected by an ideal pin at C. Suppose the force exerted by member BC on member AC at C is 6i + 4j kN.",
+    "When AC is isolated, draw the pin force at C as +6i + 4j kN.",
+    "When BC is isolated, Newton's third law requires the force at C to be the opposite vector: −6i − 4j kN.",
+    "The two forces belong on two different free-body diagrams. They must not both be included on the FBD of the complete two-member assembly because they are internal to that assembly.",
+    "Use the complete-assembly FBD for external support reactions, then member FBDs to determine internal pin forces."
+  ],
+  "Static Determinacy, Stability and Equilibrium Checks": [
+    "Consider a simple plane truss with j = 5 joints, m = 7 members and r = 3 external reaction components.",
+    "Calculate m + r = 7 + 3 = 10.",
+    "Calculate 2j = 2(5) = 10. The count m + r = 2j is satisfied.",
+    "This only passes the simple-truss counting test. Inspect the member arrangement for a mechanism and check that the supports restrain the necessary motions.",
+    "Finally, verify the whole-truss sums ΣF_x = 0, ΣF_y = 0 and ΣM = 0."
+  ],
+  "Idealisation and Assumptions of a Plane Truss": [
+    "First consider a straight member AB joined by ideal pins at A and B, with forces applied only at those two joints. The member can be modelled as a two-force member, so the end forces are equal, opposite and collinear with AB.",
+    "The ideal truss model therefore represents the member by one axial force: tension if pulled, compression if pushed.",
+    "Now imagine placing a 10 kN load halfway along AB rather than at a joint. That load acts between the pins and may cause bending as well as axial force.",
+    "The simple two-force-member assumption is no longer sufficient for that loading; the member must be analysed using an appropriate beam or frame model, or the load must be transferred to the joints by a justified model."
+  ],
+  "Joints, Members, Supports and Truss Geometry": [
+    "A diagonal member rises 3 m vertically while running 4 m horizontally between two joints.",
+    "Its length is L = √(3² + 4²) = 5 m.",
+    "Its angle above the horizontal is θ = tan⁻¹(3/4) = 36.87°.",
+    "If the member force is 10 kN tension, its components at the joint along the member direction have magnitudes Fx = 10(4/5) = 8.00 kN and Fy = 10(3/5) = 6.00 kN.",
+    "Choose the component signs from the direction of the assumed member-force arrow on the joint FBD."
+  ],
+  "Tension and Compression in Truss Members": [
+    "At joint A, assume the unknown force in member AB is tensile and draw its arrow away from the joint.",
+    "Suppose the equilibrium calculation gives F_AB = −12 kN.",
+    "The negative sign means the actual force is opposite the assumed tensile arrow.",
+    "Report the physical result as a member force of 12 kN in compression; do not describe the force magnitude as negative."
+  ],
+  "Method of Joints: Procedure and Equations": [
+    "A joint C carries a 5 kN downward load and is connected to a horizontal member and a diagonal member at 30° above the horizontal.",
+    "Draw the joint FBD and assume both unknown member forces are tensile, with arrows away from C.",
+    "Vertical equilibrium: ΣF_y = 0 gives F_d sin30° − 5 = 0, so F_d = 10 kN.",
+    "Horizontal equilibrium: ΣF_x = 0 gives F_h + 10cos30° = 0, so F_h = −8.66 kN.",
+    "The diagonal is 10 kN tension. The negative horizontal result means the horizontal member is 8.66 kN compression under the assumed tension-positive convention."
+  ],
+  "Zero-Force Members": [
+    "Rule 1: At an unloaded joint with only two non-collinear members and no support reaction, there is no external force to balance either direction.",
+    "The two member forces must therefore each be zero: F_1 = 0 and F_2 = 0.",
+    "Rule 2: At an unloaded joint with three members, where two members are collinear, the components perpendicular to the collinear pair can only be balanced by the third member.",
+    "That third, non-collinear member is therefore a zero-force member for this loading case.",
+    "Check the conditions before using either rule. If an external load or support reaction acts at the joint, the simple inspection rule may not apply."
+  ],
+  "Method of Sections: Cutting a Truss": [
+    "Make a cut through three truss members and isolate the side whose external loads and reactions are known. Let the lines of action of two cut-member forces intersect at moment centre O.",
+    "The third cut member is horizontal and acts 2 m above O. Assume its tensile force arrow on the isolated section points to the right.",
+    "The known external forces on this chosen section create a resultant counter-clockwise moment of +12 kN·m about O.",
+    "The assumed rightward tensile force above O creates a clockwise moment of −2F kN·m. Therefore ΣM_O = 0 gives 12 − 2F = 0.",
+    "F = 6 kN. The positive value agrees with the assumed tensile arrow, so the cut member is in 6 kN tension."
+  ],
+  "Choosing Between the Method of Joints and Sections": [
+    "Suppose an exam question asks for the force in every member of a small plane truss. The method of joints is systematic because the solution can progress from one joint to the next.",
+    "Suppose instead a large truss contains 30 members and the question asks only for one central chord force. A section cut through that member and at most two other unknown members may avoid solving the entire truss.",
+    "In either case, calculate the whole-truss support reactions first.",
+    "Choose the isolated joint or cut that leaves the fewest unknowns and the simplest moment arms."
+  ],
+  "Complete Truss Analysis and Engineering Applications": [
+    "Model the structure: identify whether the truss is planar, pin-jointed and suitable for the ideal assumptions.",
+    "Draw the whole-truss FBD and calculate all external support reactions using ΣF_x = 0, ΣF_y = 0 and ΣM = 0.",
+    "Inspect unloaded joints for zero-force members, then choose the method of joints, sections or a combination based on the member forces requested.",
+    "Record every solved member force with its member label, magnitude, unit and state (tension or compression).",
+    "Check a selection of joint equations and the global force and moment sums. The final report should make the load path and assumptions clear."
+  ]
+});
+
 type DiagramDetail = { kind: string; title: string; caption: string };
 const lessonDiagrams: Record<string, DiagramDetail> = {
   "What is Mechanics?": { kind: "model-comparison", title: "Choosing a mechanics model", caption: "A particle model ignores size and rotation; a rigid-body model keeps dimensions and turning effects in the analysis." },
