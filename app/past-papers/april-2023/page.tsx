@@ -3,7 +3,7 @@ import "./past-paper.css";
 
 function FigureOneA() {
   return (
-    <svg viewBox="0 0 720 390" role="img" aria-label="Two-dimensional concurrent forces F1, F2 and F3 resolved on x and y axes">
+    <svg viewBox="0 0 720 390" role="img" aria-label="Three concurrent forces: F1 points down and right along a 3-4-5 triangle, F2 is 30 degrees left of negative y, and F3 is 45 degrees left of positive y">
       <defs>
         <marker id="f1a-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#176b87"/></marker>
         <marker id="f1a-axis" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#314b66"/></marker>
@@ -11,21 +11,14 @@ function FigureOneA() {
       <g stroke="#314b66" strokeWidth="2" fill="none"><path d="M80 190 H650" markerEnd="url(#f1a-axis)"/><path d="M360 350 V24" markerEnd="url(#f1a-axis)"/></g>
       <g fill="#314b66" fontSize="19" fontWeight="700"><text x="662" y="196">+x</text><text x="372" y="27">+y</text><text x="370" y="211">O</text></g>
       <g stroke="#176b87" strokeWidth="5" fill="none" strokeLinecap="round" markerEnd="url(#f1a-arrow)">
-        <path d="M360 190 L560 340"/>
-        <path d="M360 190 L230 360"/>
-        <path d="M360 190 L155 35"/>
+        <path d="M360 190 L560 340"/><path d="M360 190 L262 360"/><path d="M360 190 L205 35"/>
       </g>
-      <g fill="#14566e" fontSize="18" fontWeight="700">
-        <text x="550" y="365">F₁ = 850 N</text>
-        <text x="92" y="368">F₂ = 625 N</text>
-        <text x="48" y="35">F₃ = 750 N</text>
+      <g fill="#14566e" fontSize="18" fontWeight="700"><text x="550" y="365">F₁ = 850 N</text><text x="92" y="368">F₂ = 625 N</text><text x="48" y="35">F₃ = 750 N</text></g>
+      <g stroke="#b17a21" strokeWidth="2.5" fill="none" strokeDasharray="6 5">
+        <path d="M360 190 L560 340 M360 190 L560 190 M560 190 L560 340"/>
+        <path d="M360 190 L262 190 L262 360"/><path d="M360 190 L360 35 L205 35"/>
       </g>
-      <g stroke="#b17a21" strokeWidth="2.5" fill="none">
-        <path d="M360 190 L520 310 M360 190 L520 190 M520 190 L520 310" strokeDasharray="6 5"/>
-        <path d="M360 190 L310 190 L310 240" strokeDasharray="5 5"/>
-        <path d="M360 190 L360 70 L240 70" strokeDasharray="5 5"/>
-      </g>
-      <g fill="#916313" fontSize="16" fontWeight="700"><text x="493" y="212">4</text><text x="533" y="255">3</text><text x="535" y="302">5</text><text x="302" y="220">30°</text><text x="275" y="88">45°</text></g>
+      <g fill="#916313" fontSize="16" fontWeight="700"><text x="488" y="211">4</text><text x="573" y="265">3</text><text x="565" y="326">5</text><text x="287" y="244">30°</text><text x="292" y="73">45°</text></g>
       <g fill="#61758a" fontSize="14"><text x="430" y="160">3–4–5 direction triangle</text><text x="400" y="44">F₃ is 45° left of +y</text><text x="390" y="375">F₂ is 30° left of −y</text></g>
     </svg>
   );
@@ -82,81 +75,32 @@ function FigureTwo() {
 
 function FigureThree() {
   return (
-    <svg viewBox="0 0 720 440" role="img" aria-label="Free-body diagram of an eight metre pole with weight at its midpoint, three ball-and-socket reactions at O, two cable tensions, and a 40 kilonewton horizontal force at five metres; anchor coordinates C equals 4, 3, 0 and D equals minus 2, 1, 0">
+    <svg viewBox="0 0 720 440" role="img" aria-label="Free-body diagram of an eight metre vertical pole. A is at 3 metres, the 40 kilonewton load acts at 5 metres, B is at 8 metres; cable anchors are C at 4,3,0 metres and D at minus 3,1,0 metres. The pole has a 19.62 kilonewton weight and three ball-and-socket reactions at O.">
       <defs>
         <marker id="p3-axis" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#314b66"/></marker>
         <marker id="p3-load" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker>
         <marker id="p3-cable" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#176b87"/></marker>
         <marker id="p3-reaction" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#2d68b2"/></marker>
       </defs>
-      <g stroke="#314b66" strokeWidth="1.8" fill="none">
-        <path d="M250 330 L105 405" markerEnd="url(#p3-axis)"/>
-        <path d="M250 330 H625" markerEnd="url(#p3-axis)"/>
-        <path d="M250 330 V38" markerEnd="url(#p3-axis)"/>
-      </g>
-      <g fill="#314b66" fontSize="16" fontWeight="700">
-        <text x="86" y="420">+x</text><text x="632" y="336">+y</text><text x="262" y="39">+z</text>
-        <text x="232" y="354">O</text>
-      </g>
-
+      <g stroke="#314b66" strokeWidth="1.8" fill="none"><path d="M250 330 L105 405" markerEnd="url(#p3-axis)"/><path d="M250 330 H625" markerEnd="url(#p3-axis)"/><path d="M250 330 V38" markerEnd="url(#p3-axis)"/></g>
+      <g fill="#314b66" fontSize="16" fontWeight="700"><text x="86" y="420">+x</text><text x="632" y="336">+y</text><text x="262" y="39">+z</text><text x="232" y="354">O</text></g>
       <path d="M250 330 V54" stroke="#254d75" strokeWidth="15" strokeLinecap="round"/>
-      <path d="M250 222 L212 406" stroke="#176b87" strokeWidth="4.5" fill="none" markerEnd="url(#p3-cable)"/>
-      <path d="M250 54 L364 292" stroke="#176b87" strokeWidth="4.5" fill="none" markerEnd="url(#p3-cable)"/>
-
-      <g fill="#254d75" fontSize="16" fontWeight="700">
-        <text x="265" y="226">A (0,0,3)</text>
-        <text x="265" y="51">B (0,0,8)</text>
-        <text x="163" y="427">C (4,3,0)</text>
-        <text x="375" y="294">D (−2,1,0)</text>
-      </g>
-      <g fill="#176b87" fontSize="14" fontWeight="700">
-        <text x="154" y="315">T_AC</text>
-        <text x="319" y="151">T_BD</text>
-      </g>
-
-      <g stroke="#b54b3b" strokeWidth="3.5" fill="none" markerEnd="url(#p3-load)">
-        <path d="M420 150 H250"/>
-        <path d="M250 190 V244"/>
-      </g>
-      <text x="342" y="137" fill="#a13f32" fontSize="16" fontWeight="700">40 kN in −y</text>
-      <text x="342" y="157" fill="#a13f32" fontSize="13">at z = 5 m</text>
-      <text x="264" y="239" fill="#a13f32" fontSize="14" fontWeight="700">W = 19.62 kN</text>
-
-      <g stroke="#2d68b2" strokeWidth="3" fill="none" markerEnd="url(#p3-reaction)">
-        <path d="M250 330 L211 350"/>
-        <path d="M250 330 L298 330"/>
-        <path d="M250 330 L250 282"/>
-      </g>
-      <g fill="#2d68b2" fontSize="13" fontWeight="700">
-        <text x="184" y="365">O_x</text>
-        <text x="302" y="326">O_y</text>
-        <text x="257" y="278">O_z</text>
-      </g>
-
-      <g stroke="#b17a21" strokeWidth="1.8" fill="none">
-        <path d="M218 330 V222 M213 330 H223 M213 222 H223"/>
-        <path d="M218 222 V150 M213 150 H223"/>
-        <path d="M218 150 V54 M213 54 H223"/>
-      </g>
-      <g fill="#916313" fontSize="14" fontWeight="700">
-        <text x="177" y="282">3 m</text><text x="177" y="190">2 m</text><text x="177" y="102">3 m</text>
-      </g>
-
-      <g stroke="#b17a21" strokeWidth="1.7" fill="none" strokeDasharray="5 4">
-        <path d="M250 330 L98 406 L212 406"/>
-        <path d="M250 330 L326 292 L364 292"/>
-      </g>
-      <g fill="#916313" fontSize="13" fontWeight="700">
-        <text x="122" y="393">4 m (+x)</text><text x="177" y="420">3 m (+y)</text>
-        <text x="282" y="294">2 m (−x)</text><text x="326" y="319">1 m (+y)</text>
-      </g>
-
-      <g fill="#edf3f8" stroke="#254d75" strokeWidth="2">
-        <rect x="188" y="400" width="48" height="10" rx="2" transform="rotate(-8 212 405)"/>
-        <rect x="340" y="286" width="48" height="10" rx="2" transform="rotate(-8 364 291)"/>
-      </g>
+      <path d="M250 227 L215 410" stroke="#176b87" strokeWidth="4.5" fill="none" markerEnd="url(#p3-cable)"/>
+      <path d="M250 54 L390 270" stroke="#176b87" strokeWidth="4.5" fill="none" markerEnd="url(#p3-cable)"/>
+      <g fill="#254d75" fontSize="16" fontWeight="700"><text x="265" y="231">A (0,0,3)</text><text x="265" y="51">B (0,0,8)</text><text x="155" y="428">C (4,3,0)</text><text x="400" y="274">D (−3,1,0)</text></g>
+      <g fill="#176b87" fontSize="14" fontWeight="700"><text x="154" y="315">T_AC</text><text x="318" y="149">T_BD</text></g>
+      <g stroke="#b54b3b" strokeWidth="3.5" fill="none" markerEnd="url(#p3-load)"><path d="M420 157 H250"/><path d="M280 192 V246"/></g>
+      <text x="342" y="144" fill="#a13f32" fontSize="16" fontWeight="700">40 kN in −y</text><text x="342" y="164" fill="#a13f32" fontSize="13">at z = 5 m</text>
+      <text x="290" y="222" fill="#a13f32" fontSize="14" fontWeight="700">W = 19.62 kN</text>
+      <g stroke="#2d68b2" strokeWidth="3" fill="none" markerEnd="url(#p3-reaction)"><path d="M250 330 L211 350"/><path d="M250 330 L298 330"/><path d="M250 330 L250 282"/></g>
+      <g fill="#2d68b2" fontSize="13" fontWeight="700"><text x="184" y="365">O_x</text><text x="302" y="326">O_y</text><text x="257" y="278">O_z</text></g>
+      <g stroke="#b17a21" strokeWidth="1.8" fill="none"><path d="M218 330 V227 M213 330 H223 M213 227 H223"/><path d="M218 227 V157 M213 157 H223"/><path d="M218 157 V54 M213 54 H223"/></g>
+      <g fill="#916313" fontSize="14" fontWeight="700"><text x="177" y="283">3 m</text><text x="177" y="195">2 m</text><text x="177" y="102">3 m</text></g>
+      <g stroke="#b17a21" strokeWidth="1.7" fill="none" strokeDasharray="5 4"><path d="M250 330 L110 410 L215 410"/><path d="M250 330 L355 270 L390 270"/></g>
+      <g fill="#916313" fontSize="13" fontWeight="700"><text x="107" y="387">4 m (+x)</text><text x="158" y="428">3 m (+y)</text><text x="276" y="289">3 m (−x)</text><text x="354" y="260">1 m (+y)</text></g>
+      <g fill="#edf3f8" stroke="#254d75" strokeWidth="2"><rect x="188" y="405" width="48" height="10" rx="2" transform="rotate(-8 212 410)"/><rect x="366" y="265" width="48" height="10" rx="2" transform="rotate(-8 390 270)"/></g>
       <circle cx="250" cy="330" r="10" fill="#dce9f8" stroke="#254d75" strokeWidth="3"/>
-      <text x="395" y="407" fill="#61758a" fontSize="13">Blue arrows at O show assumed positive reaction directions.</text>
+      <text x="430" y="408" fill="#61758a" fontSize="13">Ground projections and coordinates follow the examination dimensions.</text>
     </svg>
   );
 }
@@ -317,54 +261,54 @@ export default function April2023PastPaperPage() {
         <div className="solution-block">
           <h3>Step 1 — Identify all unknowns and draw the 3D free-body diagram</h3>
           <p>The ball-and-socket at O supplies three force reactions O<sub>x</sub>, O<sub>y</sub> and O<sub>z</sub>, but no reaction moments. The cables supply two unknown tensions T<sub>AC</sub> and T<sub>BD</sub>. There are five unknown scalar forces. Assume the reaction components initially act along +x, +y and +z; a negative result means the actual component acts in the opposite direction. Each cable tension acts from its pole attachment toward its ground anchor.</p>
-          <p>The 2 Mg uniform pole is 8 m long, so its weight acts at the midpoint, 4 m above O:</p>
+          <p>The uniform 2 Mg pole is 8 m long. Its weight acts at the centroid, 4 m above O. The 40 kN horizontal force acts at z = 5 m, as shown on the examination figure:</p>
           <div className="equation-box">
             <p>W = mg = (2000 kg)(9.81 m/s²) = 19,620 N = <b>19.62 kN downward</b></p>
             <p>40 kN force acts in the −y direction at z = 5 m.</p>
           </div>
           <h3>Step 2 — Write the position vectors</h3>
-          <p>Read the ground-anchor coordinates from the examination dimensions: C(4,3,0) m and D(−2,1,0) m. The pole is vertical, with A at 3 m, the 40 kN load at 5 m, and B at 8 m.</p>
+          <p>Read the ground-anchor coordinates from the examination dimensions: C(4,3,0) m and D(−3,1,0) m. The pole is vertical, with A at 3 m, the 40 kN load at 5 m, and B at 8 m.</p>
           <div className="equation-box">
             <p>r<sub>OA</sub> = 3k m; r<sub>OB</sub> = 8k m</p>
-            <p>r<sub>OC</sub> = 4i + 3j m; r<sub>OD</sub> = −2i + j m</p>
+            <p>r<sub>OC</sub> = 4i + 3j m; r<sub>OD</sub> = −3i + j m</p>
             <p>r<sub>AC</sub> = r<sub>OC</sub> − r<sub>OA</sub> = <b>4i + 3j − 3k m</b></p>
-            <p>r<sub>BD</sub> = r<sub>OD</sub> − r<sub>OB</sub> = <b>−2i + j − 8k m</b></p>
+            <p>r<sub>BD</sub> = r<sub>OD</sub> − r<sub>OB</sub> = <b>−3i + j − 8k m</b></p>
           </div>
           <h3>Step 3 — Calculate cable lengths and unit vectors</h3>
           <div className="equation-box">
             <p>|r<sub>AC</sub>| = √(4² + 3² + 3²) = √34 = <b>5.831 m</b></p>
             <p>u<sub>AC</sub> = (4i + 3j − 3k)/√34</p>
-            <p>|r<sub>BD</sub>| = √[(-2)² + 1² + (-8)²] = √69 = <b>8.307 m</b></p>
-            <p>u<sub>BD</sub> = (−2i + j − 8k)/√69</p>
+            <p>|r<sub>BD</sub>| = √[(-3)² + 1² + (-8)²] = √74 = <b>8.602 m</b></p>
+            <p>u<sub>BD</sub> = (−3i + j − 8k)/√74</p>
           </div>
           <h3>Step 4 — Express cable forces in Cartesian form</h3>
           <div className="equation-box">
             <p>F<sub>AC</sub> = T<sub>AC</sub>(4i + 3j − 3k)/√34</p>
-            <p>F<sub>BD</sub> = T<sub>BD</sub>(−2i + j − 8k)/√69</p>
+            <p>F<sub>BD</sub> = T<sub>BD</sub>(−3i + j − 8k)/√74</p>
           </div>
           <h3>Step 5 — Take moments about O to solve the cable tensions</h3>
           <p>Taking moments about O eliminates the three unknown ball-and-socket reaction forces. The pole&apos;s weight acts along the z-axis through O, so it also has zero moment about O. Every applied force is located on the pole&apos;s z-axis, so its position vector from O is parallel to k; consequently each r × F has zero z-component. Thus ΣM<sub>z</sub> = 0 is satisfied identically, and the non-trivial x- and y-moment equations are sufficient to solve the two cable tensions.</p>
           <div className="equation-box">
             <p>ΣM<sub>O</sub> = r<sub>OA</sub> × F<sub>AC</sub> + r<sub>OB</sub> × F<sub>BD</sub> + (5k) × (−40j) = 0</p>
-            <p>i-component: −(9/√34)T<sub>AC</sub> − (8/√69)T<sub>BD</sub> + 200 = 0</p>
-            <p>j-component: (12/√34)T<sub>AC</sub> − (16/√69)T<sub>BD</sub> = 0</p>
+            <p>i-component: −(9/√34)T<sub>AC</sub> − (8/√74)T<sub>BD</sub> + 200 = 0</p>
+            <p>j-component: (12/√34)T<sub>AC</sub> − (24/√74)T<sub>BD</sub> = 0</p>
             <p>Solving the two equations gives:</p>
-            <p><b>T<sub>AC</sub> = 40√34/3 = 77.75 kN</b></p>
-            <p><b>T<sub>BD</sub> = 10√69 = 83.07 kN</b></p>
+            <p><b>T<sub>AC</sub> = 200√34/13 = 89.71 kN</b></p>
+            <p><b>T<sub>BD</sub> = 100√74/13 = 66.17 kN</b></p>
           </div>
           <h3>Step 6 — Calculate the support reactions at O</h3>
           <p>First calculate the cable force components:</p>
           <div className="equation-box">
-            <p>F<sub>AC</sub> = 53.33i + 40.00j − 40.00k kN</p>
-            <p>F<sub>BD</sub> = −20.00i + 10.00j − 80.00k kN</p>
+            <p>F<sub>AC</sub> = 61.54i + 46.15j − 46.15k kN</p>
+            <p>F<sub>BD</sub> = −23.08i + 7.69j − 61.54k N</p>
             <p>Applied force = −40j kN; weight = −19.62k kN</p>
           </div>
           <div className="equation-box">
-            <p>ΣFₓ = 0: Oₓ + 53.33 − 20.00 = 0 → <b>Oₓ = −33.33 kN</b></p>
-            <p>ΣFᵧ = 0: Oᵧ + 40.00 + 10.00 − 40 = 0 → <b>Oᵧ = −10.00 kN</b></p>
-            <p>ΣFz = 0: Oᶻ − 40.00 − 80.00 − 19.62 = 0 → <b>Oᶻ = 139.62 kN</b></p>
+            <p>ΣFₓ = 0: Oₓ + 53.33 − 20.00 = 0 → <b>Oₓ = −38.46 kN</b></p>
+            <p>ΣFᵧ = 0: Oᵧ + 40.00 + 10.00 − 40 = 0 → <b>Oᵧ = −13.85 kN</b></p>
+            <p>ΣFz = 0: Oᶻ − 40.00 − 80.00 − 19.62 = 0 → <b>Oᶻ = 127.31 kN</b></p>
           </div>
-          <div className="answer-line"><b>Final answers:</b> T<sub>AC</sub> = 77.75 kN; T<sub>BD</sub> = 83.07 kN; O<sub>x</sub> = −33.33 kN; O<sub>y</sub> = −10.00 kN; O<sub>z</sub> = 139.62 kN.</div>
+          <div className="answer-line"><b>Final answers:</b> T<sub>AC</sub> = 89.71 kN; T<sub>BD</sub> = 66.17 kN; O<sub>x</sub> = −38.46 kN; O<sub>y</sub> = −13.85 kN; O<sub>z</sub> = 127.31 kN.</div>
           <p className="teaching-tip"><b>Why position vectors matter:</b> The direction of each cable is determined by subtracting the coordinates of its start point from its end point. Divide by the cable length to obtain a unit vector, then multiply by the tension. This is the central 3D-force method used in this examination question.</p>
         </div>
       </section>

@@ -374,11 +374,11 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
   const marker3 = marker + "c";
   if (kind.startsWith("2d-")) {
     const data: Record<string, { vectors: { x: number; y: number; text: string; color: string }[]; note: string; triangles?: string }> = {
-      "2d-232": { vectors: [{x:160,y:-112,text:"F₁ = 200 N · 45° from +y",color:"#2464a6"},{x:156,y:90,text:"F₂ = 150 N · 30° below +x",color:"#b87922"}], note:"2D x-y components; angles are referenced to the axes shown" },
-      "2d-233": { vectors: [{x:150,y:-86,text:"400 N · 30°",color:"#2464a6"},{x:190,y:135,text:"800 N · 45° from −y",color:"#b87922"}], note:"Both forces act in the x-y plane; the second vector is in quadrant IV" },
-      "2d-238": { vectors: [{x:150,y:-108,text:"F₁ = 50 N",color:"#2464a6"},{x:-55,y:125,text:"F₂ = 80 N",color:"#b87922"},{x:220,y:0,text:"F₃ = 30 N",color:"#2c8b75"}], note:"F₁ uses a 3-4-5 triangle; F₂ is 15° left of downward y" },
-      "2d-243": { vectors: [{x:145,y:96,text:"F₁ = 850 N",color:"#2464a6"},{x:-70,y:128,text:"F₂ = 625 N",color:"#b87922"},{x:-130,y:-94,text:"F₃ = 750 N",color:"#2c8b75"}], note:"The three forces occupy quadrants IV, III, and II respectively" },
-      "2d-244": { vectors: [{x:210,y:0,text:"30 lb",color:"#2464a6"},{x:126,y:-102,text:"40 lb · 3:4:5",color:"#b87922"},{x:105,y:130,text:"91 lb · 5:12:13",color:"#2c8b75"}], note:"The direction triangles give component ratios directly" }
+      "2d-232": { vectors: [{x:112,y:-112,text:"F₁ = 200 N · 45° from +y",color:"#2464a6"},{x:156,y:90,text:"F₂ = 150 N · 30° below +x",color:"#b87922"}], note:"2D x-y components; angles are referenced to the axes shown" },
+      "2d-233": { vectors: [{x:150,y:-86,text:"400 N · 30°",color:"#2464a6"},{x:135,y:135,text:"800 N · 45° from −y",color:"#b87922"}], note:"Both forces act in the x-y plane; the second vector is in quadrant IV" },
+      "2d-238": { vectors: [{x:90,y:-120,text:"F₁ = 50 N",color:"#2464a6"},{x:-30,y:112,text:"F₂ = 80 N",color:"#b87922"},{x:220,y:0,text:"F₃ = 30 N",color:"#2c8b75"}], note:"F₁ uses a 3-4-5 triangle; F₂ is 15° left of downward y" },
+      "2d-243": { vectors: [{x:140,y:105,text:"F₁ = 850 N",color:"#2464a6"},{x:-70,y:121,text:"F₂ = 625 N",color:"#b87922"},{x:-105,y:-105,text:"F₃ = 750 N",color:"#2c8b75"}], note:"The three forces occupy quadrants IV, III, and II respectively" },
+      "2d-244": { vectors: [{x:210,y:0,text:"30 lb",color:"#2464a6"},{x:96,y:-128,text:"40 lb · 3:4:5",color:"#b87922"},{x:55,y:132,text:"91 lb · 5:12:13",color:"#2c8b75"}], note:"The direction triangles give component ratios directly" }
     };
     const spec=data[kind];
     const ox=145,oy=150;
