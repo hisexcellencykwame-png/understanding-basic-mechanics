@@ -86,10 +86,10 @@ export default function HomePage() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#" aria-label="Understanding Basic Mechanics home">
+        <Link className="brand" href="/" aria-label="Understanding Basic Mechanics home">
           <span className="brand-mark">∑</span>
           <span>UNDERSTANDING <b>BASIC MECHANICS</b></span>
-        </a>
+        </Link>
         <nav>
           <a href="#course">Course units</a>
           <a href="#approach">Learning approach</a>
@@ -123,12 +123,22 @@ export default function HomePage() {
               <line x1="70" y1="185" x2="450" y2="185" stroke="#153b70" strokeWidth="9" strokeLinecap="round" />
               <path d="M90 196 L65 230 L115 230 Z" fill="#dce9f8" stroke="#2d68b2" strokeWidth="3"/>
               <path d="M430 196 L405 230 L455 230 Z" fill="#dce9f8" stroke="#2d68b2" strokeWidth="3"/>
+              <line x1="55" y1="234" x2="125" y2="234" stroke="#8799aa" strokeWidth="2"/>
+              <path d="M65 234 l-7 8 M78 234 l-7 8 M91 234 l-7 8 M104 234 l-7 8 M117 234 l-7 8" stroke="#8799aa" strokeWidth="1.5"/>
+              <circle cx="417" cy="237" r="5" fill="#edf3f8" stroke="#2d68b2" strokeWidth="2"/>
+              <circle cx="443" cy="237" r="5" fill="#edf3f8" stroke="#2d68b2" strokeWidth="2"/>
+              <line x1="395" y1="245" x2="465" y2="245" stroke="#8799aa" strokeWidth="2"/>
+              <path d="M405 245 l-7 8 M418 245 l-7 8 M431 245 l-7 8 M444 245 l-7 8 M457 245 l-7 8" stroke="#8799aa" strokeWidth="1.5"/>
               <line x1="260" y1="55" x2="260" y2="157" stroke="#e5a92c" strokeWidth="4" markerEnd="url(#arrow)"/>
               <text x="276" y="75" fill="#9b6a10" fontSize="17" fontWeight="700">F</text>
               <line x1="90" y1="278" x2="90" y2="210" stroke="#2d68b2" strokeWidth="4" markerEnd="url(#blueArrow)"/>
+              <line x1="15" y1="185" x2="80" y2="185" stroke="#2d68b2" strokeWidth="4" markerEnd="url(#blueArrow)"/>
               <line x1="430" y1="278" x2="430" y2="210" stroke="#2d68b2" strokeWidth="4" markerEnd="url(#blueArrow)"/>
-              <text x="102" y="270" fill="#2d68b2" fontSize="15" fontWeight="700">R₁</text>
-              <text x="442" y="270" fill="#2d68b2" fontSize="15" fontWeight="700">R₂</text>
+              <text x="102" y="270" fill="#2d68b2" fontSize="15" fontWeight="700">Aᵧ</text>
+              <text x="20" y="174" fill="#2d68b2" fontSize="15" fontWeight="700">Aₓ</text>
+              <text x="442" y="270" fill="#2d68b2" fontSize="15" fontWeight="700">Bᵧ</text>
+              <text x="73" y="197" fill="#52677e" fontSize="13" fontWeight="700">A</text>
+              <text x="435" y="197" fill="#52677e" fontSize="13" fontWeight="700">B</text>
               <text x="235" y="215" fill="#64748b" fontSize="13">BEAM</text>
               <line x1="90" y1="250" x2="430" y2="250" stroke="#9aaec6" strokeWidth="1.5" strokeDasharray="5 5"/>
               <text x="240" y="275" fill="#64748b" fontSize="12">L</text>
@@ -142,15 +152,15 @@ export default function HomePage() {
 
       <section className="stats-strip" aria-label="Course highlights">
         <div><strong>04</strong><span>Core course units</span></div>
-        <div><strong>100%</strong><span>Free to access</span></div>
-        <div><strong>01</strong><span>Clear learning goal</span></div>
-        <div><strong>∞</strong><span>Room to keep learning</span></div>
+        <div><strong>51</strong><span>Lessons</span></div>
+        <div><strong>39</strong><span>Practice questions</span></div>
+        <div><strong>20</strong><span>Vector exercises</span></div>
       </section>
 
       <section className="section course-section" id="course">
         <div className="section-heading">
           <div><span className="eyebrow">YOUR LEARNING PATH</span><h2>Explore the course units</h2></div>
-          <p>Follow the course in order. Each unit will be supported with expanded explanations, diagrams, worked examples and practice.</p>
+          <p>Follow the four units in order, from fundamental mechanics through force analysis and equilibrium to structural analysis. Each unit includes explanations, diagrams, worked examples and practice.</p>
         </div>
         <div className="unit-grid">
           {units.map((unit) => (
@@ -193,7 +203,7 @@ export default function HomePage() {
       <section className="learning-section" id="approach">
         <div className="section-heading">
           <div><span className="eyebrow">HOW WE WILL LEARN</span><h2>Understand the ideas. Master the method.</h2></div>
-          <p>Our materials will follow your course outline and add clear explanations to make each concept easier to study.</p>
+          <p>The four units build from fundamental mechanics to force analysis, equilibrium and truss structures, with explanations and worked methods to support study and revision.</p>
         </div>
         <div className="feature-grid">
           <article><span className="feature-icon">▤</span><h3>Structured lesson notes</h3><p>Study the course topics in sequence with explanations, key relations and practical engineering context.</p></article>
