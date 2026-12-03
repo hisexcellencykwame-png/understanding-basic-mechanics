@@ -68,3 +68,14 @@ details ol{padding-left:20px;margin:13px 0 4px;color:#53657b;font-size:12px;line
 footer{padding:22px max(5vw,24px);display:flex;justify-content:space-between;gap:15px;color:#8190a2;font-size:10px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:15px;padding-top:55px}.hero-visual{max-width:650px;width:100%;margin:auto}.feature-grid{grid-template-columns:repeat(2,1fr)}nav{gap:15px}}
 @media(max-width:600px){.site-header{height:auto;min-height:68px;padding:14px 20px}.brand{font-size:10px}.brand b{font-size:11px}nav a:not(.nav-cta){display:none}.hero{padding:48px 22px}.hero-visual{padding:18px 4px}.chip-one{right:-3px}.chip-two{left:-4px}.stats-strip{grid-template-columns:repeat(2,1fr);gap:18px;padding:22px}.stats-strip div{justify-content:flex-start;border:0}.section,.learning-section{padding:55px 20px}.section-heading{display:block}.section-heading>p{margin-top:13px}.unit-grid,.feature-grid{grid-template-columns:1fr}.unit-card>p{min-height:0}footer{display:block;line-height:2.1}}
+
+/* Prominent access card for the April 2023 worked past paper */
+.pastpaper-home-promo{margin:34px max(7vw,28px) 52px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:center;border:1px solid #d7e3ef;border-radius:14px;background:linear-gradient(110deg,#f0f6fc,#fff 70%);box-shadow:0 10px 28px rgba(20,51,83,.06)}
+.pastpaper-promo-copy .eyebrow{color:#a16e18}
+.pastpaper-promo-copy h2{margin:10px 0 8px;color:var(--navy);font-size:clamp(20px,2.3vw,27px);line-height:1.2}
+.pastpaper-promo-copy p{max-width:760px;color:#5c6f83;font-size:13px;line-height:1.75;margin:0 0 16px}
+.pastpaper-promo-button{display:inline-flex;gap:12px;align-items:center;background:var(--navy);color:#fff;padding:12px 16px;border-radius:7px;font-weight:800;font-size:12px}
+.pastpaper-promo-button:hover{background:var(--blue)}
+.pastpaper-promo-counts{display:grid;gap:4px;justify-items:center;padding:18px;border-left:1px solid #dce5ef;color:var(--muted);font-size:11px;text-align:center}
+.pastpaper-promo-counts strong{font:800 27px Manrope;color:var(--blue);margin-top:8px}
+@media(max-width:650px){.pastpaper-home-promo{margin:22px 18px 35px;padding:21px;grid-template-columns:1fr}.pastpaper-promo-counts{grid-template-columns:auto 1fr;justify-items:start;text-align:left;border-left:0;border-top:1px solid #dce5ef;padding:12px 0 0;column-gap:12px}.pastpaper-promo-counts strong{font-size:20px;margin:0}}
