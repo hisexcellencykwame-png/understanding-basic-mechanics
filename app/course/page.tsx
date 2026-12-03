@@ -4,8 +4,8 @@ import Link from "next/link";
 const units = [
   { id: "unit-1", number: "01", title: "Introduction and Fundamental Concepts", topics: 5, description: "Understand mechanics, statics, units, fundamental principles and a reliable problem-solving method." },
   { id: "unit-2", number: "02", title: "Forces and Moments", topics: 22, description: "Master planar and three-dimensional force systems, cable forces, Cartesian vectors, resultants, moments, couples and spatial force-couple systems." },
-  { id: "unit-3", number: "03", title: "Equilibrium of Particles and Rigid Bodies", topics: 5, description: "Draw free-body diagrams and apply the equations of equilibrium to particles and rigid bodies." },
-  { id: "unit-4", number: "04", title: "Structures", topics: 6, description: "Analyse trusses using the method of joints, method of sections and zero-force member rules." },
+  { id: "unit-3", number: "03", title: "Equilibrium of Particles and Rigid Bodies", topics: 12, description: "Apply particle and rigid-body equilibrium in 2D and 3D, calculate support reactions, analyse beams, distributed loads, frames and stability." },
+  { id: "unit-4", number: "04", title: "Structures", topics: 12, description: "Understand structural load paths, ideal truss assumptions, support reactions, tension and compression, methods of joints and sections, zero-force members, determinacy and complete truss analysis." },
 ];
 
 export default function CoursePage() {
