@@ -106,6 +106,48 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         answer: "R = 103 lb at 30.3° clockwise from +x."
       },
       {
+        ref: "Hibbeler F2–19",
+        page: "p. 64",
+        title: "Form a 3D position vector from the dimensioned endpoints",
+        prompt: "From the coordinates shown for A and B, express rAB in Cartesian vector form, then determine its magnitude and coordinate direction angles.",
+        method: "Apply head-minus-tail coordinate subtraction, then use the 3D length formula and direction cosines.",
+        diagram: "3d-f219",
+        figureNote: "The book figure gives the signed displacements from A to B as −6 m in x, +6 m in y, and +3 m in z.",
+        steps: [
+          "The coordinate changes are Δx = −6 m, Δy = +6 m, and Δz = +3 m.",
+          "Therefore rAB = (−6i + 6j + 3k) m.",
+          "|rAB| = √[(-6)² + 6² + 3²] = 9 m.",
+          "The direction cosines are cosα = −6/9, cosβ = 6/9, and cosγ = 3/9.",
+          "Thus α = 131.8°, β = 48.2°, and γ = 70.5°. The obtuse α follows from the negative x component."
+        ],
+        answer: "rAB = (−6i + 6j + 3k) m; |rAB| = 9.00 m; α = 131.8°, β = 48.2°, γ = 70.5°."
+      }
+    ]
+  },
+  {
+    id: "azimuth",
+    number: "03",
+    title: "Three-dimensional azimuth and transverse-angle force resolution",
+    subtitle: "Five different textbook cases: one inclined force with a plan angle, a pair of 3–4–5 projections, an elevation-and-azimuth force, and two spatial cable directions.",
+    items: [
+      {
+        ref: "Hibbeler P2–5(a)",
+        page: "p. 50",
+        title: "Resolve a 600-N force with an inclination and plan angle",
+        prompt: "A 600-N force has a 45° angle with the positive z-axis. Its projection in the x-y plane is 20° from +y toward +x. Determine its x, y, and z components.",
+        method: "Two-stage trigonometry: separate vertical and horizontal projection, then resolve the plan projection using its azimuth from +y.",
+        diagram: "azimuth",
+        figureNote: "The horizontal projection is 600 sin45°. Because the plan angle is measured from +y, use sine for Fx and cosine for Fy.",
+        steps: [
+          "The vertical component is Fz = 600 cos45° = 424.3 N.",
+          "The horizontal projection has magnitude Fxy = 600 sin45° = 424.3 N.",
+          "Resolve the projection from +y: Fx = Fxy sin20° = 424.3(0.3420) = 145.1 N.",
+          "Fy = Fxy cos20° = 424.3(0.9397) = 398.7 N.",
+          "All components are positive for the directions shown. Their magnitude check is √(145.1² + 398.7² + 424.3²) ≈ 600 N."
+        ],
+        answer: "F = (145i + 399j + 424k) N."
+      },
+      {
         ref: "Hibbeler F2–20",
         page: "p. 64",
         title: "Find a rod's length, position vector, and inclination",
@@ -172,48 +214,7 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         ],
         answer: "A = (−5.06 m, +3.61 m, +6.51 m), measured from B."
       },
-      {
-        ref: "Hibbeler F2–19",
-        page: "p. 64",
-        title: "Form a 3D position vector from the dimensioned endpoints",
-        prompt: "From the coordinates shown for A and B, express rAB in Cartesian vector form, then determine its magnitude and coordinate direction angles.",
-        method: "Apply head-minus-tail coordinate subtraction, then use the 3D length formula and direction cosines.",
-        diagram: "3d-f219",
-        figureNote: "The book figure gives the signed displacements from A to B as −6 m in x, +6 m in y, and +3 m in z.",
-        steps: [
-          "The coordinate changes are Δx = −6 m, Δy = +6 m, and Δz = +3 m.",
-          "Therefore rAB = (−6i + 6j + 3k) m.",
-          "|rAB| = √[(-6)² + 6² + 3²] = 9 m.",
-          "The direction cosines are cosα = −6/9, cosβ = 6/9, and cosγ = 3/9.",
-          "Thus α = 131.8°, β = 48.2°, and γ = 70.5°. The obtuse α follows from the negative x component."
-        ],
-        answer: "rAB = (−6i + 6j + 3k) m; |rAB| = 9.00 m; α = 131.8°, β = 48.2°, γ = 70.5°."
-      }
-    ]
-  },
-  {
-    id: "azimuth",
-    number: "03",
-    title: "Three-dimensional azimuth and transverse-angle force resolution",
-    subtitle: "Five different textbook cases: one inclined force with a plan angle, a pair of 3–4–5 projections, an elevation-and-azimuth force, and two spatial cable directions.",
-    items: [
-      {
-        ref: "Hibbeler P2–5(a)",
-        page: "p. 50",
-        title: "Resolve a 600-N force with an inclination and plan angle",
-        prompt: "A 600-N force has a 45° angle with the positive z-axis. Its projection in the x-y plane is 20° from +y toward +x. Determine its x, y, and z components.",
-        method: "Two-stage trigonometry: separate vertical and horizontal projection, then resolve the plan projection using its azimuth from +y.",
-        diagram: "azimuth",
-        figureNote: "The horizontal projection is 600 sin45°. Because the plan angle is measured from +y, use sine for Fx and cosine for Fy.",
-        steps: [
-          "The vertical component is Fz = 600 cos45° = 424.3 N.",
-          "The horizontal projection has magnitude Fxy = 600 sin45° = 424.3 N.",
-          "Resolve the projection from +y: Fx = Fxy sin20° = 424.3(0.3420) = 145.1 N.",
-          "Fy = Fxy cos20° = 424.3(0.9397) = 398.7 N.",
-          "All components are positive for the directions shown. Their magnitude check is √(145.1² + 398.7² + 424.3²) ≈ 600 N."
-        ],
-        answer: "F = (145i + 399j + 424k) N."
-      },
+
       {
         ref: "Hibbeler P2–5(b)",
         page: "p. 50",
