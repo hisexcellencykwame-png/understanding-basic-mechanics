@@ -367,69 +367,107 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
   }
 ];
 function Diagram({ kind, label, id }: { kind: string; label: string; id: string }) {
-  const marker = "arrow-" + id.replace(/[^a-zA-Z0-9]/g, "");
-  const axis = ( <g stroke="#52677e" strokeWidth="2.2" fill="none"><path d="M95 180 H390" /><path d="M95 180 V25" /><path d="M95 180 L28 224" /></g> );
-  if (kind === "oblique") {
-    return <svg className="fv-svg" viewBox="0 0 450 250" role="img" aria-label={label}>
-      <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6" /></marker></defs>
-      <path d="M70 202 H400 M90 222 V20" stroke="#52677e" strokeWidth="2" />
-      <path d="M90 190 L250 40" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
-      <path d="M90 190 L345 280" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
-      <path d="M90 190 V45" stroke="#d49a2a" strokeWidth="4" markerEnd={`url(#${marker})`} />
-      <g fill="#203b5b" fontSize="15" fontWeight="700"><text x="260" y="35">AB · 45°</text><text x="315" y="225">AC · 30°</text><text x="105" y="58">500 N</text><text x="405" y="207">+x</text><text x="103" y="22">+y</text></g>
+  const safe = id.replace(/[^a-zA-Z0-9]/g, "");
+  const marker = "forceArrow" + safe;
+  const marker2 = marker + "b";
+  const marker3 = marker + "c";
+  if (kind.startsWith("2d-")) {
+    const data: Record<string, { vectors: { x: number; y: number; text: string; color: string }[]; note: string; triangles?: string }> = {
+      "2d-232": { vectors: [{x:160,y:-112,text:"F₁ = 200 N · 45° from +y",color:"#2464a6"},{x:156,y:90,text:"F₂ = 150 N · 30° below +x",color:"#b87922"}], note:"2D x-y components; angles are referenced to the axes shown" },
+      "2d-233": { vectors: [{x:150,y:-86,text:"400 N · 30°",color:"#2464a6"},{x:190,y:135,text:"800 N · 45° from −y",color:"#b87922"}], note:"Both forces act in the x-y plane; the second vector is in quadrant IV" },
+      "2d-238": { vectors: [{x:150,y:-108,text:"F₁ = 50 N",color:"#2464a6"},{x:-55,y:125,text:"F₂ = 80 N",color:"#b87922"},{x:220,y:0,text:"F₃ = 30 N",color:"#2c8b75"}], note:"F₁ uses a 3-4-5 triangle; F₂ is 15° left of downward y" },
+      "2d-243": { vectors: [{x:145,y:96,text:"F₁ = 850 N",color:"#2464a6"},{x:-70,y:128,text:"F₂ = 625 N",color:"#b87922"},{x:-130,y:-94,text:"F₃ = 750 N",color:"#2c8b75"}], note:"The three forces occupy quadrants IV, III, and II respectively" },
+      "2d-244": { vectors: [{x:210,y:0,text:"30 lb",color:"#2464a6"},{x:126,y:-102,text:"40 lb · 3:4:5",color:"#b87922"},{x:105,y:130,text:"91 lb · 5:12:13",color:"#2c8b75"}], note:"The direction triangles give component ratios directly" }
+    };
+    const spec=data[kind];
+    const ox=145,oy=150;
+    const pts=spec.vectors.map(v=>({x:ox+v.x,y:oy+v.y}));
+    return <svg className="fv-svg" viewBox="0 0 520 290" role="img" aria-label={label}>
+      <defs>
+        <marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6"/></marker>
+        <marker id={marker2} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b87922"/></marker>
+        <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2c8b75"/></marker>
+      </defs>
+      <path d="M45 150 H480 M145 260 V22" stroke="#52677e" strokeWidth="2" fill="none"/>
+      <path d="M480 150 l-11 -6 v12 z M145 22 l-6 11 h12 z" fill="#52677e"/>
+      <g fill="#344f6b" fontSize="15" fontWeight="700"><text x="485" y="155">+x</text><text x="154" y="23">+y</text><text x="126" y="171">O</text></g>
+      {spec.vectors.map((v,i)=><g key={i}>
+        <path d={"M "+ox+" "+oy+" L "+pts[i].x+" "+pts[i].y} fill="none" stroke={v.color} strokeWidth="4" markerEnd={"url(#"+(i===0?marker:i===1?marker2:marker3)+")"}/>
+        <path d={"M "+pts[i].x+" "+pts[i].y+" V "+oy+" H "+ox} fill="none" stroke={v.color} strokeWidth="1.6" strokeDasharray="5 5" opacity=".55"/>
+        <text x={Math.max(12,Math.min(380,pts[i].x+(v.x>=0?10:-90)))} y={Math.max(25,Math.min(276,pts[i].y+(v.y<0?-13:22)))} fill={v.color} fontSize="13" fontWeight="700">{v.text}</text>
+      </g>)}
+      {kind==="2d-232" && <text x="330" y="258" fill="#667d92" fontSize="13">F₁ angle from +y · F₂ angle below +x</text>}
+      {kind==="2d-238" && <text x="310" y="258" fill="#667d92" fontSize="13">Slope triangle: horizontal 3, vertical 4, hypotenuse 5</text>}
+      {kind==="2d-243" && <text x="300" y="258" fill="#667d92" fontSize="13">Check the quadrant of the final resultant</text>}
+      {kind==="2d-244" && <text x="310" y="258" fill="#667d92" fontSize="13">Component ratios: 3-4-5 and 5-12-13</text>}
+      <text x="24" y="282" fill="#71869a" fontSize="11">{spec.note}</text>
     </svg>;
   }
-  if (kind === "two-force" || kind === "three-force" || kind === "slope-triangles" || kind === "minimum") {
-    return <svg className="fv-svg" viewBox="0 0 450 250" role="img" aria-label={label}>
-      <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6" /></marker><marker id={marker+"gold"} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#d49a2a" /></marker></defs>
-      <path d="M55 178 H405 M95 225 V24" stroke="#52677e" strokeWidth="2" />
-      <circle cx="95" cy="178" r="4" fill="#203b5b" />
-      <g fill="#52677e" fontSize="14" fontWeight="700"><text x="410" y="183">+x</text><text x="103" y="22">+y</text><text x="105" y="195">O</text></g>
-      {kind === "two-force" ? <>
-        <path d="M95 178 L250 62" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
-        <path d="M95 178 L325 246" stroke="#d49a2a" strokeWidth="4" markerEnd={`url(#${marker}gold)`} />
-        <g fill="#203b5b" fontSize="15" fontWeight="700"><text x="247" y="50">800 lb</text><text x="315" y="237">500 lb</text><text x="166" y="95">40° from +y</text><text x="260" y="205">35°</text></g>
-      </> : kind === "three-force" ? <>
-        <path d="M95 178 L250 55" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
-        <path d="M95 178 L22 238" stroke="#d49a2a" strokeWidth="4" markerEnd={`url(#${marker}gold)`} />
-        <path d="M95 178 L382 178" stroke="#2464a6" strokeWidth="3" strokeDasharray="5 4" />
-        <g fill="#203b5b" fontSize="14" fontWeight="700"><text x="255" y="50">F1 50 N</text><text x="12" y="235">F2 80 N</text><text x="305" y="164">F3 30 N</text><text x="155" y="125">3–4–5</text><text x="28" y="198">15°</text></g>
-      </> : kind === "slope-triangles" ? <>
-        <path d="M95 178 L215 75" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
-        <path d="M95 178 L330 238" stroke="#d49a2a" strokeWidth="4" markerEnd={`url(#${marker}gold)`} />
-        <path d="M95 178 H175" stroke="#52677e" strokeWidth="1.5" strokeDasharray="4 4" />
-        <g fill="#203b5b" fontSize="14" fontWeight="700"><text x="225" y="70">40 lb · 3:4:5</text><text x="315" y="233">91 lb · 5:12:13</text><text x="340" y="164">30 lb →</text></g>
+  const basis=(x:number,y:number,z:number)=>({x:145-26*x+25*y,y:177+14*x+9*y-27*z});
+  const axisX=basis(4,0,0),axisY=basis(0,5,0),axisZ=basis(0,0,5);
+  const vectorData: Record<string,{x:number;y:number;z:number;tag:string;detail:string}> = {
+    "3d-f219":{x:-6,y:6,z:3,tag:"rAB",detail:"Δx = −6 m · Δy = +6 m · Δz = +3 m"},
+    "3d-f220":{x:-4,y:2,z:4,tag:"AB",detail:"A to B: −4 ft, +2 ft, +4 ft"},
+    "3d-f221":{x:2,y:3,z:-6,tag:"rAB",detail:"Cable direction: +2 m, +3 m, −6 m"},
+    "3d-f222":{x:-4,y:7,z:-4,tag:"rAB",detail:"Cable direction: −4 m, +7 m, −4 m"},
+    "3d-289":{x:5.06,y:-3.61,z:-6.51,tag:"rAB",detail:"F direction: +i, −j, −k · Cable length = 9 m"},
+    "3d-p25a":{x:145,y:399,z:424,tag:"F = 600 N",detail:"45° from +z · plan angle 20° from +y"},
+    "3d-p25b":{x:240,y:320,z:300,tag:"F = 500 N",detail:"Vertical and plan projections each use 3-4-5"},
+    "3d-p25c":{x:346,y:-200,z:693,tag:"F = 800 N",detail:"60° elevation · 30° plan angle from +x toward −y"},
+    "3d-f216":{x:-21.2,y:28.3,z:35.4,tag:"F = 50 lb",detail:"45° elevation · plan ratio 3-4-5 · −x,+y"},
+    "3d-f217":{x:265,y:459,z:530,tag:"F = 750 N",detail:"45° elevation · 60° plan angle · +x,+y"},
+    "3d-260":{x:40,y:56.6,z:40,tag:"F = 80 lb",detail:"α = 60° · β = 45° · γ = 60°"},
+    "3d-261":{x:40,y:40,z:56.6,tag:"F = 80 N",detail:"α = 60° · γ = 45° · β = 60°"},
+    "3d-262":{x:5.36,y:-4.5,z:4.04,tag:"F",detail:"Fxy = 7 kN · 30° elevation · 40° from +x toward −y"}
+  };
+  const spec=vectorData[kind];
+  if(spec){
+    const scaled=(v:number)=>v/Math.max(1,Math.max(Math.abs(spec.x),Math.abs(spec.y),Math.abs(spec.z)))*125;
+    const end= basis(scaled(spec.x),scaled(spec.y),scaled(spec.z));
+    return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
+      <defs><marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b87"/></marker></defs>
+      <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
+      <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text><text x="128" y="196">O</text></g>
+      <path d={"M145 177 L"+end.x+" "+end.y} fill="none" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
+      <path d={"M"+end.x+" "+end.y+" L"+basis(scaled(spec.x),0,0).x+" "+basis(scaled(spec.x),0,0).y+" L145 177"} fill="none" stroke="#b87922" strokeWidth="1.7" strokeDasharray="5 5"/>
+      <path d={"M"+end.x+" "+end.y+" L"+basis(0,scaled(spec.y),0).x+" "+basis(0,scaled(spec.y),0).y} fill="none" stroke="#b87922" strokeWidth="1.7" strokeDasharray="5 5"/>
+      <g fill="#155a70" fontSize="16" fontWeight="800"><text x={Math.min(410,end.x+14)} y={Math.max(28,end.y-10)}>{spec.tag}</text></g>
+      <g fill="#526b81" fontSize="13"><text x="275" y="252">{spec.detail}</text></g>
+      {kind==="3d-f220" && <g fill="#9b6d1c" fontSize="12"><text x="52" y="272">4 ft x-offset</text><text x="175" y="286">2 ft y-offset · 4 ft height</text></g>}
+      {kind==="3d-289" && <g fill="#9b6d1c" fontSize="12"><text x="290" y="270">x = 5.06 m</text><text x="290" y="286">y = 3.61 m · z = 6.51 m</text></g>}
+    </svg>;
+  }
+  if(kind==="3d-265"||kind==="3d-274"){
+    return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
+      <defs>
+        <marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b87"/></marker>
+        <marker id={marker2} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b87922"/></marker>
+        <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2c8b75"/></marker>
+      </defs>
+      <path d="M145 177 Laxis" stroke="none"/>
+      <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
+      <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text></g>
+      {kind==="3d-265" ? <>
+        <path d="M145 177 L62 95" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
+        <path d="M145 177 L285 98" stroke="#b87922" strokeWidth="4" markerEnd={"url(#"+marker2+")"}/>
+        <path d="M145 177 L205 40" stroke="#2c8b75" strokeWidth="3" strokeDasharray="5 4" markerEnd={"url(#"+marker3+")"}/>
+        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="35" y="83">F₁ = 300 N</text><text x="292" y="92">F₂ = 500 N</text><text x="218" y="39">z component</text><text x="288" y="238">F₁: −x,+y,+z</text><text x="288" y="256">F₂: +x,+y,−z</text></g>
       </> : <>
-        <path d="M95 178 L335 178" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
-        <path d="M95 178 L210 78" stroke="#d49a2a" strokeWidth="4" markerEnd={`url(#${marker}gold)`} />
-        <path d="M210 78 V178" stroke="#d49a2a" strokeWidth="2" strokeDasharray="5 4" />
-        <path d="M95 178 V78" stroke="#d49a2a" strokeWidth="3" markerEnd={`url(#${marker}gold)`} />
-        <g fill="#203b5b" fontSize="14" fontWeight="700"><text x="215" y="68">FA = 2 kN</text><text x="105" y="70">FB min = 1 kN</text><text x="340" y="166">FR along +x</text><text x="120" y="130">30°</text></g>
+        <path d="M145 177 L55 80" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
+        <path d="M145 177 L270 108" stroke="#b87922" strokeWidth="4" markerEnd={"url(#"+marker2+")"}/>
+        <path d="M145 177 L145 35" stroke="#2c8b75" strokeWidth="4" markerEnd={"url(#"+marker3+")"}/>
+        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="24" y="68">F₁ = 90 N</text><text x="278" y="105">F₂ = 150 N</text><text x="157" y="35">F₃ = 200 N</text><text x="290" y="238">F₁: x-z slope triangle</text><text x="290" y="256">F₂: +z angle and 45° plan</text></g>
       </>}
+      <text x="30" y="286" fill="#71869a" fontSize="11">3D concurrent forces: add corresponding i, j, k components</text>
     </svg>;
   }
-  if (kind === "position" || kind === "cable") {
-    return <svg className="fv-svg" viewBox="0 0 450 250" role="img" aria-label={label}>
-      <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6" /></marker></defs>
-      <path d="M95 190 H382 M95 190 V22 M95 190 L28 228" stroke="#52677e" strokeWidth="2" />
-      <g stroke="#a9b8c8" strokeWidth="1.5" strokeDasharray="5 5" fill="none"><path d="M95 190 L250 190 L250 60" /><path d="M250 60 L95 60" /><path d="M95 60 L95 190" /></g>
-      {kind === "position" ? <path d="M95 190 L250 60" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} /> : <path d="M95 190 L250 60" stroke="#d49a2a" strokeWidth="4" markerEnd={`url(#${marker})`} />}
-      <g fill="#203b5b" fontSize="15" fontWeight="700"><text x="75" y="211">A / B</text><text x="260" y="55">B / A</text><text x="172" y="110">{kind === "position" ? "rAB" : "cable AB"}</text><text x="387" y="194">+y</text><text x="104" y="22">+z</text><text x="8" y="238">+x</text></g>
-      <path d="M95 190 L250 190" stroke="#8da2b8" strokeWidth="2" /><path d="M250 190 V60" stroke="#8da2b8" strokeWidth="2" />
-      <g fill="#657a90" fontSize="12"><text x="160" y="207">Δ horizontal</text><text x="258" y="126">Δz</text></g>
-    </svg>;
-  }
-  return <svg className="fv-svg" viewBox="0 0 450 250" role="img" aria-label={label}>
-    <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6" /></marker><marker id={marker+"gold"} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#d49a2a" /></marker></defs>
-    {axis}
-    <path d="M95 180 L260 68" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
-    <path d="M95 180 L260 180" stroke="#d49a2a" strokeWidth="2.5" strokeDasharray="5 5" />
-    <path d="M260 68 V180" stroke="#d49a2a" strokeWidth="2.5" strokeDasharray="5 5" />
-    <path d="M95 180 L370 95" stroke="#d49a2a" strokeWidth="3" markerEnd={`url(#${marker}gold)`} />
-    <g fill="#203b5b" fontSize="14" fontWeight="700"><text x="268" y="64">F / r</text><text x="375" y="94">F2</text><text x="400" y="185">+y</text><text x="104" y="22">+z</text><text x="12" y="238">+x</text><text x="275" y="198">projection</text></g>
+  return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
+    <path d="M145 177 Laxis" stroke="none"/>
+    <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
+    <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text></g>
+    <text x="225" y="144" fill="#176b87" fontSize="16" fontWeight="800">{label}</text>
   </svg>;
 }
-
 export default function ForceVectorsPracticePage() {
   const total = sections.reduce((sum, section) => sum + section.items.length, 0);
   return (
