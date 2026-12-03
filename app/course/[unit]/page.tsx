@@ -273,6 +273,288 @@ const units: Record<string, { number: string; title: string; intro: string; less
   }
 };
 
+
+// Additional depth across every unit: expanded teaching notes, physical interpretation,
+// engineering applications, checks for understanding and selected worked calculations.
+const allUnitsDepthExpansion = true;
+Object.assign(teachingNotes, {
+"Introduction to Three-Dimensional Force Systems": [
+"Use a right-handed x-y-z coordinate system. Sketch the axes before resolving forces so that positive and negative directions are unambiguous.",
+"A force in space is represented by F = Fxi + Fyj + Fzk. The scalar components may be positive, negative or zero; the magnitude F = √(Fx² + Fy² + Fz²) is non-negative.",
+"Choose the coordinate description that matches the data: components, magnitude with direction angles, or two points on the force's line of action.",
+"Keep units consistent. If the force is in kN and coordinates are in metres, moments will be in kN·m."
+],
+"Position Vectors and Coordinate Geometry in 3D": [
+"For points A(xA,yA,zA) and B(xB,yB,zB), form the vector from A to B by subtracting start coordinates from end coordinates: rAB = (xB−xA)i + (yB−yA)j + (zB−zA)k.",
+"The vector length is the square root of the sum of the squared coordinate differences. The unit vector is the position vector divided by this length.",
+"Direction matters: rBA = −rAB. Write the order of the points before subtracting to avoid reversing the force direction.",
+"Use the same length unit for all coordinates before calculating a vector length or a moment."
+],
+"Forces Along Cables and 3D Members": [
+"A cable can only pull; it cannot push. Its force at a joint acts along the cable and away from the joint.",
+"Find the unit vector along the cable first. Multiply that unit vector by the unknown tension to obtain the cable-force vector.",
+"At the opposite end of the same cable, the force has equal magnitude and opposite direction, consistent with Newton's third law.",
+"If the computed tension is negative, revisit the assumed direction or interpret the algebraic result carefully; a real slack cable cannot sustain compression."
+],
+"Resultant of Several 3D Forces": [
+"Resolve every force into x, y and z components before adding. Never add magnitudes directly unless all forces are collinear and point in the same direction.",
+"Add components algebraically: Rx = ΣFx, Ry = ΣFy and Rz = ΣFz. Preserve signs for forces directed along negative axes.",
+"The resultant magnitude is R = √(Rx² + Ry² + Rz²). Direction angles follow from cos α = Rx/R, cos β = Ry/R and cos γ = Rz/R.",
+"Check that the calculated direction cosines satisfy cos²α + cos²β + cos²γ = 1, allowing for rounding."
+],
+"Equilibrium of a Particle in 3D": [
+"Isolate the particle or ring and show every external force. Cable forces act along their cables; known loads retain their stated directions.",
+"Write each unknown cable force as T times a known unit vector. This converts the geometry into scalar x, y and z equations.",
+"Apply ΣFx = 0, ΣFy = 0 and ΣFz = 0. Solve the simultaneous equations and substitute the answers back into all three.",
+"Three independent equations can determine at most three independent unknown scalar values unless extra geometric or physical information is supplied."
+],
+"Moment of a 3D Force about a Point": [
+"Choose the moment centre O. The position vector r must run from O to any point on the force's line of action.",
+"Calculate M_O = r × F. In components, Mx = yFz−zFy, My = zFx−xFz and Mz = xFy−yFx.",
+"Moment components have units N·m or kN·m. The direction is given by the right-hand rule, not by the direction of the force alone.",
+"A force whose line of action passes through O has zero moment about O, even if the force magnitude is large."
+],
+"Moment of a Force about a Coordinate Axis": [
+"First calculate the moment vector about a point on the required axis. The moment about the axis is the projection of that vector onto the axis direction.",
+"For a coordinate axis, the moment about x is Mx, about y is My and about z is Mz.",
+"Do not confuse the magnitude of the full moment vector with one component of that vector.",
+"Check the axis direction and sign convention before reporting a positive or negative twisting effect."
+],
+"Couples and Equivalent Systems in 3D": [
+"A couple consists of two equal, opposite and parallel forces separated by a perpendicular distance. Its resultant force is zero, but its moment is non-zero.",
+"The couple moment is a free vector: its external effect on a rigid body is independent of the reference point.",
+"When reducing a 3D force system to point O, calculate both the resultant force R = ΣF and the resultant moment M_O = Σ(r × F) plus any applied couples.",
+"A force moved to a different point generally requires an added moment; moving a pure couple does not."
+],
+"Introduction to Equilibrium and the Conditions for Equilibrium": [
+"Equilibrium means no linear acceleration and no angular acceleration in the chosen inertial reference frame. For a body at rest, the resultant external force and resultant external moment are both zero.",
+"For a planar rigid body use ΣFx = 0, ΣFy = 0 and ΣMO = 0. For a particle, only the force equations are needed because the particle's dimensions and rotation are neglected.",
+"Choose a convenient moment centre. Moments of forces whose lines of action pass through that point are zero, which can eliminate unknown reactions.",
+"Equilibrium equations are necessary conditions; also check whether the supports and geometry can actually prevent the possible motion."
+],
+"Free-Body Diagrams: Isolation and External Forces": [
+"Select one body to analyse and mentally separate it from its surroundings. Draw only the forces and couple moments acting on that isolated body.",
+"Replace each support or connection by the reaction components it can exert. A pin in 2D has two force components; a roller on a horizontal surface has one vertical reaction; a fixed support has two force components and a reaction moment.",
+"Include weight at the centre of gravity, applied loads, cable tensions and contact forces. Do not include forces the isolated body exerts on other bodies.",
+"Label dimensions and choose axes. A correct free-body diagram should allow another student to write the equilibrium equations without guessing."
+],
+"Equilibrium of a Particle in Two Dimensions": [
+"A particle is in 2D equilibrium when the algebraic sum of all horizontal forces and all vertical forces is zero.",
+"Resolve each inclined force using its angle reference. If θ is measured from +x, Fx = F cos θ and Fy = F sin θ; adjust signs for the actual quadrant.",
+"With two unknown force magnitudes, the two independent equations ΣFx = 0 and ΣFy = 0 can often determine them.",
+"After solving, check both equations numerically and describe the physical direction of each force."
+],
+"Equilibrium of a Particle in Three Dimensions": [
+"Three mutually perpendicular equations are required: ΣFx = 0, ΣFy = 0 and ΣFz = 0.",
+"Use cable unit vectors to express forces with known lines of action. Each tension is a scalar unknown multiplying a direction vector.",
+"Organise the equations by coordinate direction. Avoid mixing x, y and z components in one scalar equation.",
+"Check all three residual sums after solving; rounding should leave only small residuals."
+],
+"Equilibrium of a Rigid Body in Two Dimensions": [
+"A rigid body may translate in x, translate in y and rotate in the plane. The three independent equilibrium equations prevent these three possible motions.",
+"Use ΣFx = 0 and ΣFy = 0 for force balance, and ΣMO = 0 for rotational balance about any convenient point O.",
+"A force creates moment according to its perpendicular distance from O. A force through O contributes no moment about O.",
+"Use a consistent sign convention, such as counter-clockwise positive, and retain it in every moment term."
+],
+"Equilibrium of a Rigid Body in Three Dimensions": [
+"A free rigid body in 3D can translate along three axes and rotate about three axes. Equilibrium therefore requires three force equations and three moment equations.",
+"Write ΣFx = ΣFy = ΣFz = 0 and ΣMx = ΣMy = ΣMz = 0 about a chosen reference point.",
+"Support reactions depend on the connection model. Identify which translations and rotations each support restrains before assigning unknowns.",
+"Six equations do not guarantee that every unknown can be solved; check independence of equations and structural stability."
+],
+"Types of Supports and Their Reaction Components": [
+"A support reaction represents the force or couple needed to restrain a possible motion. The ideal support model determines the unknowns in the free-body diagram.",
+"In a planar model, a smooth roller provides one normal reaction, a pin provides two force components, and a fixed support provides two force components plus a moment.",
+"A cable provides one tension along its length and can only pull. A two-force link exerts a force along its own axis.",
+"Do not add a reaction component that the idealised support cannot provide; equally, do not omit a reaction that it restrains."
+],
+"Solving Support Reactions for Beams": [
+"Isolate the whole beam. Show support reactions, point loads, applied couples, distributed loads and all relevant distances.",
+"Take moments about one support to eliminate reactions acting through that point. Use the sign convention consistently.",
+"Use ΣFy = 0 to find the remaining vertical reaction and ΣFx = 0 if horizontal forces are present.",
+"Check the sum of vertical reactions against the total downward load and verify the moment balance about a second point."
+],
+"Distributed Loads and Equivalent Resultant Loads": [
+"A distributed load w(x) has force per unit length, commonly kN/m. Its equivalent resultant magnitude is the area under the load-intensity diagram: R = ∫w(x)dx.",
+"The resultant acts through the centroid of the load diagram. Its location from A is x̄ = [∫xw(x)dx]/R.",
+"For a uniform load w over length L, R = wL at the midpoint. For a triangular load rising from zero to wmax over L, R = ½wmaxL and acts L/3 from the larger-intensity end.",
+"Replace the distributed load by its resultant only for whole-body equilibrium; do not mistake the resultant force for the local load intensity."
+],
+"Equilibrium of Simply Supported Beams with Multiple Loads": [
+"Replace each distributed load with its equivalent resultant and locate its line of action before taking moments.",
+"Choose a moment centre that removes one or more unknown support reactions. Write the distances from that point to every force's line of action.",
+"Use vertical force balance to obtain the remaining reaction. If horizontal loads are present, also use horizontal force balance.",
+"Check reactions, units and moments. A reaction that becomes negative acts opposite to the direction initially assumed."
+],
+"Frames, Machines and Connected Rigid Bodies": [
+"A frame is a stationary assembly designed to support loads; a machine is an assembly whose members may transmit or modify forces to perform a task.",
+"To analyse connected members, first draw the free-body diagram of the entire assembly to find external reactions. Then isolate individual members or subassemblies.",
+"At an ideal pin connecting two members, the interaction forces on the two separate free-body diagrams are equal and opposite. They act on different bodies.",
+"Identify two-force members: if a member has only two external forces and no couple, those forces must be equal, opposite and collinear."
+],
+"Static Determinacy, Stability and Equilibrium Checks": [
+"Static determinacy concerns whether unknown reactions and internal forces can be found from equilibrium equations alone. Stability concerns whether the support and member arrangement prevents a mechanism or rigid-body motion.",
+"For a planar rigid body, there are three independent equilibrium equations. Having three reaction unknowns is not by itself proof of determinacy; their lines of action must also provide independent restraint.",
+"For a simple plane truss, m + r = 2j is a useful count, where m is members, r is external reaction components and j is joints. The count is necessary for a simple determinate truss but not sufficient to prove stability.",
+"Always check geometry, support arrangement, equation independence, units, force balance and moment balance."
+],
+"Introduction to Structures and Load Paths": [
+"A load path traces how applied loads travel through structural elements to supports and foundations. Every force must be transferred through a connection or contact into the next element.",
+"Identify the load source, the member receiving it, the connections transferring it and the final support. This sequence helps identify which body should be isolated for analysis.",
+"Trusses mainly transfer loads through axial member forces in the ideal model; beams commonly resist bending and shear as well as axial force.",
+"An incomplete or disconnected load path indicates that a structure cannot safely transfer the applied load to its supports."
+],
+"Idealisation and Assumptions of a Plane Truss": [
+"A plane truss has its members and applied loads in one plane. The ideal model assumes straight two-force members, frictionless pin joints, and loads and support reactions applied at joints.",
+"Because each ideal member is a two-force member, its end forces are equal, opposite and collinear with the member axis. The internal action is axial tension or compression.",
+"Real trusses may have self-weight, eccentric connections, joint rigidity and member bending. The ideal model neglects or simplifies these effects when they are small or treated separately.",
+"Check whether loads act at joints. A load applied between joints can cause bending and may require a different model."
+],
+"Joints, Members, Supports and Truss Geometry": [
+"Name a member by its end joints, such as AB. Name a joint by its letter. Keep labels consistent between the whole-truss diagram and each joint diagram.",
+"For a member at angle θ from horizontal, the force components have magnitudes F cos θ horizontally and F sin θ vertically. Determine signs from the arrow direction and quadrant.",
+"A pin support in a planar truss usually provides horizontal and vertical reactions; a roller on a horizontal surface usually provides one vertical reaction.",
+"Mark all dimensions and angles on the truss sketch. Incorrect geometry produces incorrect force components even when the equilibrium algebra is correct."
+],
+"Tension and Compression in Truss Members": [
+"Tension pulls outward at the ends of a member and tends to elongate it. Compression pushes inward and tends to shorten it.",
+"Assume unknown member forces are tensile and draw arrows away from the joint. A positive answer confirms tension; a negative answer means compression under this convention.",
+"At a shared pin joint, the member's force direction on the adjacent joint is opposite. Keep the action-reaction directions consistent when moving from one joint to another.",
+"Compression members may be vulnerable to buckling, so force type is an important engineering result, not just a label."
+],
+"Support Reactions of a Plane Truss": [
+"Treat the complete truss as one rigid body before solving internal member forces. Replace supports with their reaction components and include all external loads.",
+"Use ΣMA = 0 or ΣMB = 0 to calculate a reaction without the other support reaction appearing in the equation.",
+"Use ΣFy = 0 and ΣFx = 0 to find remaining reaction components. For vertical loading and a horizontal roller, the horizontal reaction may be zero.",
+"Verify that upward and downward forces balance and that moments about a second support also balance."
+],
+"Method of Joints: Procedure and Equations": [
+"Find the external support reactions first. Select an end joint or another joint with at most two unknown member forces.",
+"Draw the isolated joint as a particle. Assume unknown member forces are tensile and point away from the joint.",
+"Resolve inclined members into x and y components, then write ΣFx = 0 and ΣFy = 0 as separate equations.",
+"Move to a neighbouring joint only after enough member forces are known. Record every result with a member label, magnitude and T or C designation."
+],
+"Method of Joints: Worked Analysis of an Inclined Member": [
+"Identify the angle reference. If θ is measured from the horizontal, the horizontal component is F cos θ and the vertical component is F sin θ.",
+"Choose the equation containing the fewest unknowns first. A vertical equation may directly determine a diagonal force when only one member contributes vertically.",
+"Substitute the diagonal force into the horizontal equation to find the horizontal member force.",
+"Use the sign of each result to decide tension or compression. State the magnitude as a positive number with its force type."
+],
+"Zero-Force Members": [
+"At an unloaded joint with only two non-collinear members, equilibrium in two directions requires both member forces to be zero.",
+"At an unloaded joint with three members, if two are collinear, the third non-collinear member has zero force because it is the only member with a component perpendicular to the collinear pair.",
+"An applied load or support reaction at the joint invalidates these simple inspection rules.",
+"A zero-force member for one load case may still be needed for stability, construction, or another load case."
+],
+"Method of Sections: Cutting a Truss": [
+"Draw an imaginary cut through the member forces of interest. The cut exposes internal axial forces as external forces on the isolated part.",
+"Choose a cut that crosses no more than three unknown member forces when possible. Isolate the side with fewer loads and reactions.",
+"Apply ΣFx = 0, ΣFy = 0 and ΣMO = 0. Taking moments at the intersection of two unknown member-force lines can eliminate those forces.",
+"Show the cut clearly and draw the assumed directions of every cut force on the isolated free-body diagram."
+],
+"Choosing Between the Method of Joints and Sections": [
+"Use the method of joints when many or all member forces are required and a sequence of joints can be solved with no more than two unknowns at each step.",
+"Use the method of sections when only a few selected member forces are required, especially when those members are far from an easily solvable end joint.",
+"Both methods use the same ideal truss assumptions and equilibrium laws. A combined solution is often the most efficient.",
+"Explain why the chosen method is efficient for the requested members; method choice is part of engineering problem solving."
+],
+"Truss Stability, Determinacy and Common Structural Forms": [
+"A triangle is geometrically stable under ideal pin connections, whereas a four-sided pin-jointed panel without a diagonal can distort into a mechanism.",
+"For a simple plane truss, compare m + r with 2j. Equality is a useful count for a statically determinate simple truss, but geometry must still be checked for instability or special arrangements.",
+"Too few independent restraints can make a structure unstable. Extra restraints or members may make it statically indeterminate, requiring compatibility or deformation methods beyond basic statics.",
+"Do not rely on counting alone: inspect whether members form stable triangles and whether supports prevent translation and rotation."
+],
+"Complete Truss Analysis and Engineering Applications": [
+"Start with the complete truss diagram, idealisation assumptions, joint labels, dimensions and applied loads.",
+"Calculate support reactions from whole-truss equilibrium. Identify any zero-force members using valid joint conditions.",
+"Choose the method of joints, method of sections or a combination. Resolve member forces, solve equations and record tension or compression.",
+"Finish with a global equilibrium check, consistent units, sensible significant figures and a clear table of member forces."
+]
+});
+
+Object.assign(deeperLearning, {
+"Introduction to Three-Dimensional Force Systems": {meaning:"A spatial force system acts in three dimensions, so a force can have components along x, y and z. This is essential for cables attached to towers, guy wires and machine components whose lines of action do not lie in one plane.",symbols:"F = Fxi + Fyj + Fzk; F is magnitude in N or kN; Fx, Fy and Fz are signed components; α, β and γ are direction angles measured from the positive axes.",method:"Draw a right-handed coordinate system, express each force in components, then add or balance the components axis by axis. Use the geometry given in the question to establish direction.",caution:"Do not use a 2D triangle when a force has a non-zero component out of the plane. Keep the sign of each coordinate component.",check:"A force has components (3, −4, 12) kN. Calculate its magnitude and identify which coordinate component points in a negative direction."},
+"Position Vectors and Coordinate Geometry in 3D": {meaning:"A position vector describes the displacement from one point to another. It provides the direction needed to express cable forces and the lever arm needed to calculate moments.",symbols:"rAB = (xB−xA)i + (yB−yA)j + (zB−zA)k; length L = |rAB| in metres; unit vector uAB = rAB/L.",method:"Write the start point and end point, subtract start from end in each coordinate, calculate the length, then divide each component by that length to form the unit vector.",caution:"Reversing the point order reverses every vector component. Check that the unit vector has magnitude one.",check:"For A(1,2,0) m and B(4,6,0) m, find rAB and its length."},
+"Forces Along Cables and 3D Members": {meaning:"A cable transmits tension along its own straight line. Geometry determines direction; the unknown tension determines magnitude. A cable cannot support compression.",symbols:"FAB = T uAB; T in N or kN; uAB is a dimensionless unit vector directed from the joint toward the cable's other end.",method:"Find the coordinate difference from the joint to the cable anchor, divide by cable length to obtain u, and multiply by T. Insert the components into the particle equilibrium equations.",caution:"Do not use the same force direction at both cable ends. The forces on the two connected bodies are equal and opposite.",check:"If uAB = (0.6,0,0.8) and T = 500 N, write the cable-force vector."},
+"Resultant of Several 3D Forces": {meaning:"The resultant is the single vector that has the same combined translational effect as all the concurrent forces. It is obtained by summing their components.",symbols:"Rx = ΣFx, Ry = ΣFy, Rz = ΣFz; R = √(Rx²+Ry²+Rz²). Components and resultant use N or kN.",method:"Resolve each force, create a signed component table, sum each column, then calculate magnitude and direction angles. Retain signs until the final direction is interpreted.",caution:"Adding force magnitudes instead of vector components gives an incorrect answer unless all forces are collinear and aligned.",check:"Two forces have components (2,1,0) kN and (−1,3,2) kN. Find their resultant components and magnitude."},
+"Equilibrium of a Particle in 3D": {meaning:"A particle in space is in equilibrium only if its net force is zero in all three independent coordinate directions. A cable ring is a common idealisation.",symbols:"ΣFx = 0, ΣFy = 0, ΣFz = 0. Cable force = T u, with T in N or kN.",method:"Draw the particle FBD, express each cable force using a unit vector, write one equation per axis and solve the simultaneous equations.",caution:"A particle equilibrium problem in 3D needs all three component equations; omitting one direction can leave an incorrect or incomplete result.",check:"Why can two force equations be insufficient to analyse a ring connected to cables in three-dimensional space?"},
+"Moment of a 3D Force about a Point": {meaning:"A force may cause rotation about a point in any spatial direction. The cross product combines the lever-arm vector and force vector to give the moment vector.",symbols:"MO = r × F; Mx = yFz−zFy, My = zFx−xFz, Mz = xFy−yFx. Moment units are N·m or kN·m.",method:"Choose O, write r from O to the force line, express F in components, calculate the cross product and interpret the vector direction with the right-hand rule.",caution:"The position vector must start at the moment centre. Reversing it reverses the moment vector.",check:"If r = (0.2,0,0) m and F = (0,100,0) N, calculate the moment vector about O."},
+"Moment of a Force about a Coordinate Axis": {meaning:"The moment about a specified axis is the component of the moment vector parallel to that axis. It measures the force's tendency to rotate the body about that axis.",symbols:"MO = r × F; M_axis = u_axis · MO. For coordinate axes, use the corresponding x, y or z component.",method:"Calculate the full moment vector about a point on the axis, then take its scalar projection onto the unit vector along the axis.",caution:"The moment magnitude is not automatically the moment about the selected axis. Project onto the axis direction.",check:"If MO = (8,−3,5) N·m, what is the moment about the z-axis?"},
+"Couples and Equivalent Systems in 3D": {meaning:"A couple produces pure rotational effect with zero net force. A general spatial force system can be replaced at a chosen point by a resultant force and a resultant moment.",symbols:"Mc = Fd; R = ΣF; MO = Σ(r × F) + ΣMc. Force units N or kN; moment units N·m or kN·m.",method:"Add all force vectors to obtain R. Calculate each force's moment about O, add all applied couples, and report the pair (R, MO).",caution:"A nonzero resultant force and a nonzero resultant moment are both possible. Do not discard the moment when moving forces to a reference point.",check:"Why is a pure couple unchanged when its reference point is moved?"},
+"Introduction to Equilibrium and the Conditions for Equilibrium": {meaning:"Equilibrium is the condition in which external actions do not cause linear or angular acceleration. A body at rest must have balanced forces and balanced moments.",symbols:"For planar rigid bodies: ΣFx=0, ΣFy=0, ΣMO=0. Force is measured in N or kN; moment in N·m or kN·m.",method:"Select the body, draw its FBD, choose axes and a moment centre, then write force and moment balance equations. Check support stability as well as algebraic balance.",caution:"Zero resultant force alone does not guarantee rigid-body equilibrium; a nonzero couple could still cause rotation.",check:"Can a body have zero resultant force but a nonzero resultant moment? Explain what would happen."},
+"Free-Body Diagrams: Isolation and External Forces": {meaning:"A free-body diagram is the force model of one isolated body. It replaces the surrounding supports and contacts with the actions they exert on that body.",symbols:"Typical 2D reactions: pin Ax, Ay; roller normal reaction; fixed support Ax, Ay and MA. Weight W=mg acts vertically downward through the centre of gravity.",method:"Choose the body, remove its surroundings, draw all external loads and reactions, mark dimensions, and label axes and unknowns. Do not draw internal forces between parts of the same isolated body.",caution:"Leaving out a support reaction or including a force that acts on another body changes the mathematical model.",check:"For a beam with a pin at A and roller at B, list all reaction components before writing equations."},
+"Equilibrium of a Particle in Two Dimensions": {meaning:"A particle has no significant size for the problem, so only translational force balance is considered. Two perpendicular force sums must vanish.",symbols:"ΣFx=0 and ΣFy=0; Fx and Fy are signed components in N or kN.",method:"Resolve inclined forces, write horizontal and vertical sums separately, solve the unknowns, and check the two residual sums.",caution:"Use sine and cosine based on the angle's reference axis, not from memory. Confirm signs from the force direction.",check:"A 100 N force acts 30° above +x. Find its x and y components."},
+"Equilibrium of a Particle in Three Dimensions": {meaning:"A spatial particle is balanced only when the force sum is zero in x, y and z. This is used for cable rings and joints in space.",symbols:"ΣFx=0, ΣFy=0, ΣFz=0; force components and cable tensions are in N or kN.",method:"Express forces along their known lines using unit vectors, then solve the three scalar equations simultaneously.",caution:"Do not treat a spatial joint as planar merely because its sketch is drawn on a flat page.",check:"What are the three scalar equilibrium equations for a particle in 3D?"},
+"Equilibrium of a Rigid Body in Two Dimensions": {meaning:"A rigid body can translate horizontally, translate vertically and rotate in a plane. Force and moment equilibrium prevent these three independent motions.",symbols:"ΣFx=0; ΣFy=0; ΣMO=0. Moment = force × perpendicular distance, with units N·m or kN·m.",method:"Draw the complete FBD. Use moments about a point that eliminates unknown reactions, then use force sums for the remaining unknowns.",caution:"Taking moments about a point requires perpendicular distances or vector moments; do not multiply by an arbitrary beam distance.",check:"Why are three independent equilibrium equations available for a planar rigid body?"},
+"Equilibrium of a Rigid Body in Three Dimensions": {meaning:"A free rigid body in 3D has three possible translations and three possible rotations. All six must be prevented for full equilibrium.",symbols:"ΣFx=ΣFy=ΣFz=0 and ΣMx=ΣMy=ΣMz=0.",method:"Draw the 3D FBD, identify every support restraint, write three force equations and three moment equations, and solve the independent unknowns.",caution:"Do not assume that six equations always produce a unique answer; equations may be dependent or the support arrangement may be unstable.",check:"Name the six scalar equilibrium equations for a 3D rigid body."},
+"Types of Supports and Their Reaction Components": {meaning:"A support's reactions represent the motions it prevents. The ideal support model controls how many unknown reactions appear on the FBD.",symbols:"In 2D: roller = one force; pin = two force components; fixed = two force components and one moment. Cable = tension along cable.",method:"Identify the support symbol and surface orientation, determine the restrained directions, then draw only the corresponding reactions.",caution:"A roller reaction is normal to the contact surface, not necessarily vertical if the surface is inclined.",check:"How many reaction unknowns does a fixed support provide in a planar model?"},
+"Solving Support Reactions for Beams": {meaning:"Support reactions are the forces and moments that transfer beam loads to the supporting structure. They are found by treating the beam as one rigid body.",symbols:"ΣFx=0, ΣFy=0, ΣMA=0; point load P in kN; span and distances in m; reaction forces in kN.",method:"Replace supports by reactions, take moments about one support, solve the other reaction, then use force balance for the remaining reaction.",caution:"Use the correct distance from the moment centre to each force's line of action, and keep kN·m units in moment equations.",check:"A 10 kN point load acts 2 m from A on a 6 m simply supported beam. Which moment equation finds the reaction at B?"},
+"Distributed Loads and Equivalent Resultant Loads": {meaning:"A distributed load spreads force over a length. Its equivalent resultant is the total area under the load diagram, acting at that diagram's centroid.",symbols:"w in kN/m; R=∫w dx in kN; x̄=∫xw dx/R in m. Uniform load: R=wL at L/2. Triangular load: R=½wmaxL at L/3 from the high end.",method:"Sketch the load-intensity shape, calculate its area for the resultant, find the centroid location and replace the distribution by that single force for global equilibrium.",caution:"Do not place a triangular load resultant at the midpoint; its centroid is one-third of the base from the larger-intensity end.",check:"A 4 kN/m uniform load covers 5 m. Find its resultant and location."},
+"Equilibrium of Simply Supported Beams with Multiple Loads": {meaning:"Multiple point loads, couples and distributed loads share the load between supports. Their effects are combined through the three planar equilibrium equations.",symbols:"ΣFx=0, ΣFy=0, ΣMA=0; convert UDLs using R=wL and use consistent kN and m.",method:"Replace each distributed load with a resultant at its centroid, draw the beam FBD, calculate one reaction from moments and the others from force balance.",caution:"Do not omit the moment of an applied couple; a couple contributes a moment but no net force.",check:"What information is needed to replace a triangular distributed load with an equivalent point load?"},
+"Frames, Machines and Connected Rigid Bodies": {meaning:"Frames and machines contain multiple connected members. Whole-assembly equilibrium gives external reactions, while member-by-member diagrams reveal connection forces.",symbols:"At an ideal pin, interaction components Ax and Ay appear as equal and opposite forces on the two connected member diagrams.",method:"First isolate the whole assembly. Then isolate individual members, apply equilibrium and use action-reaction pairs at connections. Identify any two-force members to simplify unknown directions.",caution:"Do not include internal connection forces on the whole-assembly FBD; they cancel within the assembly but appear on individual member diagrams.",check:"Why do pin forces appear on separate member diagrams but not on the complete assembly diagram?"},
+"Static Determinacy, Stability and Equilibrium Checks": {meaning:"Determinacy asks whether equilibrium alone can find the unknown forces. Stability asks whether the structure has enough properly arranged restraints to prevent motion or a mechanism.",symbols:"Planar rigid body has 3 equilibrium equations. Simple plane truss count: m+r=2j, where m=members, r=reaction components and j=joints.",method:"Count unknowns and equations, then inspect the support and member geometry. Solve equilibrium and verify all force and moment sums.",caution:"Meeting a counting equation does not prove stability; special geometry or dependent restraints can still create a mechanism.",check:"A simple truss has m=8, r=3 and j=5. Does it satisfy m+r=2j? What further check is needed?"},
+"Introduction to Structures and Load Paths": {meaning:"A load path is the connected sequence through which loads are transferred from their point of application to supports and foundations. It is the physical story behind structural analysis.",symbols:"Load may be represented as force P (N or kN), distributed intensity w (N/m or kN/m), and support reactions (N or kN).",method:"Trace the load from its application point through each member and connection. Identify where forces change direction or are transferred between elements.",caution:"Do not analyse a member without understanding how it is connected and supported by the rest of the structure.",check:"Trace the load path of a roof load through a truss to its foundations."},
+"Idealisation and Assumptions of a Plane Truss": {meaning:"The ideal plane-truss model converts a complicated real structure into pin-connected straight members that carry axial forces. It is an approximation that is useful when loads act at joints and member bending is small.",symbols:"Member axial force N or kN; joint coordinates and lengths in m; force direction along each member centreline.",method:"Check planarity, joint loading, member straightness and support assumptions before applying the method of joints or sections.",caution:"A load applied midway along a truss member can cause bending; do not automatically treat that member as a pure two-force member.",check:"Why are ideal truss members assumed to carry only axial tension or compression?"},
+"Joints, Members, Supports and Truss Geometry": {meaning:"The truss geometry determines the direction of every member force and therefore its components at a joint. A correct member-force calculation depends on accurate joint coordinates and angles.",symbols:"For member force F at angle θ from horizontal: Fx=Fcosθ, Fy=Fsinθ; force in kN.",method:"Label joints, members and dimensions, calculate member angles from geometry, and use consistent axes at each joint.",caution:"If the angle is measured from the vertical, the sine and cosine component roles change. Read the diagram's angle reference.",check:"A member rises 3 m over a horizontal run of 4 m. Find its length and angle above horizontal."},
+"Tension and Compression in Truss Members": {meaning:"Axial tension tends to lengthen a member; axial compression tends to shorten it. Compression may also cause buckling depending on member slenderness and end restraint.",symbols:"Axial force N or kN; positive under the assumed tension convention means tension, negative means compression.",method:"Assume member forces pull away from a joint, solve equilibrium and interpret each sign. State force magnitude and member condition.",caution:"Do not label a negative algebraic result as a negative physical force. Report its positive magnitude and compression state.",check:"A member force solves as −18 kN when tension is assumed positive. How should it be reported?"},
+"Support Reactions of a Plane Truss": {meaning:"External support reactions balance the applied loads on the complete truss. They must be known before most joint calculations can begin.",symbols:"Ax, Ay, By in kN; distances in m; moment in kN·m.",method:"Draw the whole-truss FBD, take moments about a support, then use horizontal and vertical force balance for remaining reactions.",caution:"Do not calculate member forces before accounting for the external support reactions that act on the truss.",check:"For a 6 m span with a 12 kN load 2 m from A, find the two vertical reactions."},
+"Method of Joints: Procedure and Equations": {meaning:"Each ideal pin joint is a particle in equilibrium. The member forces meeting at that pin must balance the external load at the joint.",symbols:"ΣFx=0 and ΣFy=0; member forces in N or kN; angle θ measured from the stated axis.",method:"Calculate reactions, select a joint with at most two unknowns, draw the joint FBD, resolve inclined members and solve. Continue to adjacent joints.",caution:"Do not include forces from members that do not connect to the selected joint. Draw only forces acting on the isolated joint.",check:"Why is a joint with three unknown member forces usually not the best starting point for the basic method of joints?"},
+"Method of Joints: Worked Analysis of an Inclined Member": {meaning:"An inclined member contributes both horizontal and vertical components. Equilibrium at the joint determines its axial force and the force in connected members.",symbols:"F_x=Fcosθ, F_y=Fsinθ; ΣFx=0 and ΣFy=0; forces in kN.",method:"Use the equation with the fewest unknowns first, solve the diagonal member force, then substitute into the other equation.",caution:"Confirm whether the angle is measured from horizontal or vertical before choosing sine and cosine.",check:"A diagonal member at 30° above horizontal supplies 6 kN upward. Find its axial force magnitude."},
+"Zero-Force Members": {meaning:"A zero-force member has zero axial force for the current idealised load case. Such a member may still brace the structure or carry force under a different load case.",symbols:"F_member=0 kN for the analysed load case.",method:"Inspect unloaded joints and apply the two standard geometry rules before solving the remaining members.",caution:"Do not remove a zero-force member from the actual structure based only on one loading case.",check:"At an unloaded joint, three members meet; two are collinear. Which member has zero force?"},
+"Method of Sections: Cutting a Truss": {meaning:"A section cut exposes internal member forces so that a selected part of the truss can be analysed as a rigid body.",symbols:"ΣFx=0, ΣFy=0, ΣMO=0; cut-member forces in kN; moments in kN·m.",method:"Cut through the required members, isolate the simpler side, draw the cut forces, then use moments and force sums to solve.",caution:"A planar section normally should not cross more than three unknown member forces if only the three equilibrium equations are available.",check:"Why can taking moments at the intersection of two cut-member force lines simplify the calculation of the third force?"},
+"Choosing Between the Method of Joints and Sections": {meaning:"The method of joints is a systematic route through many members; the method of sections targets selected member forces directly. Both are based on the same equilibrium laws.",symbols:"Joints use two force equations per joint. A planar rigid-body section uses ΣFx, ΣFy and ΣM.",method:"List the member forces requested. If most members are needed, plan a sequence of joints; if only a few members are needed, consider a section cut.",caution:"A section cut that crosses too many unknowns may be harder, not easier, than solving joints.",check:"Which method would you choose to find one central member force in a large truss, and why?"},
+"Truss Stability, Determinacy and Common Structural Forms": {meaning:"A truss must resist deformation as a mechanism and must have enough support restraints. Member count is a useful first test but the actual arrangement determines geometric stability.",symbols:"m=number of members; r=external reaction components; j=number of joints. For a simple determinate plane truss, m+r=2j.",method:"Count members, joints and reaction components, compare the count, then inspect triangulation and support geometry for instability.",caution:"The equality m+r=2j is not a proof of stability for every possible arrangement.",check:"What geometric feature makes a triangular pin-jointed panel stable compared with an unbraced rectangular panel?"},
+"Complete Truss Analysis and Engineering Applications": {meaning:"A complete analysis combines structural modelling, external reaction calculation, member-force analysis and interpretation of results for design decisions.",symbols:"Forces in N or kN, lengths in m, moments in N·m or kN·m, and member state T or C.",method:"State assumptions, draw the full FBD, calculate reactions, identify zero-force members, choose joints or sections, solve and check global equilibrium.",caution:"A list of force magnitudes without member labels, units and tension/compression states is incomplete.",check:"Write the ordered steps you would follow to analyse a simply supported roof truss."}
+});
+
+Object.assign(engineeringConnections, {
+"Introduction to Three-Dimensional Force Systems": {application:"Guy wires stabilising a radio mast pull in different spatial directions. A 3D vector model captures their combined effect on the mast attachment.",miniTask:"Draw three axes and sketch a cable force with non-zero x, y and z components."},
+"Position Vectors and Coordinate Geometry in 3D": {application:"Surveyed coordinates of two tower connection points can define a cable's exact direction and length for force analysis.",miniTask:"Choose two 3D points and calculate the displacement vector between them."},
+"Forces Along Cables and 3D Members": {application:"A crane boom may be stabilised by cables anchored at different heights and horizontal offsets. Unit vectors turn their geometry into force components.",miniTask:"Sketch a cable from a joint to an anchor point and label the direction vector and tension."},
+"Resultant of Several 3D Forces": {application:"Several guy wires meeting at a mast collar create a spatial resultant. The resultant helps determine the net load transferred into the mast.",miniTask:"Create a signed x-y-z component table for three forces."},
+"Equilibrium of a Particle in 3D": {application:"A small connector ring joining spatial cables is analysed as a particle when its size and rotation do not matter.",miniTask:"Explain how the three equilibrium equations apply to a ring held by three cables."},
+"Moment of a 3D Force about a Point": {application:"A force on a machine bracket may twist it about several axes. The moment vector quantifies the full rotational tendency.",miniTask:"Sketch r and F in 3D and identify the direction of r × F using the right-hand rule."},
+"Moment of a Force about a Coordinate Axis": {application:"A shaft designer may need the torque about the shaft's own axis rather than the complete moment vector.",miniTask:"Explain the difference between the z-component of a moment and the magnitude of the full moment vector."},
+"Couples and Equivalent Systems in 3D": {application:"A machine base experiences several off-centre forces and applied torques. Reducing them to a force and moment at the base reference point simplifies the support analysis.",miniTask:"Explain why a general 3D equivalent system needs both R and MO."},
+"Introduction to Equilibrium and the Conditions for Equilibrium": {application:"A stationary crane boom must have balanced forces and moments to remain in its intended position under a suspended load.",miniTask:"Give one example of force balance and one example of moment balance in a stationary object."},
+"Free-Body Diagrams: Isolation and External Forces": {application:"Engineers use FBDs to communicate exactly which loads and reactions are included in a beam or machine calculation.",miniTask:"Draw an FBD of a book resting on a table and identify the action and reaction bodies."},
+"Equilibrium of a Particle in Two Dimensions": {application:"A sign suspended by two cables can be modelled as a particle at the connection point; cable tensions must balance the sign's weight.",miniTask:"Sketch a suspended ring and label the two cable tensions and weight."},
+"Equilibrium of a Particle in Three Dimensions": {application:"A suspended lighting fixture attached to three cables in different directions is a practical 3D particle-equilibrium problem.",miniTask:"List the three independent directions in which the cable forces must balance."},
+"Equilibrium of a Rigid Body in Two Dimensions": {application:"A cantilever bracket carrying a sign must resist both the net force and the turning effect created by the sign's weight.",miniTask:"Draw a bracket fixed to a wall and identify the reaction moment."},
+"Equilibrium of a Rigid Body in Three Dimensions": {application:"A machine casing bolted to a base may be subjected to forces and torques in all three directions.",miniTask:"List the six independent force and moment balances for a 3D body."},
+"Types of Supports and Their Reaction Components": {application:"Bridge bearings, building columns and bolted machine bases restrain different motions and therefore develop different reaction components.",miniTask:"Find one real-world example of a pin-like, roller-like and fixed connection."},
+"Solving Support Reactions for Beams": {application:"Floor beams transfer slab and occupancy loads to columns or walls. Reaction calculations show the load delivered to each support.",miniTask:"Draw a beam with one point load and calculate its support reactions."},
+"Distributed Loads and Equivalent Resultant Loads": {application:"A beam carrying a wall or floor slab experiences load spread over its length. Replacing the distribution by its resultant simplifies overall equilibrium.",miniTask:"Sketch uniform and triangular load diagrams and mark their resultant locations."},
+"Equilibrium of Simply Supported Beams with Multiple Loads": {application:"Bridge girders and floor beams carry several loads at once. Equilibrium combines their effects to determine support reactions.",miniTask:"Create a beam sketch with two point loads and a UDL; label every distance."},
+"Frames, Machines and Connected Rigid Bodies": {application:"A lifting mechanism contains links and pins that transfer forces between members. Analysing the whole machine and then its links reveals the internal connection loads.",miniTask:"Draw two links joined by a pin and mark equal-and-opposite pin forces on their separate FBDs."},
+"Static Determinacy, Stability and Equilibrium Checks": {application:"Before detailed design, engineers check whether a structure has adequate restraints and whether its reactions can be found using statics alone.",miniTask:"Compare a triangular frame with an unbraced rectangular pin-jointed frame."},
+"Introduction to Structures and Load Paths": {application:"In a roof system, loads pass from roof sheeting to purlins, trusses, columns and foundations. Understanding this path helps identify critical members and connections.",miniTask:"Draw the load path for a small roof from covering to ground."},
+"Idealisation and Assumptions of a Plane Truss": {application:"Bridge and roof trusses are often analysed using an ideal pin-jointed model before more detailed design checks are carried out.",miniTask:"Identify one idealisation in a truss model that differs from a real fabricated connection."},
+"Joints, Members, Supports and Truss Geometry": {application:"A fabricator uses joint coordinates and member lengths to cut steel sections and position gusset plates accurately.",miniTask:"Draw a triangular truss, label all joints and calculate one member angle."},
+"Tension and Compression in Truss Members": {application:"A truss member in compression may require a buckling check, while a tension member may require checks on yielding and connection strength.",miniTask:"Explain why compression members need a stability check in addition to a force calculation."},
+"Support Reactions of a Plane Truss": {application:"Truss reactions are transferred into bearings, columns or walls. Their magnitude and direction inform the design of those supports.",miniTask:"Sketch a truss supported by a pin and a roller and show the reaction components."},
+"Method of Joints: Procedure and Equations": {application:"The method of joints is used to determine axial forces throughout a roof or bridge truss when a full member-force schedule is needed.",miniTask:"Choose a joint and list the equations you would write before solving."},
+"Method of Joints: Worked Analysis of an Inclined Member": {application:"Inclined web members transfer vertical and horizontal components between the top and bottom chords of a truss.",miniTask:"Draw a diagonal member at 40° and show how its force resolves into two components."},
+"Zero-Force Members": {application:"Some web members may be zero-force members under a particular load arrangement, yet provide restraint against other load cases or during erection.",miniTask:"Draw both zero-force member rules and explain their conditions."},
+"Method of Sections: Cutting a Truss": {application:"An engineer checking a critical central chord may use a section cut to find its force without calculating every member from the end support.",miniTask:"Draw a cut through three members and mark a convenient moment centre."},
+"Choosing Between the Method of Joints and Sections": {application:"Efficient analysis saves time when checking a large truss. A targeted section can find a critical member while joints can complete a full force schedule.",miniTask:"Describe a situation in which combining both methods would be efficient."},
+"Truss Stability, Determinacy and Common Structural Forms": {application:"Triangulation and adequate support restraint are essential in roof trusses, bridge trusses and towers to prevent a mechanism.",miniTask:"Compare the stability of a triangle and an unbraced quadrilateral."},
+"Complete Truss Analysis and Engineering Applications": {application:"A final member-force schedule supports later design checks for member strength, buckling, connection capacity and serviceability.",miniTask:"Prepare a checklist of the information an engineer should include in a truss-analysis report."}
+});
+
+Object.assign(workedSteps, {
+"Rectangular Components in Space": ["Given F = 3i + 4j + 12k N.", "Use F = √(Fx² + Fy² + Fz²).", "F = √(3² + 4² + 12²) = √169.", "Therefore F = 13 N."],
+"Equilibrium of a Particle in 3D": ["A particle is acted on by 3 N in +x, 4 N in +y and an unknown balancing force.", "For equilibrium, the unknown components must be Fx = −3 N, Fy = −4 N and Fz = 0 N.", "Magnitude = √[(-3)² + (-4)² + 0²] = 5 N.", "The balancing force is 5 N directed opposite the known resultant."],
+"Moment of a 3D Force about a Point": ["Given r = 0.2i m and F = 100j N.", "M_O = r × F = (0.2i) × (100j).", "Using i × j = k: M_O = 20k N·m.", "The moment is 20 N·m in the positive z direction."],
+"Equilibrium of a Particle in Two Dimensions": ["A ring is acted on by a 100 N force at 30° above +x.", "Resolve: Fx = 100 cos 30° = 86.60 N; Fy = 100 sin 30° = 50.0 N.", "For equilibrium, the balancing force components are −86.60 N and −50.0 N.", "Its magnitude is √(86.60² + 50.0²) = 100 N, opposite the applied force."],
+"Solving Support Reactions for Beams": ["A 6 m simply supported beam carries a 12 kN point load 2 m from A.", "Take moments about A: ΣMA = 0 gives By(6) − 12(2) = 0.", "By = 24/6 = 4 kN upward.", "Use ΣFy = 0: Ay + 4 − 12 = 0, so Ay = 8 kN upward.", "Check: 8 + 4 = 12 kN, equal to the applied load."],
+"Distributed Loads and Equivalent Resultant Loads": ["A uniform load of 4 kN/m acts over 5 m.", "Resultant R = wL = 4 × 5 = 20 kN.", "For a uniform load, the resultant acts at the midpoint: x = L/2 = 2.5 m from either end.", "Replace the distributed load by a 20 kN downward point force at 2.5 m for whole-beam equilibrium."],
+"Equilibrium of Simply Supported Beams with Multiple Loads": ["A 6 m beam carries 10 kN at 2 m from A and a 2 kN/m UDL over the full span.", "Replace the UDL by R = 2 × 6 = 12 kN at 3 m from A.", "Moments about A: By(6) − 10(2) − 12(3) = 0, so By = 56/6 = 9.33 kN.", "Vertical balance: Ay + 9.33 − 10 − 12 = 0, so Ay = 12.67 kN.", "Check: reactions total 22 kN, equal to total applied load."],
+"Support Reactions of a Plane Truss": ["A 6 m truss span carries a 12 kN vertical load 2 m from pin A; a roller is at B.", "Take moments about A: By(6) − 12(2) = 0.", "By = 24/6 = 4 kN upward.", "Vertical balance gives Ay = 12 − 4 = 8 kN upward; horizontal balance gives Ax = 0."],
+"Method of Joints: Worked Analysis of an Inclined Member": ["At a joint, a 6 kN downward load is balanced by a diagonal member at 30° above the horizontal and a horizontal member.", "Vertical equilibrium: Fd sin 30° − 6 = 0.", "Fd = 6/0.5 = 12 kN.", "Horizontal component = 12 cos 30° = 10.39 kN; the horizontal member balances this component in the opposite direction.", "State each member's tension or compression from the assumed arrows and solved signs."],
+"Truss Stability, Determinacy and Common Structural Forms": ["Given a simple plane truss with j = 5 joints, m = 7 members and r = 3 reaction components.", "Calculate m + r = 7 + 3 = 10.", "Calculate 2j = 2 × 5 = 10.", "The count is satisfied. This is a necessary count for a simple determinate truss, but inspect the geometry and supports to confirm stability."]
+});
+
 export function generateStaticParams() {
   return Object.keys(units).map((unit) => ({ unit }));
 }
