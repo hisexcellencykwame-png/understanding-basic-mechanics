@@ -9,8 +9,8 @@
 .course-callout b,.practice-note b{color:var(--navy);white-space:nowrap}
 .course-unit-list{max-width:1050px;margin:0 auto;padding:38px 24px 75px;display:grid;gap:16px}
 .course-unit{display:grid;grid-template-columns:82px 1fr;gap:22px;padding:26px;background:#fff;border:1px solid #e1e8f0;border-radius:13px;box-shadow:0 7px 22px #153b7008}
-.course-unit-number{font:800 34px Manrope;color:#c28b2b}
-.course-unit-content h2{font:800 21px Manrope;color:var(--navy);margin:8px 0}
+.course-unit-number{font:800 34px Sora;color:#c28b2b}
+.course-unit-content h2{font:800 21px Sora;color:var(--navy);margin:8px 0}
 .course-unit-content p{color:#68798d;font-size:13px;line-height:1.7;margin:0 0 10px}
 .course-unit-content .primary-button{margin-top:8px}
 .lesson-intro{padding-bottom:34px}
@@ -20,22 +20,22 @@
 .lesson-main{display:grid;gap:17px}
 .lesson-card,.sidebar-card{background:#fff;border:1px solid #e1e8f0;border-radius:12px;padding:25px}
 .lesson-index{font-size:10px;font-weight:800;letter-spacing:.15em;color:#b47a18}
-.lesson-card h2{font:800 22px Manrope;color:var(--navy);margin:10px 0}
+.lesson-card h2{font:800 22px Sora;color:var(--navy);margin:10px 0}
 .lesson-card>p{font-size:14px;color:#5e7086;line-height:1.85;margin:0}
 .formula-box{margin-top:18px;background:#f0f5fb;border:1px solid #dce8f5;border-radius:9px;padding:15px 17px;display:grid;gap:8px}
 .formula-box span{font-size:9px;letter-spacing:.14em;font-weight:800;color:#54769b}
-.formula-box strong{font:700 18px Manrope;color:#163b69}
+.formula-box strong{font:700 18px Sora;color:#163b69}
 .example-box{margin-top:15px;padding:15px 17px;background:#fff9ed;border-radius:9px;border:1px solid #f4e5c6}
 .example-box b{color:#8d641d;font-size:12px}.example-box p{font-size:13px;line-height:1.7;color:#665b46;margin:6px 0 0}
 .takeaway{display:flex;gap:12px;margin-top:17px;padding-top:14px;border-top:1px solid #edf1f6;font-size:12px;line-height:1.6;color:#53677d}
 .takeaway b{color:#1c7a60;white-space:nowrap}
 .lesson-sidebar{display:grid;gap:14px;position:sticky;top:18px}
-.sidebar-card h3{font:800 17px Manrope;color:var(--navy);line-height:1.4}
+.sidebar-card h3{font:800 17px Sora;color:var(--navy);line-height:1.4}
 .sidebar-card p,.sidebar-card li{font-size:12px;color:#697a8e;line-height:1.8}
 .sidebar-card ol{padding-left:18px}
 .sidebar-card .primary-button{font-size:11px;padding:12px 14px;gap:12px}
 .practice-section{padding:55px max(8vw,24px) 70px;background:#edf4fb}
-.practice-section h2{font:800 30px Manrope;color:var(--navy);margin:10px 0}
+.practice-section h2{font:800 30px Sora;color:var(--navy);margin:10px 0}
 .practice-section>p{color:#62748a;font-size:13px}
 .practice-section ol{max-width:850px;padding-left:24px;color:#42566e;font-size:14px;line-height:2.2}
 .practice-note{margin:25px 0;display:block}
@@ -67,7 +67,7 @@
 
 /* Rich textbook lesson sections */
 .teaching-notes{margin-top:18px;padding:18px 19px;background:#f8fafc;border:1px solid #e7edf4;border-radius:10px}
-.teaching-notes h3,.worked-steps h3{font:800 14px Manrope,sans-serif;color:#17395f;margin:0 0 12px}
+.teaching-notes h3,.worked-steps h3{font:800 14px Sora,sans-serif;color:#17395f;margin:0 0 12px}
 .teaching-notes p{font-size:13px;line-height:1.85;color:#52667d;margin:0 0 10px}
 .teaching-notes p:last-child{margin-bottom:0}
 .worked-steps{margin-top:16px;padding:18px 19px;background:#f0f7f4;border:1px solid #d8ece2;border-radius:10px}
@@ -78,13 +78,13 @@
 
 /* Expanded textbook depth panels */
 .deep-learning{margin-top:18px;padding:20px;background:#fff;border:1px solid #dce7f2;border-radius:11px;box-shadow:0 5px 18px #17395f08}
-.deep-learning h3{font:800 16px Manrope,sans-serif;color:#17395f;margin:0 0 16px}
-.deep-learning h4{font:800 11px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2f6b9d;margin:16px 0 6px}
+.deep-learning h3{font:800 16px Sora,sans-serif;color:#17395f;margin:0 0 16px}
+.deep-learning h4{font:800 11px Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2f6b9d;margin:16px 0 6px}
 .deep-learning>p{font-size:13px;line-height:1.9;color:#4f637a;margin:0}
 .exam-caution,.self-check{margin-top:15px;padding:13px 15px;border-radius:8px}
 .exam-caution{background:#fff7eb;border:1px solid #f2e2c6}
 .self-check{background:#eef6ff;border:1px solid #d9e8f8}
-.exam-caution b,.self-check b{font:800 11px Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.exam-caution b,.self-check b{font:800 11px Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .exam-caution b{color:#97681c}.self-check b{color:#245f91}
 .exam-caution p,.self-check p{font-size:13px;line-height:1.8;color:#586b80;margin:6px 0 0}
 @media(max-width:560px){.deep-learning{padding:15px}.deep-learning>p,.exam-caution p,.self-check p{font-size:12px}}
@@ -92,25 +92,25 @@
 
 /* Real-world engineering connections and independent application tasks */
 .engineering-connection{margin-top:17px;padding:18px 19px;background:linear-gradient(135deg,#f0f7ff,#f8fbff);border:1px solid #d9e8f7;border-radius:10px}
-.engineering-connection h3{font:800 14px Manrope,sans-serif;color:#17395f;margin:0 0 9px}
+.engineering-connection h3{font:800 14px Sora,sans-serif;color:#17395f;margin:0 0 9px}
 .engineering-connection>p,.engineering-connection div p{font-size:13px;line-height:1.85;color:#52677e;margin:0}
 .engineering-connection div{margin-top:13px;padding-top:12px;border-top:1px solid #dce8f4}
-.engineering-connection div b{display:block;font:800 10px Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a2711d;margin-bottom:5px}
+.engineering-connection div b{display:block;font:800 10px Sora,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a2711d;margin-bottom:5px}
 @media(max-width:560px){.engineering-connection{padding:15px}.engineering-connection>p,.engineering-connection div p{font-size:12px}}
 
 
 /* Inline engineering diagrams used throughout all four course units */
 .engineering-diagram{margin:19px 0 20px;padding:16px 18px 14px;background:#fbfdff;border:1px solid #dce7f1;border-radius:12px;overflow:hidden}
 .diagram-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
-.diagram-heading span{font:800 9px Manrope,sans-serif;letter-spacing:.14em;color:#a2711d}
-.diagram-heading b{font:800 14px Manrope,sans-serif;color:#17395f}
+.diagram-heading span{font:800 9px Sora,sans-serif;letter-spacing:.14em;color:#a2711d}
+.diagram-heading b{font:800 14px Sora,sans-serif;color:#17395f}
 .engineering-diagram svg{display:block;max-width:100%;max-height:310px;margin:0 auto}
 .engineering-diagram figcaption{margin-top:8px;padding-top:10px;border-top:1px solid #e6edf4;color:#596d83;font-size:12px;line-height:1.75}
 @media(max-width:560px){.engineering-diagram{padding:12px 10px}.diagram-heading b{font-size:13px}.engineering-diagram figcaption{font-size:11px}.engineering-diagram svg{max-height:235px}}
 
 .pastpaper-unit-callout{margin-top:18px;padding:14px 17px;background:#f0f6fc;border:1px solid #cfdeed;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .pastpaper-unit-callout div{display:grid;gap:4px}
-.pastpaper-unit-callout b{font:800 13px Manrope;color:#173e65}
+.pastpaper-unit-callout b{font:800 13px Sora;color:#173e65}
 .pastpaper-unit-callout span{font-size:11px;color:#60758c;line-height:1.5}
 .pastpaper-unit-callout a{font-size:11px;font-weight:800;color:#1c5b8d;white-space:nowrap}
 @media(max-width:620px){.pastpaper-unit-callout{align-items:flex-start;flex-direction:column}}
@@ -137,3 +137,61 @@
 .practice-answer summary{cursor:pointer;color:#1f6397;font-size:12px;font-weight:800;line-height:1.6}
 .practice-answer summary:focus-visible{outline:2px solid #2464a6;outline-offset:3px;border-radius:3px}
 .practice-answer p{margin:8px 0 0;color:#52677e;font-size:12px;line-height:1.8}
+
+
+/* Course pages — matching the site-wide forest and ivory identity */
+.course-page,.lesson-page{background:#f7faf6;color:#213b36;font-family:'Source Sans 3',Arial,sans-serif}
+.course-header{background:#fffefa;border-bottom-color:#dce7e1;color:#60766e}
+.course-brand{color:#183f3a}
+.course-intro,.lesson-intro{background:linear-gradient(120deg,#eaf2ec,#fffefa 72%)}
+.course-intro h1,.lesson-intro h1{color:#183f3a}
+.course-intro>p,.lesson-intro>p{color:#5d716b}
+.course-callout,.practice-note{border-left-color:#c87945;background:#fffefa;color:#566e66}
+.course-callout b,.practice-note b{color:#183f3a}
+.course-unit{background:#fffefa;border-color:#dce7e1;box-shadow:0 7px 22px rgba(24,63,58,.05)}
+.course-unit-number,.lesson-index{color:#bd744d}
+.course-unit-content h2,.lesson-card h2,.sidebar-card h3,.practice-section h2{color:#183f3a}
+.course-unit-content p,.lesson-card>p,.sidebar-card p,.sidebar-card li{color:#5d716b}
+.text-link,.unit-open-link,.lesson-toc a{color:#347a70}
+.lesson-card,.sidebar-card{background:#fffefa;border-color:#dce7e1}
+.formula-box{background:#edf4ef;border-color:#d7e5dc}
+.formula-box span{color:#557b70}
+.formula-box strong{color:#183f3a}
+.example-box{background:#fcf3ed;border-color:#f0dfd2}
+.example-box b{color:#a65f3e}
+.example-box p{color:#69584d}
+.takeaway{border-top-color:#e5ece7;color:#526b63}
+.takeaway b{color:#27745e}
+.practice-section{background:#edf4ef}
+.practice-section>p{color:#5d716b}
+.practice-section ol{color:#3f5b53}
+.pastpaper-unit-callout{background:#edf4ef;border-color:#d6e4da}
+.pastpaper-unit-callout b{color:#183f3a}
+.pastpaper-unit-callout span{color:#60766e}
+.pastpaper-unit-callout a{color:#347a70}
+.teaching-notes{background:#f6f8f4;border-color:#e0e9e1}
+.teaching-notes h3,.worked-steps h3,.deep-learning h3,.engineering-connection h3{color:#183f3a}
+.teaching-notes p{color:#526b63}
+.worked-steps{background:#edf5f0;border-color:#d5e7db}
+.worked-steps li{color:#345e50}
+.deep-learning{border-color:#dce7df;box-shadow:0 5px 18px rgba(24,63,58,.05)}
+.deep-learning h4{color:#347a70}
+.deep-learning>p{color:#50665e}
+.exam-caution{background:#fcf3ed;border-color:#f0dfd2}
+.self-check{background:#edf4ef;border-color:#d8e7dc}
+.exam-caution b{color:#a65f3e}
+.self-check b{color:#347a70}
+.exam-caution p,.self-check p{color:#566e66}
+.engineering-connection{background:linear-gradient(135deg,#edf4ef,#f8faf6);border-color:#d9e6dd}
+.engineering-connection>p,.engineering-connection div p{color:#526b63}
+.engineering-connection div{border-top-color:#dce7df}
+.engineering-connection div b{color:#b66d43}
+.engineering-diagram{background:#fbfcf8;border-color:#dce7df}
+.diagram-heading span{color:#b66d43}
+.diagram-heading b{color:#183f3a}
+.engineering-diagram figcaption{border-top-color:#e3ebe5;color:#5c7269}
+.lesson-toc a:hover,.lesson-toc a:focus-visible{color:#347a70}
+.lesson-toc a:focus-visible,.practice-answer summary:focus-visible{outline-color:#347a70}
+.practice-answer{border-color:#d8e6dd;background:#fffefa}
+.practice-answer summary{color:#347a70}
+.practice-answer p{color:#526b63}

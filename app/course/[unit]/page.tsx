@@ -18,9 +18,9 @@ function DesignerCredit() {
         maxWidth: "1100px",
         borderRadius: "14px",
         border: "1px solid rgba(229, 169, 44, 0.42)",
-        background: "linear-gradient(110deg, #102b4e 0%, #173d68 55%, #102b4e 100%)",
+        background: "linear-gradient(110deg, #183f3a 0%, #285e56 55%, #183f3a 100%)",
         color: "#fff",
-        boxShadow: "0 8px 24px rgba(16, 43, 78, 0.12)",
+        boxShadow: "0 8px 24px rgba(24, 63, 58, 0.14)",
         textAlign: "center",
       }}
     >

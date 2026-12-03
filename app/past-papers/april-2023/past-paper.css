@@ -10,7 +10,7 @@
 .pastpaper-links .primary-button,.pastpaper-links .secondary-button{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:7px;font-size:13px;font-weight:800}
 .pastpaper-links .secondary-button{border:1px solid #cbd8e6;color:#1e4f7c;background:#fff}
 .solution-intro,.problem-section,.revision-checklist{max-width:1060px;margin:0 auto;padding:40px 28px}
-.solution-intro h2,.problem-section h2,.revision-checklist h2{font-family:Manrope,sans-serif;color:#12345b;font-size:clamp(23px,2.6vw,31px);line-height:1.22;margin:8px 0 12px}
+.solution-intro h2,.problem-section h2,.revision-checklist h2{font-family:Sora,sans-serif;color:#12345b;font-size:clamp(23px,2.6vw,31px);line-height:1.22;margin:8px 0 12px}
 .solution-intro p,.problem-section>p,.solution-block p,.revision-checklist p{color:#52677d;font-size:14px;line-height:1.85}
 .important-note{margin-top:18px;padding:15px 17px;border-left:4px solid #d6a13c;background:#fff;border-radius:7px;color:#465c73;font-size:13px;line-height:1.75}
 .problem-section{padding-top:34px;padding-bottom:48px;border-top:1px solid #e1e8f0}
@@ -20,17 +20,17 @@
 .exam-figure svg{width:100%;height:auto;max-height:470px;display:block;margin:0 auto}
 .figure-caption{border-top:1px solid #edf1f6;margin:10px 0 0;padding-top:10px;color:#6a7e92!important;font-size:11px!important}
 .solution-block{background:#fff;border:1px solid #e0e8f0;border-radius:12px;padding:22px 24px;margin-top:18px}
-.solution-block h3{font:800 17px Manrope,sans-serif;color:#1b426b;margin:24px 0 9px}
+.solution-block h3{font:800 17px Sora,sans-serif;color:#1b426b;margin:24px 0 9px}
 .solution-block h3:first-child{margin-top:0}
 .solution-block p{margin:9px 0}
 .equation-box{background:#f5f8fc;border:1px solid #e3ebf3;border-radius:8px;padding:12px 16px;margin:12px 0 18px}
-.equation-box p{font-family:'DM Sans',sans-serif;color:#263f59;font-size:13px;line-height:1.8;margin:4px 0;overflow-wrap:anywhere}
+.equation-box p{font-family:'Source Sans 3',sans-serif;color:#263f59;font-size:13px;line-height:1.8;margin:4px 0;overflow-wrap:anywhere}
 .answer-line{margin:20px 0 10px;padding:15px 17px;background:#edf7f4;border:1px solid #c9e8dd;border-radius:8px;color:#174f43;font-size:14px;line-height:1.8}
 .teaching-tip{margin-top:16px!important;padding:13px 15px;background:#fff8e9;border-left:4px solid #dfae45;border-radius:5px;color:#71531b!important}
 .revision-checklist{padding-top:26px;padding-bottom:52px}
 .revision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .revision-grid article{background:#fff;border:1px solid #dfe7ef;border-radius:9px;padding:17px}
-.revision-grid b{font:800 14px Manrope,sans-serif;color:#1b426b}
+.revision-grid b{font:800 14px Sora,sans-serif;color:#1b426b}
 .revision-grid p{margin-bottom:0;font-size:12px}
 .pastpaper-footer{padding:26px max(7vw,28px);border-top:1px solid #e1e8f0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#64788e;font-size:12px}
 .pastpaper-footer a{font-weight:800;color:#1c5680}
@@ -44,3 +44,26 @@
  .revision-grid{grid-template-columns:1fr}
  .pastpaper-footer{padding:22px 18px}
 }
+
+/* April 2023 past-paper — coordinated study-guide palette */
+.pastpaper-page{background:#f7faf6;color:#213b36;font-family:'Source Sans 3',Arial,sans-serif}
+.pastpaper-page .site-header{background:#fffefa;border-bottom-color:#dce7e1}
+.pastpaper-hero{background:linear-gradient(120deg,#eaf2ec 0%,#fffefa 62%,#eaf2ec 100%);border-bottom-color:#dce7df}
+.pastpaper-hero h1,.solution-intro h2,.problem-section h2,.revision-checklist h2{color:#183f3a}
+.pastpaper-hero p,.solution-intro p,.problem-section>p,.solution-block p,.revision-checklist p{color:#586f65}
+.pastpaper-meta span{background:#fffefa;border-color:#dce7df;color:#426057}
+.pastpaper-links .secondary-button{border-color:#cbded2;color:#286b60;background:#fffefa}
+.solution-intro,.problem-section,.revision-checklist{color:#213b36}
+.problem-section{border-top-color:#dce7df}
+.section-kicker{color:#b66d43}
+.source-reference,.figure-caption{color:#71847b!important}
+.important-note{border-left-color:#c87945;background:#fffefa;color:#526b62}
+.exam-figure,.solution-block,.revision-grid article{background:#fffefa;border-color:#dce7df;box-shadow:0 8px 25px rgba(24,63,58,.045)}
+.figure-caption{border-top-color:#e3ebe5}
+.solution-block h3,.revision-grid b{color:#285d53}
+.equation-box{background:#f0f5f0;border-color:#dce7df}
+.equation-box p{color:#294a40}
+.answer-line{background:#eaf3ed;border-color:#d4e6d9;color:#245949}
+.teaching-tip{background:#fcf2eb;border-left-color:#c87945;color:#79543f!important}
+.pastpaper-footer{border-top-color:#dce7df;color:#63786e}
+.pastpaper-footer a{color:#347a70}
