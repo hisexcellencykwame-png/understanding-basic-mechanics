@@ -38,7 +38,7 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .stats-strip div{display:flex;align-items:center;justify-content:center;gap:13px;border-right:1px solid #ffffff25}
 .stats-strip div:last-child{border:0}.stats-strip strong{font:800 25px Manrope;color:#f1c66e}.stats-strip span{font-size:11px;color:#d5e0ee}
 .section,.learning-section{padding:78px max(7vw,28px)}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:30px}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-bottom:30px}
 .section-heading h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.04em;color:var(--navy);margin:10px 0 0}
 .section-heading>p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
 .unit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
