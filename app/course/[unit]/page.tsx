@@ -709,6 +709,17 @@ Object.assign(workedSteps, {
   ]
 });
 
+
+Object.assign(workedSteps, {
+  "Equilibrium of a Particle in Three Dimensions": [
+    "A particle is acted on by a known resultant force F_known = (4i − 3j + 12k) N.",
+    "For equilibrium, the unknown balancing force must cancel every component: F_balance = −F_known.",
+    "Therefore F_balance = (−4i + 3j − 12k) N.",
+    "|F_balance| = √[(-4)² + 3² + (-12)²] = √169 = 13 N.",
+    "Check component by component: 4−4=0, −3+3=0 and 12−12=0 N."
+  ]
+});
+
 type DiagramDetail = { kind: string; title: string; caption: string };
 const lessonDiagrams: Record<string, DiagramDetail> = {
   "What is Mechanics?": { kind: "model-comparison", title: "Choosing a mechanics model", caption: "A particle model ignores size and rotation; a rigid-body model keeps dimensions and turning effects in the analysis." },
