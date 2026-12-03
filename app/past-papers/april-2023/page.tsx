@@ -54,7 +54,7 @@ function FigureOneB() {
 function FigureTwo() {
   return (
     <svg viewBox="0 0 900 390" role="img" aria-label="Two-dimensional pin-jointed truss with five bottom joints and three upper joints, vertical and diagonal members, applied loads and supports">
-      <defs><marker id="truss-load" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker><marker id="truss-left" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker></defs>
+      <defs><marker id="truss-load" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker><marker id="truss-left" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker><marker id="truss-reaction" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#176b87"/></marker></defs>
       <g stroke="#254d75" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d="M100 285 L260 285 L420 285 L580 285 L740 285"/>
         <path d="M260 105 L420 105 L580 105"/>
@@ -69,6 +69,11 @@ function FigureTwo() {
       <path d="M675 105 H590" stroke="#b54b3b" strokeWidth="3" fill="none" markerEnd="url(#truss-left)"/><text x="678" y="98" fill="#a13f32" fontSize="17" fontWeight="700">8 kN left</text>
       <g stroke="#254d75" strokeWidth="2.5" fill="#edf3f8"><path d="M100 290 L80 322 H120 Z"/><path d="M740 290 L720 322 H760 Z"/></g>
       <g stroke="#8799aa" strokeWidth="2"><path d="M65 325 H135 M705 326 H775"/></g>
+      <g stroke="#176b87" strokeWidth="3" fill="none" markerEnd="url(#truss-reaction)"><path d="M100 285 H174"/><path d="M100 285 V224"/><path d="M740 285 V224"/></g>
+      <g fill="#176b87" fontSize="14" fontWeight="700"><text x="145" y="270">Aₓ = 8</text><text x="108" y="230">Aᵧ = 22.5</text><text x="750" y="230">Eᵧ = 19.5</text></g>
+      <path d="M500 66 V326" stroke="#b54b3b" strokeWidth="3" strokeDasharray="8 6"/>
+      <text x="510" y="150" fill="#a13f32" fontSize="14" fontWeight="700">Section</text><text x="510" y="169" fill="#a13f32" fontSize="14" fontWeight="700">GH, GD, CD</text>
+      <g fill="#a16e18" fontSize="13" fontWeight="700"><text x="168" y="198">AF</text><text x="180" y="300">AB</text><text x="485" y="300">CD</text><text x="492" y="213">GD</text><text x="475" y="94">GH</text></g>
       <g stroke="#b17a21" strokeWidth="1.8" fill="none"><path d="M100 348 H260 M260 348 H420 M420 348 H580 M580 348 H740"/><path d="M100 340 V357 M260 340 V357 M420 340 V357 M580 340 V357 M740 340 V357"/></g>
       <g fill="#916313" fontSize="15" fontWeight="700"><text x="166" y="374">4 m</text><text x="326" y="374">4 m</text><text x="486" y="374">4 m</text><text x="646" y="374">4 m</text><text x="44" y="190">6 m</text></g>
     </svg>
