@@ -28,11 +28,11 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         diagram: "2d-232",
         figureNote: "F1 lies in quadrant I and its 45° is measured from +y. F2 lies in quadrant IV and its 30° is measured below +x.",
         steps: [
-          "For F1: F1x = 200 sin45° = 141.42 N and F1y = 200 cos45° = 141.42 N.",
-          "For F2: F2x = 150 cos30° = 129.90 N and F2y = −150 sin30° = −75.00 N.",
-          "Rx = 141.42 + 129.90 = 271.33 N; Ry = 141.42 − 75.00 = 66.42 N.",
-          "R = √(271.33² + 66.42²) = 279.34 N.",
-          "θ = tan⁻¹(66.42/271.33) = 13.76°. Both components are positive, so R lies in quadrant I."
+          "For F1: F1x = 200 sin45° = 141.421 N and F1y = 200 cos45° = 141.421 N.",
+          "For F2: F2x = 150 cos30° = 129.904 N and F2y = −150 sin30° = −75.000 N.",
+          "Rx = 141.421 + 129.904 = 271.325 N; Ry = 141.421 − 75.000 = 66.421 N.",
+          "R = √(271.325² + 66.421²) = 279.34 N.",
+          "θ = tan⁻¹(66.421/271.325) = 13.76°. Both components are positive, so R lies in quadrant I."
         ],
         answer: "R = 279 N at 13.8° counterclockwise from +x."
       },
