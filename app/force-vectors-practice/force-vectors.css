@@ -56,12 +56,12 @@
 /* Compact reference guide used to select the right vector method */
 .fv-method-guide{max-width:1120px;margin:34px auto 8px;padding:0 28px}
 .fv-method-guide-head{padding:22px 24px 17px;background:#fff;border:1px solid #dfe7ef;border-radius:12px 12px 0 0}
-.fv-method-guide-head .eyebrow{font-size:10px;letter-spacing:.14em;font-weight:900;color:#a16e18}
+.fv-method-guide-head .eyebrow{font-size:10px;letter-spacing:.14em;font-weight:900;color:#916313}
 .fv-method-guide-head h2{font:800 clamp(22px,2.7vw,29px)/1.2 Sora,sans-serif;color:#12345b;margin:8px 0}
 .fv-method-guide-head p{margin:0;color:#5f7388;font-size:13px;line-height:1.7}
 .fv-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;background:#edf3f9;border:1px solid #dfe7ef;border-top:0;border-radius:0 0 12px 12px}
 .fv-guide-grid article{background:#fff;border:1px solid #e0e8f0;border-radius:9px;padding:16px 17px}
-.fv-guide-tag{font-size:9px;font-weight:900;letter-spacing:.12em;color:#a16e18}
+.fv-guide-tag{font-size:9px;font-weight:900;letter-spacing:.12em;color:#916313}
 .fv-guide-grid h3{font:800 15px Sora,sans-serif;color:#1b426b;margin:7px 0}
 .fv-guide-grid p{font-size:12px;line-height:1.65;color:#60758a;margin:6px 0}
 .fv-formula{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#f4f8fc;border:1px solid #e4ebf3;color:#183e60;font:700 12px/1.6 'Source Sans 3',sans-serif;overflow-wrap:anywhere}
@@ -98,7 +98,7 @@
 .fv-section-number{background:#183f3a;color:#fff}
 .fv-problem{background:#fffefa;border-color:#dce7e1;box-shadow:0 8px 30px rgba(24,63,58,.06)}
 .fv-ref{color:#347a70}
-.fv-count{color:#7b8c84}
+.fv-count{color:#526b63}
 .fv-prompt{color:#405d54}
 .fv-method{background:#edf4ef;color:#506b61}
 .fv-method b{color:#183f3a}
@@ -114,8 +114,8 @@
 .fv-answer strong{color:#183f3a}
 .fv-end{border-top-color:#dce7df}
 .fv-end a{color:#347a70}
-.fv-end p{color:#6a7e75}
-.force-vectors-page footer{border-top-color:#dce7df;background:#fffefa;color:#6f8279}
+.fv-end p{color:#526b63}
+.force-vectors-page footer{border-top-color:#dce7df;background:#fffefa;color:#526b63}
 .fv-method-guide-head{background:#fffefa;border-color:#dce7df}
 .fv-method-guide-head .eyebrow,.fv-guide-tag{color:#965331}
 .fv-method-guide-head p,.fv-guide-grid p{color:#5d736a}
