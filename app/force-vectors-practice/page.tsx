@@ -455,7 +455,7 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
         <path d="M145 177 L55 80" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
         <path d="M145 177 L270 108" stroke="#b87922" strokeWidth="4" markerEnd={"url(#"+marker2+")"}/>
         <path d="M145 177 L145 35" stroke="#2c8b75" strokeWidth="4" markerEnd={"url(#"+marker3+")"}/>
-        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="24" y="68">F₁ = 90 N</text><text x="278" y="105">F₂ = 150 N</text><text x="157" y="35">F₃ = 200 N</text><text x="290" y="238">F₁: x-z slope triangle</text><text x="290" y="256">F₂: +z angle and 45° plan</text></g>
+        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="24" y="68">F₁ = 90 N</text><text x="278" y="105">F₂ = 150 N</text><text x="157" y="35">F₃ = 200 N</text><text x="290" y="238">F₁: x-z slope triangle</text><text x="290" y="256">F₂: 60° elevation · 45° plan</text></g>
       </>}
       <text x="30" y="286" fill="#71869a" fontSize="11">3D concurrent forces: add corresponding i, j, k components</text>
     </svg>;
@@ -479,6 +479,7 @@ export default function ForceVectorsPracticePage() {
         <h1>20 worked problems in 2D and 3D force analysis</h1>
         <p>Selected from R. C. Hibbeler, <em>Engineering Mechanics: Statics and Dynamics</em>, 14th edition (2016). Each problem uses a different solving approach where possible, with a redrawn schematic and a complete calculation path.</p>
         <div className="fv-hero-meta"><span>{total} worked problems</span><span>5 in each group</span><span>Source references and pages included</span></div>
+        <p className="fv-study-instruction"><b>Study method:</b> Read the question and diagram, choose your method, work the calculation yourself, and only then reveal the full solution.</p>
         <div className="fv-jump-links">
           {sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.number}. {section.title}</a>)}
         </div>
