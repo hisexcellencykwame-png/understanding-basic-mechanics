@@ -374,11 +374,11 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
   const marker3 = marker + "c";
   if (kind.startsWith("2d-")) {
     const data: Record<string, { vectors: { x: number; y: number; text: string; color: string }[]; note: string; triangles?: string }> = {
-      "2d-232": { vectors: [{x:112,y:-112,text:"F₁ = 200 N · 45° from +y",color:"#2464a6"},{x:156,y:90,text:"F₂ = 150 N · 30° below +x",color:"#b87922"}], note:"2D x-y components; angles are referenced to the axes shown" },
-      "2d-233": { vectors: [{x:150,y:-86,text:"400 N · 30°",color:"#2464a6"},{x:135,y:135,text:"800 N · 45° from −y",color:"#b87922"}], note:"Both forces act in the x-y plane; the second vector is in quadrant IV" },
-      "2d-238": { vectors: [{x:90,y:-120,text:"F₁ = 50 N",color:"#2464a6"},{x:-30,y:112,text:"F₂ = 80 N",color:"#b87922"},{x:220,y:0,text:"F₃ = 30 N",color:"#2c8b75"}], note:"F₁ uses a 3-4-5 triangle; F₂ is 15° left of downward y" },
-      "2d-243": { vectors: [{x:140,y:105,text:"F₁ = 850 N",color:"#2464a6"},{x:-70,y:121,text:"F₂ = 625 N",color:"#b87922"},{x:-105,y:-105,text:"F₃ = 750 N",color:"#2c8b75"}], note:"The three forces occupy quadrants IV, III, and II respectively" },
-      "2d-244": { vectors: [{x:210,y:0,text:"30 lb",color:"#2464a6"},{x:96,y:-128,text:"40 lb · 3:4:5",color:"#b87922"},{x:55,y:132,text:"91 lb · 5:12:13",color:"#2c8b75"}], note:"The direction triangles give component ratios directly" }
+      "2d-232": { vectors: [{x:112,y:-112,text:"F₁ = 200 N · 45° from +y",color:"#2464a6"},{x:156,y:90,text:"F₂ = 150 N · 30° below +x",color:"#80520b"}], note:"2D x-y components; angles are referenced to the axes shown" },
+      "2d-233": { vectors: [{x:150,y:-86,text:"400 N · 30°",color:"#2464a6"},{x:135,y:135,text:"800 N · 45° from −y",color:"#80520b"}], note:"Both forces act in the x-y plane; the second vector is in quadrant IV" },
+      "2d-238": { vectors: [{x:90,y:-120,text:"F₁ = 50 N",color:"#2464a6"},{x:-30,y:112,text:"F₂ = 80 N",color:"#80520b"},{x:220,y:0,text:"F₃ = 30 N",color:"#206a58"}], note:"F₁ uses a 3-4-5 triangle; F₂ is 15° left of downward y" },
+      "2d-243": { vectors: [{x:140,y:105,text:"F₁ = 850 N",color:"#2464a6"},{x:-70,y:121,text:"F₂ = 625 N",color:"#80520b"},{x:-105,y:-105,text:"F₃ = 750 N",color:"#206a58"}], note:"The three forces occupy quadrants IV, III, and II respectively" },
+      "2d-244": { vectors: [{x:210,y:0,text:"30 lb",color:"#2464a6"},{x:96,y:-128,text:"40 lb · 3:4:5",color:"#80520b"},{x:55,y:132,text:"91 lb · 5:12:13",color:"#206a58"}], note:"The direction triangles give component ratios directly" }
     };
     const spec=data[kind];
     const ox=145,oy=150;
@@ -386,8 +386,8 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     return <svg className="fv-svg" viewBox="0 0 520 290" role="img" aria-label={label}>
       <defs>
         <marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6"/></marker>
-        <marker id={marker2} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b87922"/></marker>
-        <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2c8b75"/></marker>
+        <marker id={marker2} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#80520b"/></marker>
+        <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#206a58"/></marker>
       </defs>
       <path d="M45 150 H480 M145 260 V22" stroke="#52677e" strokeWidth="2" fill="none"/>
       <path d="M480 150 l-11 -6 v12 z M145 22 l-6 11 h12 z" fill="#52677e"/>
@@ -397,11 +397,11 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
         <path d={"M "+pts[i].x+" "+pts[i].y+" V "+oy+" H "+ox} fill="none" stroke={v.color} strokeWidth="1.6" strokeDasharray="5 5" opacity=".55"/>
         <text x={Math.max(12,Math.min(380,pts[i].x+(v.x>=0?10:-90)))} y={Math.max(25,Math.min(276,pts[i].y+(v.y<0?-13:22)))} fill={v.color} fontSize="13" fontWeight="700">{v.text}</text>
       </g>)}
-      {kind==="2d-232" && <text x="330" y="258" fill="#667d92" fontSize="13">F₁ angle from +y · F₂ angle below +x</text>}
-      {kind==="2d-238" && <text x="310" y="258" fill="#667d92" fontSize="13">Slope triangle: horizontal 3, vertical 4, hypotenuse 5</text>}
-      {kind==="2d-243" && <text x="300" y="258" fill="#667d92" fontSize="13">Check the quadrant of the final resultant</text>}
-      {kind==="2d-244" && <text x="310" y="258" fill="#667d92" fontSize="13">Component ratios: 3-4-5 and 5-12-13</text>}
-      <text x="24" y="282" fill="#71869a" fontSize="11">{spec.note}</text>
+      {kind==="2d-232" && <text x="330" y="258" fill="#526b80" fontSize="13">F₁ angle from +y · F₂ angle below +x</text>}
+      {kind==="2d-238" && <text x="310" y="258" fill="#526b80" fontSize="13">Slope triangle: horizontal 3, vertical 4, hypotenuse 5</text>}
+      {kind==="2d-243" && <text x="300" y="258" fill="#526b80" fontSize="13">Check the quadrant of the final resultant</text>}
+      {kind==="2d-244" && <text x="310" y="258" fill="#526b80" fontSize="13">Component ratios: 3-4-5 and 5-12-13</text>}
+      <text x="24" y="282" fill="#526b80" fontSize="11">{spec.note}</text>
     </svg>;
   }
   const basis=(x:number,y:number,z:number)=>({x:145-26*x+25*y,y:177+14*x+9*y-27*z});
@@ -427,15 +427,15 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     const end= basis(scaled(spec.x),scaled(spec.y),scaled(spec.z));
     return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
       <defs><marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b87"/></marker></defs>
-      <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
+      <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#526b80" strokeWidth="2"/>
       <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text><text x="128" y="196">O</text></g>
       <path d={"M145 177 L"+end.x+" "+end.y} fill="none" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
-      <path d={"M"+end.x+" "+end.y+" L"+basis(scaled(spec.x),0,0).x+" "+basis(scaled(spec.x),0,0).y+" L145 177"} fill="none" stroke="#b87922" strokeWidth="1.7" strokeDasharray="5 5"/>
-      <path d={"M"+end.x+" "+end.y+" L"+basis(0,scaled(spec.y),0).x+" "+basis(0,scaled(spec.y),0).y} fill="none" stroke="#b87922" strokeWidth="1.7" strokeDasharray="5 5"/>
+      <path d={"M"+end.x+" "+end.y+" L"+basis(scaled(spec.x),0,0).x+" "+basis(scaled(spec.x),0,0).y+" L145 177"} fill="none" stroke="#80520b" strokeWidth="1.7" strokeDasharray="5 5"/>
+      <path d={"M"+end.x+" "+end.y+" L"+basis(0,scaled(spec.y),0).x+" "+basis(0,scaled(spec.y),0).y} fill="none" stroke="#80520b" strokeWidth="1.7" strokeDasharray="5 5"/>
       <g fill="#155a70" fontSize="16" fontWeight="800"><text x={Math.min(410,end.x+14)} y={Math.max(28,end.y-10)}>{spec.tag}</text></g>
       <g fill="#526b81" fontSize="13"><text x="275" y="252">{spec.detail}</text></g>
-      {kind==="3d-f220" && <g fill="#9b6d1c" fontSize="12"><text x="52" y="272">4 ft x-offset</text><text x="175" y="286">2 ft y-offset · 4 ft height</text></g>}
-      {kind==="3d-289" && <g fill="#9b6d1c" fontSize="12"><text x="290" y="270">x = 5.06 m</text><text x="290" y="286">y = 3.61 m · z = 6.51 m</text></g>}
+      {kind==="3d-f220" && <g fill="#80520b" fontSize="12"><text x="52" y="272">4 ft x-offset</text><text x="175" y="286">2 ft y-offset · 4 ft height</text></g>}
+      {kind==="3d-289" && <g fill="#80520b" fontSize="12"><text x="290" y="270">x = 5.06 m</text><text x="290" y="286">y = 3.61 m · z = 6.51 m</text></g>}
     </svg>;
   }
   if(kind==="3d-265"||kind==="3d-274"){
@@ -443,12 +443,12 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     const actual = kind==="3d-265"
       ? [
           {x:-106.07,y:106.07,z:259.81,name:"F₁ = 300 N",color:"#176b87"},
-          {x:250,y:353.55,z:-250,name:"F₂ = 500 N",color:"#b87922"}
+          {x:250,y:353.55,z:-250,name:"F₂ = 500 N",color:"#80520b"}
         ]
       : [
           {x:72,y:0,z:54,name:"F₁ = 90 N",color:"#176b87"},
-          {x:53.03,y:53.03,z:129.90,name:"F₂ = 150 N",color:"#b87922"},
-          {x:0,y:0,z:200,name:"F₃ = 200 N",color:"#2c8b75"}
+          {x:53.03,y:53.03,z:129.90,name:"F₂ = 150 N",color:"#80520b"},
+          {x:0,y:0,z:200,name:"F₃ = 200 N",color:"#206a58"}
         ];
     const scale = kind==="3d-265" ? 0.0062 : 0.012;
     const positions = actual.map(v => ({
@@ -459,10 +459,10 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
       <defs>
         <marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b87"/></marker>
-        <marker id={marker2} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b87922"/></marker>
-        <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2c8b75"/></marker>
+        <marker id={marker2} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#80520b"/></marker>
+        <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#206a58"/></marker>
       </defs>
-      <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
+      <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#526b80" strokeWidth="2"/>
       <g fill="#314d68" fontSize="13" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text><text x="128" y="196">O</text></g>
       {positions.map((v,i)=><g key={v.name}>
         <path d={"M"+origin.x+" "+origin.y+" L"+v.plan.x+" "+v.plan.y+" L"+v.tip.x+" "+v.tip.y} fill="none" stroke={v.color} strokeWidth="1.7" strokeDasharray="5 4" opacity=".7"/>
@@ -484,7 +484,7 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     </svg>;
   }
   return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
-    <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
+    <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#526b80" strokeWidth="2"/>
     <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text></g>
     <text x="225" y="144" fill="#176b87" fontSize="16" fontWeight="800">{label}</text>
   </svg>;
