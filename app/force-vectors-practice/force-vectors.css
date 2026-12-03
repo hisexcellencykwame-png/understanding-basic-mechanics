@@ -51,3 +51,24 @@
 .fv-end p{color:#718398;font-size:11px;line-height:1.6;margin:12px 0 0}
 .force-vectors-page footer{display:flex;justify-content:space-between;gap:18px;padding:22px max(5vw,24px);border-top:1px solid #e0e8f1;background:#fff;color:#7a8a9b;font-size:11px}
 @media(max-width:760px){.force-vectors-page .site-header{height:auto;min-height:72px;padding:14px 18px;align-items:flex-start;gap:12px;flex-direction:column}.force-vectors-page nav{gap:14px;flex-wrap:wrap;font-size:11px}.fv-hero{padding:42px 20px 32px}.fv-section{padding:32px 16px 8px}.fv-problem{padding:18px 16px}.fv-problem h3{font-size:18px}.fv-problem-top{flex-direction:column;gap:5px}.fv-count{display:none}.fv-source-note{margin:18px 16px 0;display:grid;gap:5px}.fv-end{margin:20px 16px;padding:20px 0}.force-vectors-page footer{padding:18px;flex-direction:column}}
+
+
+/* Compact reference guide used to select the right vector method */
+.fv-method-guide{max-width:1120px;margin:34px auto 8px;padding:0 28px}
+.fv-method-guide-head{padding:22px 24px 17px;background:#fff;border:1px solid #dfe7ef;border-radius:12px 12px 0 0}
+.fv-method-guide-head .eyebrow{font-size:10px;letter-spacing:.14em;font-weight:900;color:#a16e18}
+.fv-method-guide-head h2{font:800 clamp(22px,2.7vw,29px)/1.2 Manrope,sans-serif;color:#12345b;margin:8px 0}
+.fv-method-guide-head p{margin:0;color:#5f7388;font-size:13px;line-height:1.7}
+.fv-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;background:#edf3f9;border:1px solid #dfe7ef;border-top:0;border-radius:0 0 12px 12px}
+.fv-guide-grid article{background:#fff;border:1px solid #e0e8f0;border-radius:9px;padding:16px 17px}
+.fv-guide-tag{font-size:9px;font-weight:900;letter-spacing:.12em;color:#a16e18}
+.fv-guide-grid h3{font:800 15px Manrope,sans-serif;color:#1b426b;margin:7px 0}
+.fv-guide-grid p{font-size:12px;line-height:1.65;color:#60758a;margin:6px 0}
+.fv-formula{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#f4f8fc;border:1px solid #e4ebf3;color:#183e60;font:700 12px/1.6 'DM Sans',sans-serif;overflow-wrap:anywhere}
+.fv-guide-grid .fv-guide-foot{font-size:11px;color:#718398;margin:10px 0 0}
+.fv-check-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0;padding:12px 14px;border:1px solid #e1e8f0;border-radius:8px;background:#fff;color:#60758a;font-size:11px;line-height:1.5}
+.fv-check-strip b{color:#173e65}
+.fv-check-strip span{padding:3px 7px;border-radius:20px;background:#f0f5fa;color:#425f7b;font-weight:700}
+.fv-solution summary{padding:3px 0}
+.fv-solution[open] summary{margin-bottom:2px}
+@media(max-width:760px){.fv-method-guide{padding:0 16px;margin-top:24px}.fv-method-guide-head{padding:18px 16px 14px}.fv-guide-grid{grid-template-columns:1fr;padding:10px}.fv-check-strip{align-items:flex-start;flex-direction:column}}
