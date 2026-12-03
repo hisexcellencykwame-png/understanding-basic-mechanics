@@ -125,3 +125,66 @@ footer{color:#73857d}
 .pastpaper-promo-counts strong{color:#347a70}
 @media(max-width:650px){.pastpaper-promo-counts{border-top-color:#dce7e1}}
 /* Keep technical arrows and annotations in their deliberate engineering colour code. */
+
+
+/* Prominent academic accuracy reminder on the homepage */
+.accuracy-notice{
+  width:min(1100px,calc(100% - 48px));
+  margin:0 auto 28px;
+  padding:19px 22px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  align-items:start;
+  gap:16px;
+  border:1px solid #e6a52f;
+  border-left:8px solid #bd4818;
+  border-radius:12px;
+  background:linear-gradient(105deg,#ffe9a6 0%,#fff3ce 58%,#fff8e5 100%);
+  box-shadow:0 9px 24px rgba(133,75,14,.15);
+}
+.accuracy-notice-icon{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#a93613;
+  color:#fff;
+  font:800 27px/1 'Sora','Source Sans 3',sans-serif;
+  box-shadow:0 3px 10px rgba(115,42,11,.2);
+}
+.accuracy-notice-copy{min-width:0}
+.accuracy-notice-label{
+  display:inline-block;
+  margin:0 0 5px;
+  color:#8b3516;
+  font:800 10px/1.4 'Sora','Source Sans 3',sans-serif;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.accuracy-notice-copy h2{
+  margin:0 0 6px;
+  color:#52240f;
+  font:800 clamp(17px,2vw,21px)/1.3 'Sora','Source Sans 3',sans-serif;
+  letter-spacing:-.02em;
+}
+.accuracy-notice-copy p{
+  max-width:950px;
+  margin:0;
+  color:#493522;
+  font:600 14px/1.7 'Source Sans 3',Arial,sans-serif;
+}
+@media(max-width:600px){
+  .accuracy-notice{
+    width:calc(100% - 32px);
+    margin-bottom:22px;
+    padding:16px 15px;
+    grid-template-columns:36px minmax(0,1fr);
+    gap:11px;
+    border-left-width:6px;
+  }
+  .accuracy-notice-icon{width:34px;height:34px;font-size:22px}
+  .accuracy-notice-label{font-size:9px;letter-spacing:.1em}
+  .accuracy-notice-copy h2{font-size:16px}
+  .accuracy-notice-copy p{font-size:13px;line-height:1.65}
+}
