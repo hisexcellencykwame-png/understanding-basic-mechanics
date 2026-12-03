@@ -72,3 +72,7 @@
 .fv-solution summary{padding:3px 0}
 .fv-solution[open] summary{margin-bottom:2px}
 @media(max-width:760px){.fv-method-guide{padding:0 16px;margin-top:24px}.fv-method-guide-head{padding:18px 16px 14px}.fv-guide-grid{grid-template-columns:1fr;padding:10px}.fv-check-strip{align-items:flex-start;flex-direction:column}}
+
+
+.fv-study-instruction{max-width:900px;margin:15px 0 0;padding:12px 15px;border-left:4px solid #d3a03c;border-radius:5px;background:#fff;color:#566b80;font-size:13px;line-height:1.7}
+.fv-study-instruction b{color:#173e65}
