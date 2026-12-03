@@ -168,6 +168,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="pastpaper-home-promo" aria-labelledby="pastpaper-promo-title">
+        <div className="pastpaper-promo-copy">
+          <span className="eyebrow">EXAM PRACTICE · APRIL 2023</span>
+          <h2 id="pastpaper-promo-title">Past examination: solved 2D and 3D force diagrams</h2>
+          <p>Open the illustrated worked solutions for the three-force resultant, 3D boom cable, plane truss, and 3D pole with cables. Each problem includes its diagram, equations and step-by-step answer.</p>
+          <Link className="pastpaper-promo-button" href="/past-papers/april-2023">Open the April 2023 solved paper <span>→</span></Link>
+        </div>
+        <div className="pastpaper-promo-counts"><strong>4</strong><span>Redrawn exam figures</span><strong>2D + 3D</strong><span>Separate coordinate methods</span></div>
+      </section>
+
       <section className="learning-section" id="approach">
         <div className="section-heading">
           <div><span className="eyebrow">HOW WE WILL LEARN</span><h2>Understand the ideas. Master the method.</h2></div>
