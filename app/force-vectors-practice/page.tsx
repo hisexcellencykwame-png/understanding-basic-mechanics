@@ -444,7 +444,6 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
         <marker id={marker2} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b87922"/></marker>
         <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2c8b75"/></marker>
       </defs>
-      <path d="M145 177 Laxis" stroke="none"/>
       <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
       <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text></g>
       {kind==="3d-265" ? <>
@@ -489,6 +488,53 @@ export default function ForceVectorsPracticePage() {
         <strong>Notation used below</strong>
         <span>i, j, k are unit vectors along +x, +y, +z. Component signs describe direction. Angles are measured from the axis or plane stated in each question. Diagrams are redrawn schematics and are not to scale.</span>
       </section>
+
+      <section className="fv-method-guide" aria-label="Essential force-vector methods">
+        <div className="fv-method-guide-head">
+          <span className="eyebrow">METHOD AND FORMULA GUIDE</span>
+          <h2>Choose the method that matches the diagram</h2>
+          <p>Start by identifying whether the drawing is 2D or 3D, where each angle is measured from, and which way the force arrow points.</p>
+        </div>
+        <div className="fv-guide-grid">
+          <article>
+            <span className="fv-guide-tag">2D RESULTANTS</span>
+            <h3>Rectangular components</h3>
+            <p>Resolve each force along the selected x-y axes and add like components.</p>
+            <div className="fv-formula">Rₓ = ΣFₓ　 Rᵧ = ΣFᵧ</div>
+            <div className="fv-formula">R = √(Rₓ² + Rᵧ²)</div>
+            <p className="fv-guide-foot">Use the signs of Rₓ and Rᵧ to locate the quadrant before reporting the angle.</p>
+          </article>
+          <article>
+            <span className="fv-guide-tag">3D POSITION VECTORS</span>
+            <h3>Head minus tail</h3>
+            <p>For a vector from A to B, subtract A's coordinates from B's coordinates.</p>
+            <div className="fv-formula">rAB = (xB−xA)i + (yB−yA)j + (zB−zA)k</div>
+            <div className="fv-formula">uAB = rAB / |rAB|　 F = FuAB</div>
+            <p className="fv-guide-foot">The unit vector is dimensionless. The force vector has force units.</p>
+          </article>
+          <article>
+            <span className="fv-guide-tag">TRANSVERSE AND AZIMUTH</span>
+            <h3>Check the angle reference</h3>
+            <p>For transverse angle φ measured from +z and plan angle θ from +x:</p>
+            <div className="fv-formula">Fz = F cosφ　 Fxy = F sinφ</div>
+            <div className="fv-formula">Fx = F sinφ cosθ</div>
+            <div className="fv-formula">Fy = F sinφ sinθ</div>
+            <p className="fv-guide-foot">For elevation ε measured from the x-y plane, instead use Fz = F sinε and Fxy = F cosε.</p>
+          </article>
+          <article>
+            <span className="fv-guide-tag">GENERAL 3D FORCES</span>
+            <h3>Cartesian vectors</h3>
+            <p>Use coordinate direction angles α, β, γ measured from the positive axes.</p>
+            <div className="fv-formula">F = Fcosα i + Fcosβ j + Fcosγ k</div>
+            <div className="fv-formula">cos²α + cos²β + cos²γ = 1</div>
+            <p className="fv-guide-foot">Add all i-components, all j-components, and all k-components separately.</p>
+          </article>
+        </div>
+        <div className="fv-check-strip">
+          <b>Before accepting a final answer, check:</b>
+          <span>1. Angle reference</span><span>2. Component signs</span><span>3. Units</span><span>4. Magnitude</span><span>5. Resultant quadrant or 3D direction angles</span>
+        </div>
+      </section>
       {sections.map((section) => (
         <section className="fv-section" id={section.id} key={section.id}>
           <div className="fv-section-heading"><span className="fv-section-number">{section.number}</span><div><h2>{section.title}</h2><p>{section.subtitle}</p></div></div>
@@ -501,8 +547,8 @@ export default function ForceVectorsPracticePage() {
                   <p className="fv-prompt">{item.prompt}</p>
                   <div className="fv-method"><b>Approach:</b> {item.method}</div>
                   <div className="fv-figure-wrap"><Diagram kind={item.diagram} label={item.title} id={figureId} /><p>{item.figureNote}</p></div>
-                  <details className="fv-solution" open>
-                    <summary>Step-by-step solution</summary>
+                  <details className="fv-solution">
+                    <summary>Reveal step-by-step solution</summary>
                     <ol>{item.steps.map((step, stepIndex) => <li key={stepIndex}><span className="step-number">{stepIndex + 1}</span><p>{step}</p></li>)}</ol>
                     <div className="fv-answer"><span>FINAL RESULT</span><strong>{item.answer}</strong></div>
                   </details>
@@ -514,7 +560,7 @@ export default function ForceVectorsPracticePage() {
       ))}
       <section className="fv-end">
         <Link href="/">← Return to the course home</Link>
-        <p>Source problems: Hibbeler, 14th edition, Chapter 2, “Force Vectors”. Page references beside each question refer to the printed book pages.</p>
+        <p>Source: R. C. Hibbeler, Engineering Mechanics: Statics and Dynamics, 14th edition (2016), Chapter 2, printed pages 40–54 and 64–65. Problem statements have been paraphrased for study; diagrams are original schematics redrawn from the question data, not publisher artwork.</p>
       </section>
       <footer><span>Understanding the Fundamentals of Basic Mechanics</span><span>Engineering Statics · Chapter 2 practice</span></footer>
     </main>
