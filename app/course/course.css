@@ -128,3 +128,12 @@
 
 .lesson-toc nav{display:block}
 .lesson-toc{min-width:0}
+
+
+/* Revealable answer explanations for end-of-unit independent practice */
+.practice-section ol>li{padding:4px 0}
+.practice-section ol>li>p{margin:0 0 6px;line-height:1.75}
+.practice-answer{margin:8px 0 14px;padding:10px 13px;border:1px solid #d7e4ef;border-radius:8px;background:#fff}
+.practice-answer summary{cursor:pointer;color:#1f6397;font-size:12px;font-weight:800;line-height:1.6}
+.practice-answer summary:focus-visible{outline:2px solid #2464a6;outline-offset:3px;border-radius:3px}
+.practice-answer p{margin:8px 0 0;color:#52677e;font-size:12px;line-height:1.8}
