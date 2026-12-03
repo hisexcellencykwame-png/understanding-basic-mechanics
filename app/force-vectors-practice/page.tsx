@@ -171,6 +171,23 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
           "Check: √[(-5.06)² + 3.61² + 6.51²] ≈ 9.00 m. The signs identify the octant of point A."
         ],
         answer: "A = (−5.06 m, +3.61 m, +6.51 m), measured from B."
+      },
+      {
+        ref: "Hibbeler F2–19",
+        page: "p. 64",
+        title: "Form a 3D position vector from the dimensioned endpoints",
+        prompt: "From the coordinates shown for A and B, express rAB in Cartesian vector form, then determine its magnitude and coordinate direction angles.",
+        method: "Apply head-minus-tail coordinate subtraction, then use the 3D length formula and direction cosines.",
+        diagram: "3d-f219",
+        figureNote: "The book figure gives the signed displacements from A to B as −6 m in x, +6 m in y, and +3 m in z.",
+        steps: [
+          "The coordinate changes are Δx = −6 m, Δy = +6 m, and Δz = +3 m.",
+          "Therefore rAB = (−6i + 6j + 3k) m.",
+          "|rAB| = √[(-6)² + 6² + 3²] = 9 m.",
+          "The direction cosines are cosα = −6/9, cosβ = 6/9, and cosγ = 3/9.",
+          "Thus α = 131.8°, β = 48.2°, and γ = 70.5°. The obtuse α follows from the negative x component."
+        ],
+        answer: "rAB = (−6i + 6j + 3k) m; |rAB| = 9.00 m; α = 131.8°, β = 48.2°, γ = 70.5°."
       }
     ]
   },
