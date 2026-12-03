@@ -620,6 +620,8 @@ const lessonDiagrams: Record<string, DiagramDetail> = {
   "Moment of a Force about a Coordinate Axis": { kind: "space-vector", title: "Projecting moment onto an axis", caption: "The moment about a selected axis is the scalar projection of the moment vector onto that axis." },
   "Couples and Equivalent Systems in 3D": { kind: "couple", title: "Couple moment in space", caption: "A 3D couple has zero resultant force but a moment vector whose direction follows the right-hand rule." },
   "Static Determinacy, Stability and Equilibrium Checks": { kind: "beam-fbd", title: "Check restraints and equilibrium equations", caption: "Compare the unknown support reactions with the available independent equilibrium equations, then inspect the geometry for stability." },
+  "System of Units": { kind: "unit-conversion", title: "Keeping engineering units consistent", caption: "Convert prefixes before substituting into equations: kilonewtons to newtons and millimetres to metres." },
+  "Equilibrium of a Particle in 3D": { kind: "space-vector", title: "Three-dimensional particle equilibrium", caption: "Resolve all forces into x, y and z components and set each component sum to zero." },
 };
 
 function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
@@ -635,6 +637,18 @@ function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
       </g>
       <g fill="#294f73" fontSize="15" fontWeight="700"><text x="165" y="226" textAnchor="middle">Particle model</text><text x="470" y="226" textAnchor="middle">Rigid-body model</text><text x="242" y="47">F</text><text x="176" y="42">F</text><text x="470" y="26" textAnchor="middle">Applied load</text><text x="470" y="65" textAnchor="middle">Dimensions retained</text></g>
       <g stroke="#177a65" strokeWidth="3" fill="none"><path d="M165 125 L165 63"/><path d="M165 63 l-7 12 m7 -12 l7 12"/><path d="M470 78 V43 l-7 12 m7 -12 l7 12"/></g>
+    </svg>
+  );
+
+  else if (kind === "unit-conversion") drawing = (
+    <svg viewBox="0 0 640 220" {...common}>
+      <g fill="#f1f6fb" stroke="#294f73" strokeWidth="2.5">
+        <rect x="35" y="35" width="220" height="62" rx="10"/><rect x="385" y="35" width="220" height="62" rx="10"/>
+        <rect x="35" y="128" width="220" height="62" rx="10"/><rect x="385" y="128" width="220" height="62" rx="10"/>
+      </g>
+      <g stroke="#0f766e" strokeWidth="3" fill="none"><path d="M270 66 H365"/><path d="M365 66 l-13 -8 v16 z" fill="#0f766e"/><path d="M270 159 H365"/><path d="M365 159 l-13 -8 v16 z" fill="#0f766e"/></g>
+      <g fill="#294f73" fontSize="20" fontWeight="700" textAnchor="middle"><text x="145" y="74">3.5 kN</text><text x="495" y="74">3500 N</text><text x="145" y="167">250 mm</text><text x="495" y="167">0.250 m</text></g>
+      <g fill="#64748b" fontSize="12" textAnchor="middle"><text x="320" y="48">× 1000</text><text x="320" y="141">÷ 1000</text></g>
     </svg>
   );
   else if (kind === "force-components") drawing = (
