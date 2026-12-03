@@ -439,6 +439,23 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     </svg>;
   }
   if(kind==="3d-265"||kind==="3d-274"){
+    const origin = {x:145,y:177};
+    const actual = kind==="3d-265"
+      ? [
+          {x:-106.07,y:106.07,z:259.81,name:"F₁ = 300 N",color:"#176b87"},
+          {x:250,y:353.55,z:-250,name:"F₂ = 500 N",color:"#b87922"}
+        ]
+      : [
+          {x:72,y:0,z:54,name:"F₁ = 90 N",color:"#176b87"},
+          {x:53.03,y:53.03,z:129.90,name:"F₂ = 150 N",color:"#b87922"},
+          {x:0,y:0,z:200,name:"F₃ = 200 N",color:"#2c8b75"}
+        ];
+    const scale = kind==="3d-265" ? 0.0062 : 0.012;
+    const positions = actual.map(v => ({
+      ...v,
+      tip:basis(v.x*scale,v.y*scale,v.z*scale),
+      plan:basis(v.x*scale,v.y*scale,0)
+    }));
     return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
       <defs>
         <marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b87"/></marker>
@@ -446,19 +463,24 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
         <marker id={marker3} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2c8b75"/></marker>
       </defs>
       <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
-      <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text></g>
-      {kind==="3d-265" ? <>
-        <path d="M145 177 L62 95" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
-        <path d="M145 177 L285 98" stroke="#b87922" strokeWidth="4" markerEnd={"url(#"+marker2+")"}/>
-        <path d="M145 177 L205 40" stroke="#2c8b75" strokeWidth="3" strokeDasharray="5 4" markerEnd={"url(#"+marker3+")"}/>
-        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="35" y="83">F₁ = 300 N</text><text x="292" y="92">F₂ = 500 N</text><text x="218" y="39">z component</text><text x="260" y="238">F₁: 60° inclination · 45° plan</text><text x="260" y="256">F₂: x=60° · y=45° · z=120°</text></g>
-      </> : <>
-        <path d="M145 177 L55 80" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
-        <path d="M145 177 L270 108" stroke="#b87922" strokeWidth="4" markerEnd={"url(#"+marker2+")"}/>
-        <path d="M145 177 L145 35" stroke="#2c8b75" strokeWidth="4" markerEnd={"url(#"+marker3+")"}/>
-        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="24" y="68">F₁ = 90 N</text><text x="278" y="105">F₂ = 150 N</text><text x="157" y="35">F₃ = 200 N</text><text x="290" y="238">F₁: x-z slope triangle</text><text x="290" y="256">F₂: 60° elevation · 45° plan</text></g>
-      </>}
-      <text x="30" y="286" fill="#71869a" fontSize="11">3D concurrent forces: add corresponding i, j, k components</text>
+      <g fill="#314d68" fontSize="13" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text><text x="128" y="196">O</text></g>
+      {positions.map((v,i)=><g key={v.name}>
+        <path d={"M"+origin.x+" "+origin.y+" L"+v.plan.x+" "+v.plan.y+" L"+v.tip.x+" "+v.tip.y} fill="none" stroke={v.color} strokeWidth="1.7" strokeDasharray="5 4" opacity=".7"/>
+        <path d={"M"+origin.x+" "+origin.y+" L"+v.tip.x+" "+v.tip.y} fill="none" stroke={v.color} strokeWidth="3.8" markerEnd={"url(#"+(i===0?marker:i===1?marker2:marker3)+")"}/>
+      </g>)}
+      {kind==="3d-265" ? <g fill="#314d68" fontSize="12" fontWeight="700">
+        <text x="290" y="54">F₁: −x, +y, +z</text>
+        <text x="290" y="73">F₂: +x, +y, −z</text>
+        <text x="290" y="108">Dashed lines show</text>
+        <text x="290" y="126">horizontal projections</text>
+        <text x="24" y="278">F₁ = (−106i + 106j + 260k) N</text>
+        <text x="24" y="294">F₂ = (250i + 354j − 250k) N</text>
+      </g> : <g fill="#314d68" fontSize="12" fontWeight="700">
+        <text x="285" y="54">F₁: +x, 0y, +z</text>
+        <text x="285" y="73">F₂: +x, +y, +z</text>
+        <text x="285" y="92">F₃: +z only</text>
+        <text x="24" y="278">Add the signed x, y and z components</text>
+      </g>}
     </svg>;
   }
   return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
