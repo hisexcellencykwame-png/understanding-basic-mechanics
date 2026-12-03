@@ -1,5 +1,44 @@
 import Link from "next/link";
 
+function DesignerCredit() {
+  return (
+    <div
+      className="designer-credit"
+      aria-label="Website designer: Nketia Victor Kwame, MC 1A"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "14px",
+        flexWrap: "wrap",
+        margin: "18px auto",
+        padding: "15px 22px",
+        maxWidth: "1100px",
+        borderRadius: "14px",
+        border: "1px solid rgba(229, 169, 44, 0.42)",
+        background: "linear-gradient(110deg, #102b4e 0%, #173d68 55%, #102b4e 100%)",
+        color: "#fff",
+        boxShadow: "0 8px 24px rgba(16, 43, 78, 0.12)",
+        textAlign: "center",
+      }}
+    >
+      <span aria-hidden="true" style={{ color: "#e5a92c", fontSize: "23px", lineHeight: 1 }}>✦</span>
+      <span style={{ display: "grid", gap: "3px" }}>
+        <span style={{ color: "#e5a92c", fontSize: "10px", fontWeight: 800, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          Designed by
+        </span>
+        <strong style={{ fontSize: "clamp(14px, 2vw, 18px)", letterSpacing: "0.045em", lineHeight: 1.3 }}>
+          NKETIA VICTOR KWAME
+        </strong>
+        <span style={{ color: "#d9e6f5", fontSize: "12px", fontWeight: 700, letterSpacing: "0.14em" }}>
+          MC 1A
+        </span>
+      </span>
+      <span aria-hidden="true" style={{ color: "#e5a92c", fontSize: "23px", lineHeight: 1 }}>✦</span>
+    </div>
+  );
+}
+
 const units = [
   {
     number: "01",
@@ -98,6 +137,8 @@ export default function HomePage() {
           <a className="nav-cta" href="#course">Explore course</a>
         </nav>
       </header>
+
+      <DesignerCredit />
 
       <section className="hero">
         <div className="hero-copy">
@@ -219,6 +260,7 @@ export default function HomePage() {
         <a className="light-button" href="#course">Start exploring the units <span>→</span></a>
       </section>
 
+      <DesignerCredit />
       <footer><span>Understanding the Fundamentals of Basic Mechanics</span><span>Engineering Statics · Free educational resource</span></footer>
     </main>
   );
