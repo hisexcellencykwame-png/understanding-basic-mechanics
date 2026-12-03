@@ -122,6 +122,7 @@ export default function April2023PastPaperPage() {
         <h2>Problem 1 — Resultant of three concurrent forces (2D)</h2>
         <p className="source-reference">Source: April 2023 examination, page 2, Figure 1a. The required direction is measured anticlockwise from the positive x-axis.</p>
         <div className="exam-figure"><FigureOneA/><p className="figure-caption">Figure 1a redrawn in the original two-dimensional x-y plane. The small 3-4-5 triangle defines the direction of F₁.</p></div>
+        <div className="important-note"><b>Question 1(a) — Common methods for finding a resultant:</b> (1) graphical vector addition using the parallelogram or force-polygon method; (2) analytical resolution into rectangular components and summation; (3) vector addition using unit vectors in Cartesian coordinates. For this 2D figure, the component method is the clearest and most accurate.</div>
         <div className="solution-block">
           <h3>Step 1 — Resolve each force into x and y components</h3>
           <p>For F₁, the 3-4-5 triangle gives the horizontal ratio 4/5 and vertical ratio 3/5. Its arrow points right and downward.</p>
