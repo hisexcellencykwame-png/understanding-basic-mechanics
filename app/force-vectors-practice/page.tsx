@@ -357,7 +357,7 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         diagram: "cartesian",
         figureNote: "Each force is defined by its magnitude and three coordinate direction angles.",
         steps: [
-          "For F1, use F1 = F1(cos α1 i + cos β1 j + cos γ1 k). This gives F1 ≈ (−106i + 106j + 260k) N.",
+          "For F1, its vertical component is F1z = 300 sin 60° = 259.8 N and its horizontal projection is F1xy = 300 cos 60° = 150 N. The 45° plan projection points into −x,+y, so F1x = −150 cos 45° = −106.1 N and F1y = +150 sin 45° = +106.1 N. Thus F1 ≈ (−106i + 106j + 260k) N.",
           "For F2, F2 = 500(cos 60° i + cos 45° j + cos 120° k) = (250i + 353.6j − 250k) N.",
           "Add corresponding components: FRx = −106 + 250 = 144 N; FRy = 106 + 353.6 = 459.6 N; FRz = 260 − 250 = 9.81 N.",
           "Thus FR ≈ (144i + 460j + 9.81k) N.",
