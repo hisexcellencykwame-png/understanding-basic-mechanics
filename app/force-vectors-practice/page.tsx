@@ -262,18 +262,18 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
       {
         ref: "Hibbeler F2–17", page: "p. 51",
         title: "Resolve an inclined force with a 60° plan angle",
-        prompt: "A 750-N force is inclined 45° above the x-y plane. Its horizontal projection makes 60° with +x in the positive x-y quadrant. Express the force as a Cartesian vector.",
+        prompt: "A 750-N force is inclined 45° above the x-y plane. Its horizontal projection makes 60° with +x toward −y. Express the force as a Cartesian vector.",
         method: "Separate the vertical and horizontal components using the 45° elevation, then resolve the horizontal projection using the plan angle.",
         diagram: "3d-f217",
-        figureNote: "The figure shows positive x, positive y, and positive z components.",
+        figureNote: "The horizontal projection points into the +x,−y quadrant, so Fy is negative; the elevation gives a positive z component.",
         steps: [
           "Fz = 750 sin45° = 530.33 N.",
           "Fxy = 750 cos45° = 530.33 N.",
           "Fx = Fxy cos60° = 265.17 N.",
-          "Fy = Fxy sin60° = 459.28 N.",
-          "F = (265.17i + 459.28j + 530.33k) N. Its magnitude checks to 750 N."
+          "Fy = −Fxy sin60° = −459.28 N.",
+          "F = (265.17i − 459.28j + 530.33k) N. Its magnitude checks to 750 N."
         ],
-        answer: "F = (265i + 459j + 530k) N."
+        answer: "F = (265i − 459j + 530k) N."
       }
     ]
   },
@@ -350,18 +350,18 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
       {
         ref: "Hibbeler 2–74", page: "p. 54",
         title: "Find a resultant from three forces with three different spatial descriptions",
-        prompt: "For the shared diagram in Problems 2–73/74, F1 = 90 N follows the 3–4–5 triangle in the x-z plane, F2 = 150 N makes 60° with +z and has a 45° plan direction in the positive x-y quadrant, and F3 = 200 N acts along +z. Determine the resultant magnitude and its coordinate direction angles.",
-        method: "Resolve F1 from a direction triangle, F2 from its angle with +z and horizontal plan projection, and F3 directly along the z-axis.",
+        prompt: "For the shared diagram in Problems 2–73/74, F1 = 90 N follows the 3–4–5 triangle in the x-z plane, F2 = 150 N is inclined 60° above the x-y plane and its plan projection is 45° from +y toward +x, and F3 = 200 N acts along +z. Determine the resultant magnitude and its coordinate direction angles.",
+        method: "Resolve F1 from a direction triangle, F2 from its elevation above the x-y plane and plan projection, and F3 directly along the z-axis.",
         diagram: "3d-274",
-        figureNote: "Each force has its own geometry: a slope triangle in x-z, a force angle from z with a plan direction, and an axis-aligned vertical force.",
+        figureNote: "F2 has a 60° elevation measured from the horizontal plane; it is not a 60° angle from +z. Its plan angle is measured from +y toward +x.",
         steps: [
           "For F1, the x-z 3–4–5 triangle gives Fx1 = (4/5)(90) = 72 N and Fz1 = (3/5)(90) = 54 N. So F1 = (72i + 54k) N.",
-          "For F2, its angle from +z is 60°: F2z = 150 cos60° = 75 N and F2xy = 150 sin60° = 129.90 N.",
-          "The plan projection is 45° in the positive x-y quadrant: Fx2 = 129.90 cos45° = 91.85 N and Fy2 = 129.90 sin45° = 91.85 N. Thus F2 = (91.85i + 91.85j + 75k) N.",
-          "F3 = 200k N. The resultant is FR = (163.85i + 91.85j + 329k) N.",
-          "|FR| = 380.44 N; α = cos⁻¹(163.85/380.44) = 64.5°, β = cos⁻¹(91.85/380.44) = 76.0°, γ = cos⁻¹(329/380.44) = 30.0°."
+          "For F2, its elevation is 60° above the x-y plane: F2xy = 150 cos60° = 75 N and F2z = 150 sin60° = 129.90 N.",
+          "Its plan angle is 45° from +y toward +x: Fx2 = 75 sin45° = 53.03 N and Fy2 = 75 cos45° = 53.03 N. Thus F2 = (53.03i + 53.03j + 129.90k) N.",
+          "F3 = 200k N. The resultant is FR = (125.03i + 53.03j + 383.90k) N.",
+          "|FR| = 407.2 N; α = cos⁻¹(125.03/407.2) = 72.1°, β = cos⁻¹(53.03/407.2) = 82.5°, γ = cos⁻¹(383.90/407.2) = 19.5°."
         ],
-        answer: "FR = (163.85i + 91.85j + 329k) N; |FR| = 380.44 N; α = 64.5°, β = 76.0°, γ = 30.0°."
+        answer: "FR = (125.03i + 53.03j + 383.90k) N; |FR| = 407.2 N; α = 72.1°, β = 82.5°, γ = 19.5°."
       }
     ]
   }
@@ -461,7 +461,6 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     </svg>;
   }
   return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
-    <path d="M145 177 Laxis" stroke="none"/>
     <path d={"M145 177 L"+axisX.x+" "+axisX.y+" M145 177 L"+axisY.x+" "+axisY.y+" M145 177 L"+axisZ.x+" "+axisZ.y} fill="none" stroke="#637b92" strokeWidth="2"/>
     <g fill="#314d68" fontSize="14" fontWeight="700"><text x={axisX.x-15} y={axisX.y+18}>+x</text><text x={axisY.x+4} y={axisY.y+3}>+y</text><text x={axisZ.x-16} y={axisZ.y-8}>+z</text></g>
     <text x="225" y="144" fill="#176b87" fontSize="16" fontWeight="800">{label}</text>
