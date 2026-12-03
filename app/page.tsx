@@ -94,6 +94,7 @@ export default function HomePage() {
           <a href="#course">Course units</a>
           <a href="#approach">Learning approach</a>
           <Link href="/past-papers/april-2023">Past paper solutions</Link>
+          <Link href="/force-vectors-practice">2D + 3D vector practice</Link>
           <a className="nav-cta" href="#course">Explore course</a>
         </nav>
       </header>
@@ -176,6 +177,17 @@ export default function HomePage() {
           <Link className="pastpaper-promo-button" href="/past-papers/april-2023">Open the April 2023 solved paper <span>→</span></Link>
         </div>
         <div className="pastpaper-promo-counts"><strong>4</strong><span>Redrawn exam figures</span><strong>2D + 3D</strong><span>Separate coordinate methods</span></div>
+      </section>
+
+
+      <section className="pastpaper-home-promo">
+        <div className="pastpaper-promo-copy">
+          <span className="eyebrow">CHAPTER 2 · FORCE VECTORS</span>
+          <h2>Practise 20 worked 2D and 3D force-vector problems</h2>
+          <p>Study five 2D force problems, five 3D position-vector problems, five azimuth-angle questions and five general 3D force problems. Each includes a redrawn schematic and a step-by-step solution showing a different approach.</p>
+          <Link className="pastpaper-promo-button" href="/force-vectors-practice">Open the 20 worked vector problems <span>→</span></Link>
+        </div>
+        <div className="pastpaper-promo-counts"><strong>20</strong><span>Worked questions</span><strong>2D + 3D</strong><span>Four solution groups</span></div>
       </section>
 
       <section className="learning-section" id="approach">
