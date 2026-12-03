@@ -508,7 +508,7 @@ export default function ForceVectorsPracticePage() {
           <article>
             <span className="fv-guide-tag">3D POSITION VECTORS</span>
             <h3>Head minus tail</h3>
-            <p>For a vector from A to B, subtract A's coordinates from B's coordinates.</p>
+            <p>For a vector from A to B, subtract A&apos;s coordinates from B&apos;s coordinates.</p>
             <div className="fv-formula">rAB = (xB−xA)i + (yB−yA)j + (zB−zA)k</div>
             <div className="fv-formula">uAB = rAB / |rAB|　 F = FuAB</div>
             <p className="fv-guide-foot">The unit vector is dimensionless. The force vector has force units.</p>
