@@ -182,10 +182,10 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
           "|F| = √(350² + (−250)² + (−450)²) = √387500 = 622.50 N.",
           "uAB = F/|F| = 0.5623i − 0.4016j − 0.7229k.",
           "Since AB = 9 m, rAB = 9uAB = (5.06i − 3.61j − 6.51k) m.",
-          "The coordinate distances are the magnitudes of the corresponding signed displacements: x = 9(350/622.50) = 5.06 m, y = 9(250/622.50) = 3.61 m, and z = 9(450/622.50) = 6.51 m.",
+          "Because the force arrow and rAB point from A to B, the vector locating A from B is rBA = −rAB = (−5.06i + 3.61j + 6.51k) m. Thus, with B as the origin, A = (−5.06, +3.61, +6.51) m. The textbook labels x, y and z as the positive coordinate distances 5.06 m, 3.61 m and 6.51 m.",
           "Length check: √(5.06² + 3.61² + 6.51²) ≈ 9.00 m."
         ],
-        answer: "x = 5.06 m, y = 3.61 m, z = 6.51 m."
+        answer: "A = (−5.06, +3.61, +6.51) m relative to B; x = 5.06 m, y = 3.61 m, z = 6.51 m."
       }
     ]
   },
