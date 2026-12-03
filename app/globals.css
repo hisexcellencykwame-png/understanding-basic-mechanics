@@ -53,7 +53,7 @@ summary{cursor:pointer;list-style:none;color:var(--blue);font-weight:700;font-si
 summary::-webkit-details-marker{display:none}
 details ol{padding-left:20px;margin:13px 0 4px;color:#53657b;font-size:12px;line-height:1.9}
 .unit-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;font-size:10px;color:#8290a1}
-.resource-status{background:#fff5df;color:#946717;border-radius:20px;padding:6px 9px;white-space:nowrap;font-weight:700}
+.resource-status{background:#eaf2f9;color:#355d80;border-radius:20px;padding:6px 9px;white-space:nowrap;font-weight:700}
 .learning-section{background:var(--soft)}
 .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .feature-grid article{background:#fff;border:1px solid #e3eaf2;border-radius:10px;padding:22px}
