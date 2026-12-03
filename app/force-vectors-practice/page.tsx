@@ -116,37 +116,37 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
       {
         ref: "Hibbeler F2–19",
         page: "p. 64",
-        title: "Form a position vector and find its direction angles",
-        prompt: "Use the coordinates shown for A and B in the figure to express rAB in Cartesian form, then determine its magnitude and coordinate direction angles.",
-        method: "Head-minus-tail coordinate subtraction, followed by the three-dimensional Pythagorean theorem and direction cosines.",
+        title: "Form a position vector and determine its direction angles",
+        prompt: "Use the coordinate dimensions in the figure to form the position vector rAB. The coordinate changes from A to B are Δx = −6 m, Δy = +6 m, and Δz = +3 m. Determine its magnitude and coordinate direction angles.",
+        method: "Head-minus-tail coordinate subtraction, followed by the 3D length formula and direction cosines.",
         diagram: "position",
-        figureNote: "The position vector starts at A and points to B. Its component signs follow the coordinate changes from A to B.",
+        figureNote: "The vector rAB begins at A and points to B. The signs are read from the three dimension directions in the original figure.",
         steps: [
-          "A position vector from A to B is found by subtracting the coordinates of A from the corresponding coordinates of B. From the figure, the coordinate changes are Δx = −6 m, Δy = +6 m, and Δz = +3 m.",
-          "Therefore rAB = (−6i + 6j + 3k) m. Each sign records whether the movement from A to B is in the negative or positive coordinate direction.",
-          "Find the length: rAB = √[(−6)² + 6² + 3²] = √(36 + 36 + 9) = √81 = 9 m.",
-          "The direction cosines are cos α = −6/9, cos β = 6/9, and cos γ = 3/9.",
-          "Take inverse cosines: α = cos⁻¹(−2/3) = 131.8°, β = cos⁻¹(2/3) = 48.2°, and γ = cos⁻¹(1/3) = 70.5°. The obtuse α is correct because the vector has a negative x component."
+          "Read the signed coordinate differences from the figure: Δx = −6 m, Δy = +6 m, and Δz = +3 m.",
+          "Therefore rAB = (−6i + 6j + 3k) m.",
+          "Find the length: |rAB| = √[(-6)² + 6² + 3²] = √81 = 9 m.",
+          "The direction cosines are cosα = −6/9, cosβ = 6/9, and cosγ = 3/9.",
+          "Thus α = cos⁻¹(−2/3) = 131.8°, β = cos⁻¹(2/3) = 48.2°, and γ = cos⁻¹(1/3) = 70.5°. The obtuse α is required because the x component is negative."
         ],
-        answer: "rAB = (−6i + 6j + 3k) m; |rAB| = 9.00 m; α = 132°, β = 48.2°, γ = 70.5°."
-      },
+        answer: "rAB = (−6i + 6j + 3k) m; |rAB| = 9.00 m; α = 131.8°, β = 48.2°, γ = 70.5°."
+      }
       {
         ref: "Hibbeler F2–20",
         page: "p. 64",
-        title: "Find a rod's position vector, length, and inclination",
-        prompt: "Use the wall-and-floor coordinates in the figure to form the position vector from A to B. Determine the rod length and the angle θ it makes with the floor.",
-        method: "Coordinate differences plus a right-triangle interpretation of the rod's vertical and horizontal parts.",
+        title: "Find a rod's length, position vector, and inclination",
+        prompt: "The wall-and-floor figure gives the coordinate changes from A to B as Δx = −4 ft, Δy = +2 ft, and Δz = +4 ft. Determine the rod length, rAB, and the angle θ shown.",
+        method: "Coordinate differences for the complete 3D vector, followed by its magnitude and the angle geometry shown in the figure.",
         diagram: "position",
-        figureNote: "The figure gives coordinate changes of −4 ft, +2 ft, and +4 ft from A to B.",
+        figureNote: "The rod is spatial: its x, y, and z coordinate changes must all be included in its length.",
         steps: [
-          "Read the signed coordinate changes from A to B: Δx = −4 ft, Δy = +2 ft, and Δz = +4 ft.",
-          "Write the position vector: rAB = (−4i + 2j + 4k) ft.",
-          "The rod length is the magnitude of this vector: r = √[(−4)² + 2² + 4²] = √36 = 6 ft.",
-          "For the floor inclination, the vertical rise is 4 ft and the full rod length is 6 ft. Thus sin θ = opposite/hypotenuse = 4/6.",
-          "θ = sin⁻¹(2/3) = 41.81°. This is the angle above the horizontal floor; it is not one of the three coordinate direction angles."
+          "From A to B, rAB = (−4i + 2j + 4k) ft.",
+          "Its length is |rAB| = √[(-4)² + 2² + 4²] = √36 = 6 ft.",
+          "The coordinate direction angle α with the positive x-axis is α = cos⁻¹(−4/6) = 131.8°.",
+          "The angle θ shown is the supplement of α: θ = 180° − 131.8° = 48.2°.",
+          "This θ is the angle indicated in the problem figure; it is not the angle the vector makes with the positive x-axis."
         ],
-        answer: "rAB = (−4i + 2j + 4k) ft; rod length = 6.00 ft; θ = 41.8° above the floor."
-      },
+        answer: "rAB = (−4i + 2j + 4k) ft; |rAB| = 6.00 ft; θ = 48.2°."
+      }
       {
         ref: "Hibbeler 2–89",
         page: "p. 65",
@@ -164,114 +164,39 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         answer: "A = (−5.06 m, +3.61 m, +6.51 m), measured from B. The printed answer key lists the coordinate magnitudes 5.06 m, 3.61 m, and 6.51 m."
       },
       {
-        ref: "Hibbeler 2–90",
-        page: "p. 66",
-        title: "Find an unknown height from a fixed cable length",
-        prompt: "An 8-m cable joins a ground anchor A to point B on a vertical column. The horizontal coordinate offsets are x = 4 m and y = 2 m. Determine the height z of B.",
-        method: "Three-dimensional distance equation: use the cable length as the hypotenuse of a spatial right triangle.",
+        ref: "Hibbeler F2–21",
+        page: "p. 64",
+        title: "Find a cable force from its endpoint coordinates",
+        prompt: "A cable AB carries a 630-N force directed from A toward B. The figure dimensions give rAB = (2i + 3j − 6k) m. Express the cable force as a Cartesian vector.",
+        method: "Use the position vector to obtain a unit vector along the cable, then multiply by the known tension.",
         diagram: "cable",
-        figureNote: "The cable length is the straight-line distance between A and B; the three coordinate offsets are perpendicular.",
+        figureNote: "The force points from A to B; the direction of the force therefore follows rAB.",
         steps: [
-          "The coordinate differences between A and B are x = 4 m, y = 2 m, and z, which is unknown.",
-          "The three-dimensional distance relation is L² = x² + y² + z². Here L = 8 m.",
-          "Substitute: 8² = 4² + 2² + z². Thus 64 = 16 + 4 + z².",
-          "Rearrange: z² = 64 − 20 = 44. Take the positive root because B is above the ground: z = √44 = 6.633 m."
+          "The position vector is rAB = (2i + 3j − 6k) m.",
+          "Find the cable length: |rAB| = √(2² + 3² + (−6)²) = √49 = 7 m.",
+          "The unit vector from A to B is uAB = rAB/|rAB| = (2/7)i + (3/7)j − (6/7)k.",
+          "The cable force is F = 630uAB.",
+          "Therefore F = (180i + 270j − 540k) N. Its magnitude is √(180² + 270² + 540²) = 630 N."
         ],
-        answer: "The height of B is z = 6.63 m."
-      },
-      {
-        ref: "Hibbeler 2–99",
-        page: "p. 67",
-        title: "Turn a spatial cable direction into a force vector",
-        prompt: "A 60-lb load at A creates tension in wire AB. The upper attachment lies 5 ft from the vertical axis in plan, at 30° from +y, and is 10 ft above A. Express the force acting at A toward B as a Cartesian vector.",
-        method: "Build the cable's position vector from plan geometry, normalize it, and multiply by the tension.",
-        diagram: "cable",
-        figureNote: "The 5-ft plan radius gives the x-y offsets; the 10-ft vertical separation gives the z component.",
-        steps: [
-          "Resolve the 5-ft horizontal plan distance. Since the plan angle is 30° from +y, Δx = 5 sin 30° = 2.50 ft and Δy = 5 cos 30° = 4.330 ft.",
-          "The attachment B is 10 ft above A, so Δz = +10 ft. Therefore rAB = (2.50i + 4.330j + 10k) ft.",
-          "Find the cable length: r = √(2.50² + 4.330² + 10²) = √125 = 11.180 ft.",
-          "Form the unit vector: uAB = rAB/r = 0.2236i + 0.3873j + 0.8944k.",
-          "Multiply by the 60-lb tension: F = 60uAB = (13.42i + 23.24j + 53.67k) lb. The magnitude check √(13.42² + 23.24² + 53.67²) = 60 lb."
-        ],
-        answer: "F = (13.4i + 23.2j + 53.7k) lb."
+        answer: "F = (180i + 270j − 540k) N."
       }
-    ]
-  },
-  {
-    id: "azimuth",
-    number: "03",
-    title: "Three-dimensional forces using azimuth angles",
-    subtitle: "Five examples using elevation or inclination, horizontal projection, and plan-direction ratios.",
-    items: [
       {
-        ref: "Hibbeler P2–5(a)",
-        page: "p. 50",
-        title: "Resolve a 600-N force using a 45° inclination and 20° plan angle",
-        prompt: "For the force shown, F = 600 N. Its angle to the vertical is 45°, and its horizontal projection is 20° from +y. Determine Fx, Fy, and Fz.",
-        method: "Two-stage trigonometry: first split vertical and horizontal parts, then resolve the horizontal projection in the x-y plane.",
-        diagram: "azimuth",
-        figureNote: "The 20° plan angle is measured from +y in this figure. Hence the x part uses sine and the y part uses cosine.",
+        ref: "Hibbeler F2–22",
+        page: "p. 64",
+        title: "Build a 3D force vector along a line from coordinates",
+        prompt: "A 900-N force acts along cable AB. From the figure, the position vector from A to B is rAB = (−4i + 7j − 4k) m. Express the force as a Cartesian vector.",
+        method: "Find the line's unit vector by dividing the position vector by its length, then scale it by the force magnitude.",
+        diagram: "cable",
+        figureNote: "The line direction is determined by the signed coordinate changes from A to B, not by the visual slope of the perspective drawing.",
         steps: [
-          "The force makes 45° with +z. Therefore Fz = 600 cos 45° = 424.3 N.",
-          "The magnitude of the horizontal projection is Fxy = 600 sin 45° = 424.3 N.",
-          "The projection is 20° from +y. Thus Fx = Fxy sin 20° = 424.3(0.3420) = 145.1 N.",
-          "The y component is Fy = Fxy cos 20° = 424.3(0.9397) = 398.7 N.",
-          "All three components are positive because the force and its horizontal projection point into the positive coordinate directions shown."
+          "The position vector is rAB = (−4i + 7j − 4k) m.",
+          "The length is |rAB| = √[(-4)² + 7² + (-4)²] = √81 = 9 m.",
+          "The unit vector along AB is uAB = (−4/9)i + (7/9)j − (4/9)k.",
+          "Multiply by 900 N: F = 900uAB.",
+          "Thus F = (−400i + 700j − 400k) N. The magnitude check gives √(400² + 700² + 400²) = 900 N."
         ],
-        answer: "F = (145i + 399j + 424k) N."
-      },
-      {
-        ref: "Hibbeler P2–5(b)",
-        page: "p. 50",
-        title: "Use two 3–4–5 triangles to resolve a 500-N force",
-        prompt: "For the 500-N force shown, the vertical plane gives a 3–4–5 triangle, and the plan projection gives another 3–4–5 direction triangle. Resolve the force into x, y, and z components.",
-        method: "Similar-triangle ratios in two perpendicular planes; no inverse trigonometry is needed.",
-        diagram: "azimuth",
-        figureNote: "The force's vertical-plane ratio is horizontal:vertical = 4:3. Its plan direction has x:y = 3:4.",
-        steps: [
-          "From the vertical-plane 3–4–5 triangle, the vertical component is Fz = (3/5)(500) = 300 N.",
-          "The horizontal projection is Fxy = (4/5)(500) = 400 N.",
-          "Resolve this 400-N projection using the plan 3–4–5 triangle. The x component is Fx = (3/5)(400) = 240 N.",
-          "The y component is Fy = (4/5)(400) = 320 N.",
-          "Check the magnitude: √(240² + 320² + 300²) = √250,000 = 500 N. This confirms that the component calculation preserves the original force magnitude."
-        ],
-        answer: "F = (240i + 320j + 300k) N."
-      },
-      {
-        ref: "Hibbeler P2–5(c)",
-        page: "p. 50",
-        title: "Resolve an 800-N force with 60° elevation and 30° azimuth",
-        prompt: "The 800-N force is inclined 60° from the positive z-axis. Its projection in the x-y plane makes 30° with +x. Determine its Cartesian components.",
-        method: "Elevation-azimuth formulation: calculate the horizontal projection, then split it in the horizontal plane.",
-        diagram: "azimuth",
-        figureNote: "Following Hibbeler’s transverse/azimuth-angle convention here, 60° is measured from +z and 30° is measured in the x-y plane from +x.",
-        steps: [
-          "The transverse angle from +z is φ = 60°. Therefore the vertical component is Fz = F cos 60° = 800(0.5) = 400 N.",
-          "The horizontal projection has magnitude Fxy = F sin 60° = 800(0.8660) = 692.8 N.",
-          "Resolve the horizontal projection at 30° from +x: Fx = 692.8 cos 30° = 600.0 N.",
-          "The y component is Fy = 692.8 sin 30° = 346.4 N.",
-          "The magnitude check is √(600² + 346.4² + 400²) ≈ 800 N. All signs are positive for the directions shown."
-        ],
-        answer: "F = (600i + 346j + 400k) N."
-      },
-      {
-        ref: "Hibbeler F2–16",
-        page: "p. 51",
-        title: "Resolve a 50-lb force from elevation and a 3–4–5 plan triangle",
-        prompt: "A 50-lb force is inclined 45° above the x-y plane. Its horizontal projection follows a 3–4–5 triangle, with the x component negative and the y component positive. Express the force as a Cartesian vector.",
-        method: "Separate vertical elevation from horizontal plan direction, then apply signed direction ratios.",
-        diagram: "azimuth",
-        figureNote: "The plan projection points toward −x and +y; the elevation is 45° above the horizontal plane.",
-        steps: [
-          "The vertical component is Fz = 50 sin 45° = 35.36 lb.",
-          "The horizontal projection has magnitude Fxy = 50 cos 45° = 35.36 lb.",
-          "The 3–4–5 plan triangle gives |Fx| = (3/5)(35.36) = 21.21 lb and |Fy| = (4/5)(35.36) = 28.28 lb.",
-          "Apply the directions shown: Fx is negative and Fy is positive. Thus Fx = −21.21 lb and Fy = +28.28 lb.",
-          "The Cartesian vector is F = −21.21i + 28.28j + 35.36k lb. Its magnitude is √(21.21² + 28.28² + 35.36²) ≈ 50 lb."
-        ],
-        answer: "F = (−21.2i + 28.3j + 35.4k) lb."
-      },
+        answer: "F = (−400i + 700j − 400k) N."
+      }
       {
         ref: "Hibbeler F2–17",
         page: "p. 51",
@@ -315,39 +240,39 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         answer: "Fx = 40.0 lb, Fy = 56.6 lb, Fz = 40.0 lb (γ = 60°)."
       },
       {
-        ref: "Hibbeler 2–61",
+        ref: "Hibbeler 2–62",
         page: "p. 52",
-        title: "Find the missing coordinate direction angle and components",
-        prompt: "A force has magnitude 80 N. Its coordinate direction angles are α = 60° and γ = 45°. Determine the magnitudes of its three Cartesian components and the remaining angle β.",
-        method: "Find the known components first, then use the direction-cosine identity to recover the remaining component and angle.",
+        title: "Find a spatial force from its horizontal projection",
+        prompt: "A force F has an x-y plane component of 7 kN. The figure gives a 30° inclination above the x-y plane and a 40° plan angle from +x toward −y. Determine |F| and its coordinate direction angles.",
+        method: "Two-stage 3D resolution: obtain the full force from its horizontal projection and elevation, then resolve that projection in the x-y plane.",
         diagram: "cartesian",
-        figureNote: "The figure shows the force components in the positive x, y, and z directions.",
+        figureNote: "The horizontal projection is 7 kN; its direction is +x and −y. The force is 30° above the x-y plane.",
         steps: [
-          "Fx = F cos α = 80 cos 60° = 40.0 N.",
-          "Fz = F cos γ = 80 cos 45° = 56.57 N.",
-          "Use F² = Fx² + Fy² + Fz². Then Fy = √(80² − 40² − 56.57²) = √1600 = 40.0 N.",
-          "Since Fy is positive in the figure, cos β = Fy/F = 40/80 = 0.5.",
-          "β = cos⁻¹(0.5) = 60°. Check that the components give √(40² + 40² + 56.57²) = 80 N."
+          "The horizontal projection is Fxy = 7 kN. Since F makes 30° above the x-y plane, cos30° = Fxy/F, so F = 7/cos30° = 8.083 kN.",
+          "The vertical component is Fz = F sin30° = 8.083(0.5) = 4.041 kN.",
+          "Resolve the 7-kN plan projection: Fx = 7 cos40° = 5.362 kN.",
+          "The projection points toward −y, so Fy = −7 sin40° = −4.500 kN.",
+          "Direction angles: α = cos⁻¹(5.362/8.083) = 48.4°, β = cos⁻¹(−4.500/8.083) = 123.8°, and γ = cos⁻¹(4.041/8.083) = 60.0°. The obtuse β is caused by the negative y component."
         ],
-        answer: "Fx = 40.0 N, Fy = 40.0 N, Fz = 56.6 N; β = 60°."
-      },
+        answer: "F = (5.362i − 4.500j + 4.041k) kN; |F| = 8.083 kN; α = 48.4°, β = 123.8°, γ = 60.0°."
+      }
       {
-        ref: "Hibbeler 2–63",
-        page: "p. 53",
-        title: "Combine an oblique 3D force with a vertical force",
-        prompt: "An 80-lb force has a 30° elevation above the x-y plane and a 40° plan angle from +x toward −y. A second force of 130 lb acts vertically downward. Determine the resultant magnitude and its coordinate direction angles.",
-        method: "Resolve the oblique force by elevation and azimuth, add the vertical force, then calculate direction angles.",
+        ref: "Hibbeler 2–70",
+        page: "p. 54",
+        title: "Combine a slope-triangle force with a direction-angle force",
+        prompt: "Two forces act at the origin. F1 = 450 N lies in the y-z plane and follows the 3-4-5 direction triangle shown. F2 = 525 N has coordinate direction angles α2 = 45°, β2 = 120°, and γ2 = 60°. Determine the resultant magnitude and its coordinate direction angles.",
+        method: "Use a slope triangle for one force and coordinate direction cosines for the other, then add the Cartesian components.",
         diagram: "cartesian",
-        figureNote: "The 80-lb force has a positive x component, negative y component, and positive z component; the 130-lb force is −z.",
+        figureNote: "F1 has +y and −z components only. F2 is defined by three coordinate direction angles.",
         steps: [
-          "For the 80-lb force, its horizontal projection is Fxy = 80 cos 30° = 69.28 lb, and its vertical component is F1z = 80 sin 30° = 40.0 lb.",
-          "Resolve the projection at 40° from +x toward −y: F1x = 69.28 cos 40° = 53.07 lb; F1y = −69.28 sin 40° = −44.53 lb.",
-          "The second force is vertical downward: F2 = −130k lb. Therefore FRx = 53.07 lb, FRy = −44.53 lb, and FRz = 40 − 130 = −90.0 lb.",
-          "Magnitude: FR = √(53.07² + (−44.53)² + (−90)²) = 113.58 lb ≈ 114 lb.",
-          "Direction angles: α = cos⁻¹(53.07/113.58) = 62.1°; β = cos⁻¹(−44.53/113.58) = 113.1°; γ = cos⁻¹(−90/113.58) = 142.4°. The obtuse β and γ reflect the negative y and z components."
+          "For F1, the 3-4-5 triangle is in the y-z plane. It points toward +y and −z, so F1 = (0i + 450(3/5)j − 450(4/5)k) = (270j − 360k) N.",
+          "For F2, F2x = 525 cos45° = 371.23 N; F2y = 525 cos120° = −262.50 N; F2z = 525 cos60° = 262.50 N.",
+          "Add components: FRx = 371.23 N; FRy = 270 − 262.50 = 7.50 N; FRz = −360 + 262.50 = −97.50 N.",
+          "Magnitude: |FR| = √(371.23² + 7.50² + (−97.50)²) = 383.89 N.",
+          "Direction angles: α = cos⁻¹(371.23/383.89) = 14.8°; β = cos⁻¹(7.50/383.89) = 88.9°; γ = cos⁻¹(−97.50/383.89) = 104.7°. The obtuse γ agrees with the net negative z component."
         ],
-        answer: "FR ≈ 114 lb; α = 62.1°, β = 113°, γ = 142°."
-      },
+        answer: "FR = (371.23i + 7.50j − 97.50k) N; |FR| = 383.89 N; α = 14.8°, β = 88.9°, γ = 104.7°."
+      }
       {
         ref: "Hibbeler 2–65",
         page: "p. 53",
@@ -366,21 +291,21 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         answer: "FR = (144i + 460j + 9.81k) N; |FR| ≈ 482 N; α = 72.6°, β = 17.4°, γ = 88.8°."
       },
       {
-        ref: "Hibbeler 2–73 / 2–74",
+        ref: "Hibbeler 2–74",
         page: "p. 54",
-        title: "Resolve three forces separately before forming the resultant",
-        prompt: "Three forces act at a ring: F1 = 90 N in the x-z plane with a 3–4–5 direction triangle, F2 = 150 N with a 60° elevation and a 45° plan direction, and F3 = 200 N vertically upward. First express each force as a Cartesian vector, then determine the resultant magnitude and direction angles.",
-        method: "Mixed 3D resolution: one slope triangle, one elevation-and-azimuth force, and one axis-aligned force.",
+        title: "Combine three forces using three different 3D descriptions",
+        prompt: "For the figure shared by Problems 2–73 and 2–74, resolve F1 = 90 N using its 3-4-5 triangle in the x-z plane, resolve F2 = 150 N using its 60° elevation and 45° plan direction, and include F3 = 200 N upward. Determine the resultant magnitude and coordinate direction angles.",
+        method: "Resolve each force independently using its own geometry, then sum x, y, and z components.",
         diagram: "cartesian",
-        figureNote: "Resolve every force independently before adding. This prevents mixing the direction conventions of different forces.",
+        figureNote: "The three forces use different descriptions: a direction triangle, elevation plus azimuth, and an axis-aligned vertical force.",
         steps: [
-          "For F1, the 3–4–5 triangle gives its x component as (4/5)(90) = 72 N and its z component as (3/5)(90) = 54 N. It has no y component: F1 = (72i + 54k) N.",
-          "For F2, the horizontal projection is F2xy = 150 cos 60° = 75 N and the vertical component is F2z = 150 sin 60° = 129.9 N.",
-          "The projection is at 45° in the x-y plane, so F2x = 75 cos 45° = 53.03 N and F2y = 75 sin 45° = 53.03 N. Thus F2 = (53.03i + 53.03j + 129.9k) N.",
-          "F3 is vertical upward: F3 = 200k N. Add the vectors: FR = (125.03i + 53.03j + 383.90k) N.",
-          "Magnitude: FR = √(125.03² + 53.03² + 383.90²) = 407.2 N. Direction angles: α = cos⁻¹(125.03/407.2) = 72.1°; β = cos⁻¹(53.03/407.2) = 82.5°; γ = cos⁻¹(383.90/407.2) = 19.5°."
+          "For F1, the 3-4-5 triangle gives Fx = (4/5)(90) = 72 N and Fz = (3/5)(90) = 54 N. Thus F1 = (72i + 54k) N.",
+          "For F2, the horizontal projection is F2xy = 150 cos60° = 75 N and F2z = 150 sin60° = 129.90 N.",
+          "The plan projection at 45° gives F2x = 75 cos45° = 53.03 N and F2y = 75 sin45° = 53.03 N. Thus F2 = (53.03i + 53.03j + 129.90k) N.",
+          "F3 = 200k N. Therefore FR = (72+53.03)i + 53.03j + (54+129.90+200)k = (125.03i + 53.03j + 383.90k) N.",
+          "Magnitude: |FR| = 407.2 N. Direction angles: α = cos⁻¹(125.03/407.2) = 72.1°, β = cos⁻¹(53.03/407.2) = 82.5°, and γ = cos⁻¹(383.90/407.2) = 19.5°."
         ],
-        answer: "FR ≈ 407 N; α = 72.1°, β = 82.5°, γ = 19.5°."
+        answer: "FR = (125.03i + 53.03j + 383.90k) N; |FR| = 407 N; α = 72.1°, β = 82.5°, γ = 19.5°."
       }
     ]
   }
