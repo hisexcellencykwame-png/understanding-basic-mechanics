@@ -343,7 +343,7 @@ export default function April2023PastPaperPage() {
             <p>F<sub>BD</sub> = T<sub>BD</sub>(−2i + j − 8k)/√69</p>
           </div>
           <h3>Step 5 — Take moments about O to solve the cable tensions</h3>
-          <p>Taking moments about O eliminates the three unknown ball-and-socket reaction forces. The pole&apos;s weight acts along the z-axis through O, so it also has zero moment about O.</p>
+          <p>Taking moments about O eliminates the three unknown ball-and-socket reaction forces. The pole&apos;s weight acts along the z-axis through O, so it also has zero moment about O. Every applied force is located on the pole&apos;s z-axis, so its position vector from O is parallel to k; consequently each r × F has zero z-component. Thus ΣM<sub>z</sub> = 0 is satisfied identically, and the non-trivial x- and y-moment equations are sufficient to solve the two cable tensions.</p>
           <div className="equation-box">
             <p>ΣM<sub>O</sub> = r<sub>OA</sub> × F<sub>AC</sub> + r<sub>OB</sub> × F<sub>BD</sub> + (5k) × (−40j) = 0</p>
             <p>i-component: −(9/√34)T<sub>AC</sub> − (8/√69)T<sub>BD</sub> + 200 = 0</p>
