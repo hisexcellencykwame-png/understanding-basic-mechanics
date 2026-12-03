@@ -38,7 +38,7 @@ function FigureOneB() {
       <g stroke="#314b66" strokeWidth="2" fill="none"><path d="M135 295 L625 345" markerEnd="url(#f1b-axis)"/><path d="M135 295 V42" markerEnd="url(#f1b-axis)"/><path d="M135 295 L45 350" strokeDasharray="6 5" markerEnd="url(#f1b-axis)"/></g>
       <g fill="#314b66" fontSize="18" fontWeight="700"><text x="633" y="350">+x</text><text x="145" y="35">+y</text><text x="25" y="365">+z</text><text x="115" y="317">A</text><text x="122" y="278">O</text></g>
       <path d="M135 295 L545 337" stroke="#536b82" strokeWidth="10" strokeLinecap="round"/>
-      <path d="M545 337 L360 80" stroke="#176b87" strokeWidth="5" fill="none"/>
+      <path d="M545 337 L360 80" stroke="#176b87" strokeWidth="5" fill="none" markerEnd="url(#f1b-arrow)"/>
       <path d="M135 295 L360 80" stroke="#b5c4d3" strokeWidth="2" strokeDasharray="6 6" fill="none"/>
       <path d="M360 80 V205" stroke="#b17a21" strokeWidth="2" strokeDasharray="5 5"/>
       <path d="M135 295 L360 295" stroke="#b17a21" strokeWidth="2" strokeDasharray="5 5"/>
@@ -65,7 +65,7 @@ function FigureTwo() {
         <path d="M260 26 V91"/><path d="M420 26 V91"/><path d="M580 26 V91"/>
       </g>
       <g fill="#a13f32" fontSize="17" fontWeight="700"><text x="222" y="22">10 kN</text><text x="382" y="22">16 kN</text><text x="542" y="22">16 kN</text></g>
-      <path d="M675 105 H590" stroke="#b54b3b" strokeWidth="3" fill="none" markerEnd="url(#truss-left)"/><text x="678" y="98" fill="#a13f32" fontSize="17" fontWeight="700">8 kN left</text>
+      <path d="M675 105 H580" stroke="#b54b3b" strokeWidth="3" fill="none" markerEnd="url(#truss-left)"/><text x="678" y="98" fill="#a13f32" fontSize="17" fontWeight="700">8 kN left</text>
       <g stroke="#254d75" strokeWidth="2.5" fill="#edf3f8"><path d="M100 290 L80 322 H120 Z"/><path d="M740 290 L720 322 H760 Z"/></g>
       <g stroke="#8799aa" strokeWidth="2"><path d="M65 325 H135 M705 332 H775"/></g>
       <g stroke="#8799aa" strokeWidth="2" fill="#edf3f8"><circle cx="730" cy="327" r="5"/><circle cx="750" cy="327" r="5"/></g>
@@ -115,7 +115,7 @@ function FigureThree() {
       </g>
 
       <g stroke="#b54b3b" strokeWidth="3.5" fill="none" markerEnd="url(#p3-load)">
-        <path d="M420 150 H270"/>
+        <path d="M420 150 H250"/>
         <path d="M250 190 V244"/>
       </g>
       <text x="342" y="137" fill="#a13f32" fontSize="16" fontWeight="700">40 kN in −y</text>
