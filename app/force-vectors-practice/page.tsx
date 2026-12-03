@@ -415,7 +415,7 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     "3d-p25b":{x:240,y:320,z:300,tag:"F = 500 N",detail:"Vertical and plan projections each use 3-4-5"},
     "3d-p25c":{x:346,y:-200,z:693,tag:"F = 800 N",detail:"60° elevation · 30° plan angle from +x toward −y"},
     "3d-f216":{x:-21.2,y:28.3,z:35.4,tag:"F = 50 lb",detail:"45° elevation · plan ratio 3-4-5 · −x,+y"},
-    "3d-f217":{x:265,y:459,z:530,tag:"F = 750 N",detail:"45° elevation · 60° plan angle · +x,+y"},
+    "3d-f217":{x:265,y:-459,z:530,tag:"F = 750 N",detail:"45° elevation · 60° plan angle · +x,−y"},
     "3d-260":{x:40,y:56.6,z:40,tag:"F = 80 lb",detail:"α = 60° · β = 45° · γ = 60°"},
     "3d-261":{x:40,y:40,z:56.6,tag:"F = 80 N",detail:"α = 60° · γ = 45° · β = 60°"},
     "3d-262":{x:5.36,y:-4.5,z:4.04,tag:"F",detail:"Fxy = 7 kN · 30° elevation · 40° from +x toward −y"}
