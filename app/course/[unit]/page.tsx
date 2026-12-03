@@ -818,21 +818,21 @@ function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
       <path d="M90 225 H565 M90 225 V28" stroke="#294f73" strokeWidth="2.5" fill="none"/>
       <path d="M90 225 L340 75 L515 75 L265 225 Z" stroke="#9aafc2" strokeWidth="2" strokeDasharray="6 5" fill="#eef5fb"/>
       <path d="M90 225 L340 75" stroke="#0f766e" strokeWidth="4" markerEnd="url(#twoForceArrow)" fill="none"/>
-      <path d="M90 225 L515 75" stroke="#0f766e" strokeWidth="4" markerEnd="url(#twoForceArrow)" fill="none"/>
-      <path d="M90 225 L430 125" stroke="#b4533c" strokeWidth="4" markerEnd="url(#resultArrow)" fill="none"/>
-      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="350" y="65">F₁</text><text x="520" y="70">F₂</text><text x="330" y="151">R = F₁ + F₂</text><text x="575" y="230">x</text><text x="75" y="22">y</text><text x="72" y="244">O</text></g>
+      <path d="M90 225 L265 225" stroke="#0f766e" strokeWidth="4" markerEnd="url(#twoForceArrow)" fill="none"/>
+      <path d="M90 225 L515 75" stroke="#b4533c" strokeWidth="4" markerEnd="url(#resultArrow)" fill="none"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="350" y="65">F₁</text><text x="175" y="247">F₂</text><text x="390" y="133">R = F₁ + F₂</text><text x="575" y="230">x</text><text x="75" y="22">y</text><text x="72" y="244">O</text></g>
       <text x="370" y="260" fill="#64748b" fontSize="13">Parallelogram diagonal gives the resultant</text>
     </svg>
   );
   else if (kind === "cross-product") drawing = (
     <svg viewBox="0 0 640 285" {...common}>
       <defs><marker id="crossArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker><marker id="normalArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker></defs>
-      <path d="M125 220 H535 M125 220 V25" stroke="#294f73" strokeWidth="2.5" fill="none"/>
+      <path d="M125 220 H535 M125 220 V25 M125 220 L35 145" stroke="#294f73" strokeWidth="2.5" fill="none"/>
       <path d="M125 220 L420 220" stroke="#0f766e" strokeWidth="4" markerEnd="url(#crossArrow)"/>
       <path d="M125 220 L310 75" stroke="#0f766e" strokeWidth="4" markerEnd="url(#crossArrow)"/>
       <path d="M125 220 V45" stroke="#b4533c" strokeWidth="4" markerEnd="url(#normalArrow)"/>
       <path d="M200 220 A75 75 0 0 0 184 173" stroke="#c18a2c" strokeWidth="2.5" fill="none"/>
-      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="430" y="230">A</text><text x="320" y="70">B</text><text x="142" y="45">A × B</text><text x="190" y="195">θ</text><text x="545" y="225">x</text><text x="110" y="19">z</text></g>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="430" y="230">A</text><text x="320" y="70">B</text><text x="142" y="45">A × B</text><text x="190" y="195">θ</text><text x="545" y="225">x</text><text x="22" y="140">y</text><text x="110" y="19">z</text></g>
       <text x="358" y="110" fill="#64748b" fontSize="13">A × B is normal to the A-B plane</text>
       <text x="358" y="133" fill="#64748b" fontSize="13">Magnitude: |A × B| = AB sin θ</text>
     </svg>
