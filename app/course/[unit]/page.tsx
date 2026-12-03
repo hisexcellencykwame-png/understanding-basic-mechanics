@@ -987,19 +987,29 @@ function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
   );
   else if (kind === "joint") drawing = (
     <svg viewBox="0 0 640 280" {...common}>
-      <circle cx="300" cy="145" r="10" fill="#e8f2fb" stroke="#294f73" strokeWidth="3"/>
-      <g stroke="#294f73" strokeWidth="6" strokeLinecap="round"><path d="M300 145 L110 145"/><path d="M300 145 L465 45"/></g>
-      <g stroke="#0f766e" strokeWidth="3" fill="none"><path d="M300 145 H130"/><path d="M130 145 l14 -8 v16 z" fill="#0f766e"/><path d="M300 145 L445 57"/><path d="M445 57 l-17 1 8 13 z" fill="#0f766e"/></g>
-      <g stroke="#b4533c" strokeWidth="3" fill="none"><path d="M300 145 V250"/><path d="M300 250 l-9 -16 h18 z" fill="#b4533c"/></g>
-      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="98" y="133">F₁</text><text x="457" y="45">F₂</text><text x="315" y="247">P</text><text x="318" y="165">Joint J</text><text x="370" y="129">θ</text></g>
+      <circle cx="220" cy="145" r="10" fill="#e8f2fb" stroke="#294f73" strokeWidth="3"/>
+      <g stroke="#294f73" strokeWidth="6" strokeLinecap="round"><path d="M220 145 H445"/><path d="M220 145 L385 43"/></g>
+      <g stroke="#0f766e" strokeWidth="3" fill="none"><path d="M220 145 H425"/><path d="M425 145 l-14 -8 v16 z" fill="#0f766e"/><path d="M220 145 L365 55"/><path d="M365 55 l-17 1 8 13 z" fill="#0f766e"/></g>
+      <g stroke="#b4533c" strokeWidth="3" fill="none"><path d="M220 145 V250"/><path d="M220 250 l-9 -16 h18 z" fill="#b4533c"/></g>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="432" y="133">F₁</text><text x="378" y="42">F₂</text><text x="235" y="247">P</text><text x="238" y="165">Joint C</text><text x="315" y="119">θ</text></g>
     </svg>
   );
   else if (kind === "section") drawing = (
     <svg viewBox="0 0 640 290" {...common}>
-      <g stroke="#294f73" strokeWidth="5" fill="none" strokeLinecap="round"><path d="M90 220 L250 70 L410 220 L90 220"/><path d="M250 70 L250 220"/></g>
-      <path d="M330 55 L330 245" stroke="#b4533c" strokeWidth="3" strokeDasharray="9 6"/>
-      <path d="M330 55 l-8 15 h16 z" fill="#b4533c"/><path d="M330 245 l-8 -15 h16 z" fill="#b4533c"/>
-      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="80" y="237">A</text><text x="245" y="56">C</text><text x="415" y="237">B</text><text x="345" y="78">Section cut</text><text x="345" y="98">through members</text><text x="345" y="118">of interest</text></g>
+      <g stroke="#294f73" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M70 220 H580 M240 65 H410 M240 65 V220 M410 65 V220 M70 220 L240 65 L410 220 M410 65 L580 220"/>
+      </g>
+      <path d="M320 42 V245" stroke="#b4533c" strokeWidth="3" strokeDasharray="9 6"/>
+      <path d="M320 42 l-8 15 h16 z" fill="#b4533c"/><path d="M320 245 l-8 -15 h16 z" fill="#b4533c"/>
+      <circle cx="410" cy="220" r="7" fill="#fff" stroke="#b17a21" strokeWidth="3"/>
+      <path d="M430 65 V220 M423 65 H437 M423 220 H437" stroke="#b17a21" strokeWidth="2" fill="none"/>
+      <g fill="#294f73" fontSize="14" fontWeight="700">
+        <text x="57" y="239">A</text><text x="225" y="53">E</text><text x="410" y="53">F</text><text x="418" y="239">O / C</text><text x="585" y="239">D</text>
+        <text x="331" y="38" fill="#a13f32">Section cut</text>
+        <text x="332" y="85" fill="#a13f32">N₁</text><text x="332" y="151" fill="#a13f32">N₂</text><text x="332" y="211" fill="#a13f32">N₃</text>
+        <text x="442" y="146" fill="#916313">2 m</text>
+        <text x="410" y="270" textAnchor="middle">Two cut-member lines meet at O</text>
+      </g>
     </svg>
   );
   else if (kind === "frame-system") drawing = (
