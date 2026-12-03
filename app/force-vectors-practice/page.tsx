@@ -423,7 +423,7 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
   };
   const spec=vectorData[kind];
   if(spec){
-    const scaled=(v:number)=>v/Math.max(1,Math.max(Math.abs(spec.x),Math.abs(spec.y),Math.abs(spec.z)))*125;
+    const scaled=(v:number)=>v/Math.max(1,Math.max(Math.abs(spec.x),Math.abs(spec.y),Math.abs(spec.z)))*2.5;
     const end= basis(scaled(spec.x),scaled(spec.y),scaled(spec.z));
     return <svg className="fv-svg" viewBox="0 0 520 300" role="img" aria-label={label}>
       <defs><marker id={marker} markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b87"/></marker></defs>
