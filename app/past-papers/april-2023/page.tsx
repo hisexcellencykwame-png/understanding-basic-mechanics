@@ -316,10 +316,10 @@ export default function April2023PastPaperPage() {
         <div className="exam-figure"><FigureThree/><p className="figure-caption">Three-dimensional free-body and coordinate diagram. The weight acts at the pole midpoint; blue arrows show the assumed positive ball-and-socket reactions, and cable arrows point from the pole toward their anchors. The ground-anchor coordinates follow the examination dimensions.</p></div>
         <div className="solution-block">
           <h3>Step 1 — Identify all unknowns and draw the 3D free-body diagram</h3>
-          <p>The ball-and-socket at O supplies three force reactions O<sub>x</sub>, O<sub>y</sub> and O<sub>z</sub>, but no reaction moments. The cables supply two unknown tensions T<sub>AC</sub> and T<sub>BD</sub>. There are five unknown scalar forces.</p>
+          <p>The ball-and-socket at O supplies three force reactions O<sub>x</sub>, O<sub>y</sub> and O<sub>z</sub>, but no reaction moments. The cables supply two unknown tensions T<sub>AC</sub> and T<sub>BD</sub>. There are five unknown scalar forces. Assume the reaction components initially act along +x, +y and +z; a negative result means the actual component acts in the opposite direction. Each cable tension acts from its pole attachment toward its ground anchor.</p>
           <p>The 2 Mg uniform pole is 8 m long, so its weight acts at the midpoint, 4 m above O:</p>
           <div className="equation-box">
-            <p>W = mg = 2000(9.81) = <b>19.62 kN downward</b></p>
+            <p>W = mg = (2000 kg)(9.81 m/s²) = 19,620 N = <b>19.62 kN downward</b></p>
             <p>40 kN force acts in the −y direction at z = 5 m.</p>
           </div>
           <h3>Step 2 — Write the position vectors</h3>
