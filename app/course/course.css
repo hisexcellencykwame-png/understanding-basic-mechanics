@@ -114,3 +114,14 @@
 .pastpaper-unit-callout span{font-size:11px;color:#60758c;line-height:1.5}
 .pastpaper-unit-callout a{font-size:11px;font-weight:800;color:#1c5b8d;white-space:nowrap}
 @media(max-width:620px){.pastpaper-unit-callout{align-items:flex-start;flex-direction:column}}
+
+
+/* Long units need direct lesson navigation and safe anchor offsets */
+.lesson-card{scroll-margin-top:22px}
+.lesson-toc nav{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;padding-right:5px}
+.lesson-toc ol{margin:10px 0 0;padding-left:19px}
+.lesson-toc li{margin:0 0 8px}
+.lesson-toc a{display:block;color:#60758c;font-size:11px;line-height:1.55;text-decoration:none}
+.lesson-toc a:hover,.lesson-toc a:focus-visible{color:#1f6397;text-decoration:underline}
+.lesson-toc a:focus-visible{outline:2px solid #2464a6;outline-offset:2px;border-radius:3px}
+@media(max-width:900px){.lesson-toc nav{max-height:340px}}
