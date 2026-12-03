@@ -568,6 +568,184 @@ Object.assign(workedSteps, {
 "Truss Stability, Determinacy and Common Structural Forms": ["Given a simple plane truss with j = 5 joints, m = 7 members and r = 3 reaction components.", "Calculate m + r = 7 + 3 = 10.", "Calculate 2j = 2 × 5 = 10.", "The count is satisfied. This is a necessary count for a simple determinate truss, but inspect the geometry and supports to confirm stability."]
 });
 
+
+type DiagramDetail = { kind: string; title: string; caption: string };
+const lessonDiagrams: Record<string, DiagramDetail> = {
+  "What is Mechanics?": { kind: "model-comparison", title: "Choosing a mechanics model", caption: "A particle model ignores size and rotation; a rigid-body model keeps dimensions and turning effects in the analysis." },
+  "Fundamental Concepts": { kind: "force-components", title: "A vector has magnitude and direction", caption: "The force F is resolved into perpendicular components Fx and Fy. The component signs depend on the chosen positive axes." },
+  "Fundamental Principles": { kind: "particle-equilibrium", title: "Force balance at a particle", caption: "For equilibrium, the vector sum of forces at the joint must be zero. The forces shown act on the same isolated particle." },
+  "Method of Problem Solution": { kind: "beam-fbd", title: "A free-body diagram starts the solution", caption: "Replace supports by their reactions, show the applied load and dimensions, then write the equilibrium equations." },
+  "System of Forces": { kind: "force-system", title: "Concurrent force system", caption: "Concurrent forces have lines of action that meet at one point. Resolve them along common axes before finding their resultant." },
+  "Resultant of Two Forces": { kind: "force-system", title: "Vector addition of forces", caption: "The resultant is the vector sum. The head-to-tail construction preserves both magnitude and direction." },
+  "Rectangular Components of a Force": { kind: "force-components", title: "Resolving a force into x and y", caption: "When θ is measured from +x, Fx = F cos θ and Fy = F sin θ. Draw the component triangle before choosing sine or cosine." },
+  "Rectangular Components in Space": { kind: "space-vector", title: "A force in three dimensions", caption: "The spatial force has x, y and z components. Each component is a signed projection along one Cartesian axis." },
+  "Directional Cosines and Unit Vector": { kind: "space-vector", title: "Direction of a 3D vector", caption: "Direction cosines describe the angles a vector makes with the positive coordinate axes. Their squared values sum to one." },
+  "Moments and Couple": { kind: "moment-arm", title: "Moment about a pivot", caption: "The turning effect is F multiplied by the perpendicular distance d from the pivot to the force's line of action." },
+  "Moment of a Force about a Point": { kind: "moment-arm", title: "Position vector and moment", caption: "The moment about O is r × F. In a planar diagram its magnitude is the force multiplied by the perpendicular lever arm." },
+  "Moment of a Couple": { kind: "couple", title: "A couple produces pure rotation", caption: "Equal and opposite parallel forces have zero resultant force but create a couple moment M = Fd." },
+  "Equivalent Force-Couple System": { kind: "moment-arm", title: "Moving a force to a reference point", caption: "When a force is moved to another point, retain the force and add the moment of the original force about that point." },
+  "Introduction to Equilibrium and the Conditions for Equilibrium": { kind: "particle-equilibrium", title: "Equilibrium means no resultant force", caption: "For a particle in a plane, both component sums must be zero. A rigid body also requires the resultant moment to be zero." },
+  "Free-Body Diagrams: Isolation and External Forces": { kind: "beam-fbd", title: "Isolate the beam and show external actions", caption: "The support contacts are replaced by reaction components. Only forces acting on the isolated beam belong on its FBD." },
+  "Equilibrium of a Particle in Two Dimensions": { kind: "particle-equilibrium", title: "Two-dimensional particle equilibrium", caption: "Resolve each cable tension and applied load into x and y components, then apply ΣFx = 0 and ΣFy = 0." },
+  "Equilibrium of a Particle in Three Dimensions": { kind: "space-vector", title: "Three-dimensional particle equilibrium", caption: "A spatial joint must satisfy ΣFx = 0, ΣFy = 0 and ΣFz = 0." },
+  "Equilibrium of a Rigid Body in Two Dimensions": { kind: "beam-fbd", title: "Rigid-body equilibrium of a beam", caption: "A planar rigid body needs two force equations and one moment equation to satisfy equilibrium." },
+  "Equilibrium of a Rigid Body in Three Dimensions": { kind: "space-vector", title: "Spatial force and moment components", caption: "In 3D, equilibrium requires three force equations and three moment equations, one about each coordinate axis." },
+  "Types of Supports and Their Reaction Components": { kind: "beam-fbd", title: "Idealised pin and roller supports", caption: "A planar pin supplies two force components; a smooth roller supplies one reaction normal to its contact surface." },
+  "Solving Support Reactions for Beams": { kind: "beam-fbd", title: "Support reactions on a simply supported beam", caption: "Take moments about one support to eliminate its reactions, then use force equilibrium to find the remaining reaction." },
+  "Distributed Loads and Equivalent Resultant Loads": { kind: "distributed-load", title: "Replacing a distributed load by a resultant", caption: "The resultant equals the area under the load-intensity diagram and acts through the diagram's centroid." },
+  "Equilibrium of Simply Supported Beams with Multiple Loads": { kind: "distributed-load", title: "Beam with point and distributed loading", caption: "Replace each distributed load by an equivalent resultant at its centroid before applying the whole-beam equilibrium equations." },
+  "Frames, Machines and Connected Rigid Bodies": { kind: "frame-system", title: "Connected members transfer forces at pins", caption: "Draw a separate free-body diagram for each member. Pin forces on the two isolated members are equal and opposite." },
+  "Introduction to Structures and Load Paths": { kind: "truss", title: "A simple pin-jointed roof truss", caption: "Loads enter at joints, pass through axial-force members and are transferred through the supports to the foundations." },
+  "Idealisation and Assumptions of a Plane Truss": { kind: "truss", title: "Idealised plane-truss model", caption: "The ideal model uses straight two-force members, pin-connected joints and loads applied at the joints." },
+  "Joints, Members, Supports and Truss Geometry": { kind: "truss", title: "Naming joints and members", caption: "Label joints, members, span and supports before calculating member angles or internal forces." },
+  "Tension and Compression in Truss Members": { kind: "member-state", title: "Tension versus compression", caption: "Tension pulls away from a member; compression pushes towards the member. The assumed-force sign identifies the actual state." },
+  "Support Reactions of a Plane Truss": { kind: "truss", title: "External reactions on a plane truss", caption: "Treat the entire truss as one rigid body first. The support reactions balance the applied external loads." },
+  "Method of Joints: Procedure and Equations": { kind: "joint", title: "Isolating one truss joint", caption: "Assume unknown member forces are tensile and draw them away from the joint. A negative answer indicates compression." },
+  "Method of Joints: Worked Analysis of an Inclined Member": { kind: "joint", title: "Resolving an inclined member force", caption: "The diagonal member's vertical component balances the applied joint load; its horizontal component is balanced by the other member." },
+  "Zero-Force Members": { kind: "truss", title: "Recognising zero-force members", caption: "At an unloaded joint, member alignment and the number of connected members can reveal a zero-force member without calculation." },
+  "Method of Sections: Cutting a Truss": { kind: "section", title: "A section cut through a truss", caption: "Cut through the member forces required, isolate one side and apply ΣFx = 0, ΣFy = 0 and ΣM = 0." },
+  "Choosing Between the Method of Joints and Sections": { kind: "section", title: "Choose the analysis method to suit the unknowns", caption: "Use joints for a complete member-force schedule; use a section cut when only a few selected member forces are needed." },
+  "Truss Stability, Determinacy and Common Structural Forms": { kind: "truss", title: "Triangulation provides geometric stability", caption: "Triangular panels resist changes in shape more effectively than an unbraced pin-jointed rectangle." },
+  "Complete Truss Analysis and Engineering Applications": { kind: "section", title: "From global reactions to member forces", caption: "A complete truss solution combines whole-structure equilibrium with joint or section analysis." }
+};
+
+function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
+  const common = { width: "100%", height: "auto", role: "img" as const, "aria-label": title };
+  let drawing;
+  if (kind === "model-comparison") drawing = (
+    <svg viewBox="0 0 640 250" {...common}>
+      <g stroke="#294f73" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M75 125 H255 M165 45 V205" stroke="#b5c4d3" strokeDasharray="5 7"/>
+        <circle cx="165" cy="125" r="13" fill="#e8f2fb"/><path d="M165 125 V50 M165 125 H235"/>
+        <path d="M385 78 H555 V172 H385 Z" fill="#f4f8fc"/><path d="M470 78 V172" stroke="#b5c4d3" strokeDasharray="4 5"/>
+        <path d="M470 78 V35 M470 172 V205"/>
+      </g>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="165" y="226" textAnchor="middle">Particle model</text><text x="470" y="226" textAnchor="middle">Rigid-body model</text><text x="242" y="47">F</text><text x="176" y="42">F</text><text x="470" y="26" textAnchor="middle">Applied load</text><text x="470" y="65" textAnchor="middle">Dimensions retained</text></g>
+      <g stroke="#177a65" strokeWidth="3" fill="none"><path d="M165 125 L165 63"/><path d="M165 63 l-7 12 m7 -12 l7 12"/><path d="M470 78 V43 l-7 12 m7 -12 l7 12"/></g>
+    </svg>
+  );
+  else if (kind === "force-components") drawing = (
+    <svg viewBox="0 0 640 280" {...common}>
+      <g stroke="#294f73" strokeWidth="2.5" fill="none" strokeLinecap="round"><path d="M90 225 H555 M90 225 V28"/><path d="M555 225 l-12 -7 v14 z" fill="#294f73"/><path d="M90 28 l-7 12 h14 z" fill="#294f73"/></g>
+      <path d="M90 225 L400 72" stroke="#0f766e" strokeWidth="4" fill="none"/><path d="M400 72 l-18 4 8 16 z" fill="#0f766e"/>
+      <path d="M400 72 V225 M90 225 H400" stroke="#97a9bb" strokeWidth="2" strokeDasharray="7 6" fill="none"/>
+      <path d="M150 225 A60 60 0 0 0 144 199" stroke="#c18a2c" strokeWidth="2.5" fill="none"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="565" y="231">x</text><text x="75" y="22">y</text><text x="407" y="67">F</text><text x="245" y="245">Fₓ</text><text x="410" y="151">Fᵧ</text><text x="152" y="205">θ</text><text x="75" y="246">O</text></g>
+    </svg>
+  );
+  else if (kind === "force-system") drawing = (
+    <svg viewBox="0 0 640 280" {...common}>
+      <circle cx="300" cy="145" r="8" fill="#294f73"/>
+      <g stroke="#0f766e" strokeWidth="3.5" fill="none" strokeLinecap="round"><path d="M300 145 L500 145"/><path d="M500 145 l-15 -8 v16 z" fill="#0f766e"/><path d="M300 145 L205 47"/><path d="M205 47 l4 18 12 -12 z" fill="#0f766e"/><path d="M300 145 L215 232"/><path d="M215 232 l18 -4 -12 -12 z" fill="#0f766e"/></g>
+      <g stroke="#9aaabd" strokeWidth="2" strokeDasharray="5 5"><path d="M300 145 H515"/><path d="M300 145 L185 25"/></g>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="512" y="137">F₁</text><text x="185" y="37">F₂</text><text x="190" y="250">F₃</text><text x="315" y="166">O</text><text x="320" y="45">Concurrent at O</text></g>
+    </svg>
+  );
+  else if (kind === "space-vector") drawing = (
+    <svg viewBox="0 0 640 300" {...common}>
+      <g stroke="#294f73" strokeWidth="2.5" fill="none" strokeLinecap="round"><path d="M125 230 L535 230"/><path d="M125 230 L35 145"/><path d="M125 230 V28"/><path d="M535 230 l-13 -7 v14 z" fill="#294f73"/><path d="M35 145 l15 3 -9 11 z" fill="#294f73"/><path d="M125 28 l-7 13 h14 z" fill="#294f73"/></g>
+      <path d="M125 230 L390 70" stroke="#0f766e" strokeWidth="4" fill="none"/><path d="M390 70 l-18 3 9 15 z" fill="#0f766e"/>
+      <g stroke="#9aaabd" strokeWidth="2" strokeDasharray="6 5" fill="none"><path d="M390 70 L390 230"/><path d="M390 70 L300 145"/><path d="M300 145 L125 230"/><path d="M300 145 L390 230"/></g>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="545" y="236">x</text><text x="24" y="140">y</text><text x="115" y="20">z</text><text x="399" y="66">F</text><text x="245" y="251">Fₓ</text><text x="337" y="132">Fᵧ</text><text x="402" y="157">Fz</text><text x="108" y="252">O</text></g>
+    </svg>
+  );
+  else if (kind === "beam-fbd") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <path d="M92 145 H548" stroke="#294f73" strokeWidth="8" strokeLinecap="round"/>
+      <path d="M118 145 L93 188 H143 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2.5"/>
+      <path d="M522 145 L500 181 H544 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2.5"/><circle cx="507" cy="190" r="7" fill="#fff" stroke="#294f73" strokeWidth="2"/><circle cx="537" cy="190" r="7" fill="#fff" stroke="#294f73" strokeWidth="2"/>
+      <g stroke="#b4533c" strokeWidth="3" fill="none"><path d="M330 35 V132"/><path d="M330 132 l-8 -14 h16 z" fill="#b4533c"/></g>
+      <g stroke="#0f766e" strokeWidth="3" fill="none"><path d="M118 220 V155"/><path d="M118 155 l-8 14 h16 z" fill="#0f766e"/><path d="M522 220 V155"/><path d="M522 155 l-8 14 h16 z" fill="#0f766e"/><path d="M118 220 H522" strokeDasharray="6 5"/></g>
+      <path d="M118 220 V237 M522 220 V237" stroke="#94a3b8" strokeWidth="1.5"/>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="343" y="45">P</text><text x="95" y="247">A (pin)</text><text x="491" y="247">B (roller)</text><text x="130" y="211">Aᵧ</text><text x="534" y="211">Bᵧ</text><text x="330" y="267" textAnchor="middle">Span, L</text><text x="90" y="139">Aₓ</text></g>
+    </svg>
+  );
+  else if (kind === "moment-arm") drawing = (
+    <svg viewBox="0 0 640 280" {...common}>
+      <path d="M100 180 H500" stroke="#294f73" strokeWidth="8" strokeLinecap="round"/>
+      <path d="M100 180 L78 220 H122 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2.5"/>
+      <path d="M465 180 V55" stroke="#b4533c" strokeWidth="3.5"/><path d="M465 55 l-9 16 h18 z" fill="#b4533c"/>
+      <path d="M100 235 H465 M100 225 V245 M465 225 V245" stroke="#0f766e" strokeWidth="2" fill="none"/>
+      <path d="M145 178 A48 48 0 0 1 121 139" stroke="#c18a2c" strokeWidth="3" fill="none"/><path d="M121 139 l-1 16 15 -7 z" fill="#c18a2c"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="88" y="255">O</text><text x="479" y="57">F</text><text x="282" y="258" textAnchor="middle">d (perpendicular distance)</text><text x="146" y="126">Mₒ</text><text x="482" y="184">Line of action</text></g>
+    </svg>
+  );
+  else if (kind === "couple") drawing = (
+    <svg viewBox="0 0 640 260" {...common}>
+      <path d="M160 130 H485" stroke="#9aaabd" strokeWidth="7" strokeLinecap="round"/>
+      <g stroke="#b4533c" strokeWidth="3.5" fill="none"><path d="M220 130 V35"/><path d="M220 35 l-9 16 h18 z" fill="#b4533c"/><path d="M425 130 V225"/><path d="M425 225 l-9 -16 h18 z" fill="#b4533c"/></g>
+      <path d="M220 230 H425 M220 220 V240 M425 220 V240" stroke="#0f766e" strokeWidth="2" fill="none"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="235" y="42">F</text><text x="440" y="224">F</text><text x="323" y="254" textAnchor="middle">d</text><text x="320" y="102" textAnchor="middle">M = Fd</text><text x="320" y="154" textAnchor="middle" fill="#64748b" fontSize="12">Equal, opposite and parallel</text></g>
+    </svg>
+  );
+  else if (kind === "particle-equilibrium") drawing = (
+    <svg viewBox="0 0 640 280" {...common}>
+      <circle cx="315" cy="135" r="13" fill="#e8f2fb" stroke="#294f73" strokeWidth="3"/>
+      <g stroke="#0f766e" strokeWidth="3.5" fill="none"><path d="M315 135 L155 48"/><path d="M155 48 l17 2 -8 15 z" fill="#0f766e"/><path d="M315 135 L475 48"/><path d="M475 48 l-16 7 13 10 z" fill="#0f766e"/></g>
+      <g stroke="#b4533c" strokeWidth="3.5" fill="none"><path d="M315 135 V248"/><path d="M315 248 l-9 -16 h18 z" fill="#b4533c"/></g>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="124" y="45">T₁</text><text x="483" y="45">T₂</text><text x="330" y="240">W</text><text x="335" y="140">Joint</text><text x="315" y="25" textAnchor="middle">ΣFₓ = 0 and ΣFᵧ = 0</text></g>
+    </svg>
+  );
+  else if (kind === "distributed-load") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <path d="M85 205 H555" stroke="#294f73" strokeWidth="8" strokeLinecap="round"/>
+      <g stroke="#b4533c" strokeWidth="2.5" fill="none"><path d="M115 70 V185 M170 70 V185 M225 70 V185 M280 70 V185 M335 70 V185 M390 70 V185 M445 70 V185 M500 70 V185"/><path d="M115 185 l-7 -13 h14 z" fill="#b4533c"/><path d="M170 185 l-7 -13 h14 z" fill="#b4533c"/><path d="M225 185 l-7 -13 h14 z" fill="#b4533c"/><path d="M280 185 l-7 -13 h14 z" fill="#b4533c"/><path d="M335 185 l-7 -13 h14 z" fill="#b4533c"/><path d="M390 185 l-7 -13 h14 z" fill="#b4533c"/><path d="M445 185 l-7 -13 h14 z" fill="#b4533c"/><path d="M500 185 l-7 -13 h14 z" fill="#b4533c"/></g>
+      <path d="M85 205 V245 M555 205 V245 M85 235 H555" stroke="#94a3b8" strokeWidth="1.5" fill="none"/>
+      <path d="M320 45 V190" stroke="#0f766e" strokeWidth="3.5"/><path d="M320 190 l-9 -16 h18 z" fill="#0f766e"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="320" y="33" textAnchor="middle">R = wL</text><text x="320" y="260" textAnchor="middle">L</text><text x="100" y="58">w (kN/m)</text><text x="336" y="180">Centroid</text></g>
+    </svg>
+  );
+  else if (kind === "truss") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <g stroke="#294f73" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M105 210 L320 62 L535 210 L105 210 L320 210 L320 62"/></g>
+      <path d="M105 210 L78 248 H132 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2"/><path d="M535 210 L511 246 H559 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2"/><circle cx="520" cy="253" r="6" fill="#fff" stroke="#294f73" strokeWidth="2"/><circle cx="550" cy="253" r="6" fill="#fff" stroke="#294f73" strokeWidth="2"/>
+      <path d="M320 18 V54" stroke="#b4533c" strokeWidth="3"/><path d="M320 54 l-8 -14 h16 z" fill="#b4533c"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="90" y="203">A</text><text x="540" y="203">B</text><text x="320" y="53" textAnchor="middle">C</text><text x="320" y="230" textAnchor="middle">D</text><text x="335" y="26">P</text><text x="320" y="281" textAnchor="middle">Triangulated pin-jointed framework</text></g>
+    </svg>
+  );
+  else if (kind === "member-state") drawing = (
+    <svg viewBox="0 0 640 260" {...common}>
+      <g stroke="#294f73" strokeWidth="13" strokeLinecap="round"><path d="M105 80 H255"/><path d="M385 180 H535"/></g>
+      <g stroke="#0f766e" strokeWidth="3" fill="none"><path d="M105 80 H55 M55 80 l13 -8 M55 80 l13 8 M255 80 H305 M305 80 l-13 -8 M305 80 l-13 8"/></g>
+      <g stroke="#b4533c" strokeWidth="3" fill="none"><path d="M385 180 H435 M435 180 l-13 -8 M435 180 l-13 8 M535 180 H485 M485 180 l13 -8 M485 180 l13 8"/></g>
+      <g fill="#294f73" fontSize="16" fontWeight="700"><text x="180" y="45" textAnchor="middle">TENSION</text><text x="460" y="145" textAnchor="middle">COMPRESSION</text><text x="180" y="120" textAnchor="middle" fontSize="13">Pulls outward</text><text x="460" y="220" textAnchor="middle" fontSize="13">Pushes inward</text></g>
+    </svg>
+  );
+  else if (kind === "joint") drawing = (
+    <svg viewBox="0 0 640 280" {...common}>
+      <circle cx="300" cy="145" r="10" fill="#e8f2fb" stroke="#294f73" strokeWidth="3"/>
+      <g stroke="#294f73" strokeWidth="6" strokeLinecap="round"><path d="M300 145 L110 145"/><path d="M300 145 L465 45"/></g>
+      <g stroke="#0f766e" strokeWidth="3" fill="none"><path d="M300 145 H130"/><path d="M130 145 l14 -8 v16 z" fill="#0f766e"/><path d="M300 145 L445 57"/><path d="M445 57 l-17 1 8 13 z" fill="#0f766e"/></g>
+      <g stroke="#b4533c" strokeWidth="3" fill="none"><path d="M300 145 V250"/><path d="M300 250 l-9 -16 h18 z" fill="#b4533c"/></g>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="98" y="133">F₁</text><text x="457" y="45">F₂</text><text x="315" y="247">P</text><text x="318" y="165">Joint J</text><text x="370" y="129">θ</text></g>
+    </svg>
+  );
+  else if (kind === "section") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <g stroke="#294f73" strokeWidth="5" fill="none" strokeLinecap="round"><path d="M90 220 L250 70 L410 220 L90 220"/><path d="M250 70 L250 220"/></g>
+      <path d="M330 55 L330 245" stroke="#b4533c" strokeWidth="3" strokeDasharray="9 6"/>
+      <path d="M330 55 l-8 15 h16 z" fill="#b4533c"/><path d="M330 245 l-8 -15 h16 z" fill="#b4533c"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="80" y="237">A</text><text x="245" y="56">C</text><text x="415" y="237">B</text><text x="345" y="78">Section cut</text><text x="345" y="98">through members</text><text x="345" y="118">of interest</text></g>
+    </svg>
+  );
+  else if (kind === "frame-system") drawing = (
+    <svg viewBox="0 0 640 280" {...common}>
+      <g stroke="#294f73" strokeWidth="9" strokeLinecap="round" fill="none"><path d="M130 215 L310 70 L510 215"/></g>
+      <circle cx="310" cy="70" r="10" fill="#fff" stroke="#0f766e" strokeWidth="4"/>
+      <path d="M310 20 V58" stroke="#b4533c" strokeWidth="3"/><path d="M310 58 l-8 -13 h16 z" fill="#b4533c"/>
+      <path d="M130 215 L105 250 H155 Z M510 215 L487 250 H533 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="310" y="16" textAnchor="middle">P</text><text x="300" y="102">Pin connection</text><text x="124" y="270">Support A</text><text x="490" y="270">Support B</text></g>
+    </svg>
+  );
+  return (
+    <figure className="engineering-diagram">
+      <div className="diagram-heading"><span>ENGINEERING DIAGRAM</span><b>{title}</b></div>
+      {drawing}
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function generateStaticParams() {
   return Object.keys(units).map((unit) => ({ unit }));
 }
@@ -578,7 +756,7 @@ export default function UnitPage({ params }: { params: { unit: string } }) {
   return <main className="lesson-page">
     <header className="course-header"><Link href="/" className="course-brand"><span className="brand-mark">∑</span> UNDERSTANDING BASIC MECHANICS</Link><Link href="/course">All course units</Link></header>
     <section className="lesson-intro"><span className="eyebrow">UNIT {unit.number} · ENGINEERING STATICS</span><h1>{unit.title}</h1><p>{unit.intro}</p><div className="lesson-actions"><Link className="text-link" href="/course">← Back to course contents</Link><span>Read · Understand · Practise</span></div></section>
-    <section className="lesson-content"><div className="lesson-main">{unit.lessons.map((lesson, index)=><article className="lesson-card" key={lesson.title}><div className="lesson-index">LESSON {String(index+1).padStart(2,"0")}</div><h2>{lesson.title}</h2><p>{lesson.explanation}</p>{teachingNotes[lesson.title] && <div className="teaching-notes"><h3>Learn the concept step by step</h3>{teachingNotes[lesson.title].map((note,i)=><p key={i}>{note}</p>)}</div>}{deeperLearning[lesson.title] && <section className="deep-learning"><h3>Deeper understanding</h3><h4>What is happening physically?</h4><p>{deeperLearning[lesson.title].meaning}</p><h4>Symbols and quantities</h4><p>{deeperLearning[lesson.title].symbols}</p><h4>How to approach an examination question</h4><p>{deeperLearning[lesson.title].method}</p><div className="exam-caution"><b>Common mistake to avoid</b><p>{deeperLearning[lesson.title].caution}</p></div><div className="self-check"><b>Think it through</b><p>{deeperLearning[lesson.title].check}</p></div></section>}{engineeringConnections[lesson.title] && <section className="engineering-connection"><h3>Engineering in the real world</h3><p>{engineeringConnections[lesson.title].application}</p><div><b>Independent mini-task</b><p>{engineeringConnections[lesson.title].miniTask}</p></div></section>}{workedSteps[lesson.title] && <div className="worked-steps"><h3>Calculation shown step by step</h3><ol>{workedSteps[lesson.title].map((step,i)=><li key={i}>{step}</li>)}</ol></div>}{lesson.formula && <div className="formula-box"><span>KEY RELATION</span><strong>{lesson.formula}</strong></div>}{lesson.example && <div className="example-box"><b>Worked example</b><p>{lesson.example}</p></div>}<div className="takeaway"><b>Remember</b><span>{lesson.takeaway}</span></div></article>)}</div><aside className="lesson-sidebar"><div className="sidebar-card"><span className="eyebrow">UNIT OVERVIEW</span><h3>{unit.title}</h3><p>{unit.lessons.length} learning sections</p><a href="#practice" className="primary-button">Go to practice <span>↓</span></a></div><div className="sidebar-card"><b>How to study</b><ol><li>Read the explanation.</li><li>Write the formula in your notebook.</li><li>Draw the diagram yourself.</li><li>Attempt the practice questions.</li></ol></div></aside></section>
+    <section className="lesson-content"><div className="lesson-main">{unit.lessons.map((lesson, index)=><article className="lesson-card" key={lesson.title}><div className="lesson-index">LESSON {String(index+1).padStart(2,"0")}</div><h2>{lesson.title}</h2><p>{lesson.explanation}</p>{lessonDiagrams[lesson.title] && <EngineeringDiagram {...lessonDiagrams[lesson.title]} />}{teachingNotes[lesson.title] && <div className="teaching-notes"><h3>Learn the concept step by step</h3>{teachingNotes[lesson.title].map((note,i)=><p key={i}>{note}</p>)}</div>}{deeperLearning[lesson.title] && <section className="deep-learning"><h3>Deeper understanding</h3><h4>What is happening physically?</h4><p>{deeperLearning[lesson.title].meaning}</p><h4>Symbols and quantities</h4><p>{deeperLearning[lesson.title].symbols}</p><h4>How to approach an examination question</h4><p>{deeperLearning[lesson.title].method}</p><div className="exam-caution"><b>Common mistake to avoid</b><p>{deeperLearning[lesson.title].caution}</p></div><div className="self-check"><b>Think it through</b><p>{deeperLearning[lesson.title].check}</p></div></section>}{engineeringConnections[lesson.title] && <section className="engineering-connection"><h3>Engineering in the real world</h3><p>{engineeringConnections[lesson.title].application}</p><div><b>Independent mini-task</b><p>{engineeringConnections[lesson.title].miniTask}</p></div></section>}{workedSteps[lesson.title] && <div className="worked-steps"><h3>Calculation shown step by step</h3><ol>{workedSteps[lesson.title].map((step,i)=><li key={i}>{step}</li>)}</ol></div>}{lesson.formula && <div className="formula-box"><span>KEY RELATION</span><strong>{lesson.formula}</strong></div>}{lesson.example && <div className="example-box"><b>Worked example</b><p>{lesson.example}</p></div>}<div className="takeaway"><b>Remember</b><span>{lesson.takeaway}</span></div></article>)}</div><aside className="lesson-sidebar"><div className="sidebar-card"><span className="eyebrow">UNIT OVERVIEW</span><h3>{unit.title}</h3><p>{unit.lessons.length} learning sections</p><a href="#practice" className="primary-button">Go to practice <span>↓</span></a></div><div className="sidebar-card"><b>How to study</b><ol><li>Read the explanation.</li><li>Write the formula in your notebook.</li><li>Draw the diagram yourself.</li><li>Attempt the practice questions.</li></ol></div></aside></section>
     <section className="practice-section" id="practice"><span className="eyebrow">CHECK YOUR UNDERSTANDING</span><h2>Unit {unit.number} practice questions</h2><p>Attempt these questions on paper before checking your class notes or asking for help.</p><ol>{unit.practice.map((q,i)=><li key={q}>{q}</li>)}</ol><div className="practice-note"><b>Examination habit:</b> Show your diagram, equation, substitution, answer and unit. A final number without a clear method may not earn full marks.</div><Link href="/course" className="primary-button">Return to all units <span>→</span></Link></section>
     <footer><span>Understanding the Fundamentals of Basic Mechanics</span><span>Engineering Statics · Free educational resource</span></footer>
   </main>;
