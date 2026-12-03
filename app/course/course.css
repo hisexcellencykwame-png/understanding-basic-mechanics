@@ -149,7 +149,7 @@
 .course-callout,.practice-note{border-left-color:#c87945;background:#fffefa;color:#566e66}
 .course-callout b,.practice-note b{color:#183f3a}
 .course-unit{background:#fffefa;border-color:#dce7e1;box-shadow:0 7px 22px rgba(24,63,58,.05)}
-.course-unit-number,.lesson-index{color:#bd744d}
+.course-unit-number,.lesson-index{color:#965331}
 .course-unit-content h2,.lesson-card h2,.sidebar-card h3,.practice-section h2{color:#183f3a}
 .course-unit-content p,.lesson-card>p,.sidebar-card p,.sidebar-card li{color:#5d716b}
 .text-link,.unit-open-link,.lesson-toc a{color:#347a70}
@@ -185,9 +185,9 @@
 .engineering-connection{background:linear-gradient(135deg,#edf4ef,#f8faf6);border-color:#d9e6dd}
 .engineering-connection>p,.engineering-connection div p{color:#526b63}
 .engineering-connection div{border-top-color:#dce7df}
-.engineering-connection div b{color:#b66d43}
+.engineering-connection div b{color:#965331}
 .engineering-diagram{background:#fbfcf8;border-color:#dce7df}
-.diagram-heading span{color:#b66d43}
+.diagram-heading span{color:#965331}
 .diagram-heading b{color:#183f3a}
 .engineering-diagram figcaption{border-top-color:#e3ebe5;color:#5c7269}
 .lesson-toc a:hover,.lesson-toc a:focus-visible{color:#347a70}
