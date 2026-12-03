@@ -812,6 +812,66 @@ function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
       <g fill="#294f73" fontSize="15" fontWeight="700"><text x="545" y="236">x</text><text x="24" y="140">y</text><text x="115" y="20">z</text><text x="399" y="66">F</text><text x="245" y="251">Fₓ</text><text x="337" y="132">Fᵧ</text><text x="402" y="157">Fz</text><text x="108" y="252">O</text></g>
     </svg>
   );
+  else if (kind === "two-force-resultant") drawing = (
+    <svg viewBox="0 0 640 280" {...common}>
+      <defs><marker id="twoForceArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker><marker id="resultArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker></defs>
+      <path d="M90 225 H565 M90 225 V28" stroke="#294f73" strokeWidth="2.5" fill="none"/>
+      <path d="M90 225 L340 75 L515 75 L265 225 Z" stroke="#9aafc2" strokeWidth="2" strokeDasharray="6 5" fill="#eef5fb"/>
+      <path d="M90 225 L340 75" stroke="#0f766e" strokeWidth="4" markerEnd="url(#twoForceArrow)" fill="none"/>
+      <path d="M90 225 L515 75" stroke="#0f766e" strokeWidth="4" markerEnd="url(#twoForceArrow)" fill="none"/>
+      <path d="M90 225 L430 125" stroke="#b4533c" strokeWidth="4" markerEnd="url(#resultArrow)" fill="none"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="350" y="65">F₁</text><text x="520" y="70">F₂</text><text x="330" y="151">R = F₁ + F₂</text><text x="575" y="230">x</text><text x="75" y="22">y</text><text x="72" y="244">O</text></g>
+      <text x="370" y="260" fill="#64748b" fontSize="13">Parallelogram diagonal gives the resultant</text>
+    </svg>
+  );
+  else if (kind === "cross-product") drawing = (
+    <svg viewBox="0 0 640 285" {...common}>
+      <defs><marker id="crossArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker><marker id="normalArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker></defs>
+      <path d="M125 220 H535 M125 220 V25" stroke="#294f73" strokeWidth="2.5" fill="none"/>
+      <path d="M125 220 L420 220" stroke="#0f766e" strokeWidth="4" markerEnd="url(#crossArrow)"/>
+      <path d="M125 220 L310 75" stroke="#0f766e" strokeWidth="4" markerEnd="url(#crossArrow)"/>
+      <path d="M125 220 V45" stroke="#b4533c" strokeWidth="4" markerEnd="url(#normalArrow)"/>
+      <path d="M200 220 A75 75 0 0 0 184 173" stroke="#c18a2c" strokeWidth="2.5" fill="none"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="430" y="230">A</text><text x="320" y="70">B</text><text x="142" y="45">A × B</text><text x="190" y="195">θ</text><text x="545" y="225">x</text><text x="110" y="19">z</text></g>
+      <text x="358" y="110" fill="#64748b" fontSize="13">A × B is normal to the A-B plane</text>
+      <text x="358" y="133" fill="#64748b" fontSize="13">Magnitude: |A × B| = AB sin θ</text>
+    </svg>
+  );
+  else if (kind === "distributed-load-types") drawing = (
+    <svg viewBox="0 0 720 300" {...common}>
+      <g stroke="#294f73" strokeWidth="6" strokeLinecap="round"><path d="M35 205 H335"/><path d="M385 205 H685"/></g>
+      <g stroke="#b4533c" strokeWidth="2.4" fill="none">
+        <path d="M55 95 V190 M95 95 V190 M135 95 V190 M175 95 V190 M215 95 V190 M255 95 V190 M295 95 V190"/>
+        <path d="M55 190 l-6 -12 h12 z M95 190 l-6 -12 h12 z M135 190 l-6 -12 h12 z M175 190 l-6 -12 h12 z M215 190 l-6 -12 h12 z M255 190 l-6 -12 h12 z M295 190 l-6 -12 h12 z"/>
+        <path d="M405 190 V190 M445 160 V190 M485 130 V190 M525 100 V190 M565 70 V190 M605 40 V190 M645 10 V190"/>
+        <path d="M405 190 l-6 -12 h12 z M445 190 l-6 -12 h12 z M485 190 l-6 -12 h12 z M525 190 l-6 -12 h12 z M565 190 l-6 -12 h12 z M605 190 l-6 -12 h12 z M645 190 l-6 -12 h12 z"/>
+        <path d="M405 190 L645 10 L645 190 Z" fill="#f8e8e5" opacity=".7" stroke="#b4533c"/>
+      </g>
+      <g stroke="#0f766e" strokeWidth="3.5" fill="none"><path d="M185 55 V190"/><path d="M185 190 l-8 -14 h16 z" fill="#0f766e"/><path d="M565 88 V190"/><path d="M565 190 l-8 -14 h16 z" fill="#0f766e"/></g>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="35" y="25">Uniform load w</text><text x="35" y="45">R = wL at L/2</text><text x="185" y="48">R</text><text x="398" y="25">Triangular load</text><text x="398" y="45">R = ½wmaxL</text><text x="575" y="90">R</text><text x="245" y="236">Uniform centroid: L/2</text><text x="490" y="260">Triangle centroid: L/3 from high end</text></g>
+    </svg>
+  );
+  else if (kind === "beam-mixed-loads") drawing = (
+    <svg viewBox="0 0 640 285" {...common}>
+      <path d="M70 205 H570" stroke="#294f73" strokeWidth="8" strokeLinecap="round"/>
+      <path d="M98 205 L76 242 H120 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2"/>
+      <path d="M545 205 L523 238 H567 Z" fill="#e7eef6" stroke="#294f73" strokeWidth="2"/><circle cx="532" cy="248" r="5" fill="#fff" stroke="#294f73" strokeWidth="2"/><circle cx="558" cy="248" r="5" fill="#fff" stroke="#294f73" strokeWidth="2"/>
+      <g stroke="#b4533c" strokeWidth="2.4" fill="none"><path d="M120 88 V190 M175 88 V190 M230 88 V190 M285 88 V190 M340 88 V190 M395 88 V190 M450 88 V190 M505 88 V190"/><path d="M120 190 l-6 -12 h12 z M175 190 l-6 -12 h12 z M230 190 l-6 -12 h12 z M285 190 l-6 -12 h12 z M340 190 l-6 -12 h12 z M395 190 l-6 -12 h12 z M450 190 l-6 -12 h12 z M505 190 l-6 -12 h12 z"/><path d="M285 34 V190 M285 190 l-8 -14 h16 z" strokeWidth="3.5"/></g>
+      <g stroke="#0f766e" strokeWidth="3" fill="none"><path d="M98 260 V211 M98 211 l-7 12 h14 z"/><path d="M545 260 V211 M545 211 l-7 12 h14 z"/></g>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="298" y="39">P</text><text x="365" y="65">UDL w</text><text x="98" y="276">A</text><text x="540" y="276">B</text><text x="86" y="195">R_A</text><text x="548" y="195">R_B</text><text x="308" y="180">P at x</text><text x="275" y="270">Span L</text></g>
+    </svg>
+  );
+  else if (kind === "equivalent-force-couple") drawing = (
+    <svg viewBox="0 0 640 285" {...common}>
+      <defs><marker id="eqArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker></defs>
+      <path d="M70 210 H565" stroke="#9aafc2" strokeWidth="3"/>
+      <circle cx="120" cy="210" r="7" fill="#294f73"/><circle cx="470" cy="210" r="7" fill="#294f73"/>
+      <path d="M470 210 V65" stroke="#0f766e" strokeWidth="4" markerEnd="url(#eqArrow)"/>
+      <path d="M120 210 V65" stroke="#0f766e" strokeWidth="4" markerEnd="url(#eqArrow)"/>
+      <path d="M120 210 A78 78 0 1 1 193 256" stroke="#b4533c" strokeWidth="3" fill="none"/><path d="M193 256 l-17 -2 8 -14 z" fill="#b4533c"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="484" y="62">Original F</text><text x="132" y="62">Same F at O</text><text x="205" y="270">Add M_O = r × F</text><text x="90" y="235">O</text><text x="460" y="235">P</text><text x="290" y="195">r</text></g>
+    </svg>
+  );
   else if (kind === "beam-fbd") drawing = (
     <svg viewBox="0 0 640 290" {...common}>
       <path d="M92 145 H548" stroke="#294f73" strokeWidth="8" strokeLinecap="round"/>
