@@ -153,7 +153,7 @@ export default function HomePage() {
       <section className="stats-strip" aria-label="Course highlights">
         <div><strong>04</strong><span>Core course units</span></div>
         <div><strong>51</strong><span>Lessons</span></div>
-        <div><strong>39</strong><span>Practice questions</span></div>
+        <div><strong>39</strong><span>Unit practice questions</span></div>
         <div><strong>20</strong><span>Vector exercises</span></div>
       </section>
 
@@ -181,10 +181,10 @@ export default function HomePage() {
 
       <section className="pastpaper-home-promo" aria-labelledby="pastpaper-promo-title">
         <div className="pastpaper-promo-copy">
-          <span className="eyebrow">EXAM PRACTICE · APRIL 2023</span>
-          <h2 id="pastpaper-promo-title">Past examination: solved 2D and 3D force diagrams</h2>
-          <p>Open the illustrated worked solutions for the three-force resultant, 3D boom cable, plane truss, and 3D pole with cables. Each problem includes its diagram, equations and step-by-step answer.</p>
-          <Link className="pastpaper-promo-button" href="/past-papers/april-2023">Open the April 2023 solved paper <span>→</span></Link>
+          <span className="eyebrow">SELECTED EXAM PRACTICE · APRIL 2023</span>
+          <h2 id="pastpaper-promo-title">Selected April 2023 examination solutions</h2>
+          <p>Study four figure-based Part B problems: the three-force resultant, 3D boom cable, plane truss, and 3D pole with cables. Each includes its diagram, equations and step-by-step answer. This is a selected solution set, not a complete solution to the examination paper.</p>
+          <Link className="pastpaper-promo-button" href="/past-papers/april-2023">Open the selected April 2023 solutions <span>→</span></Link>
         </div>
         <div className="pastpaper-promo-counts"><strong>4</strong><span>Redrawn exam figures</span><strong>2D + 3D</strong><span>Separate coordinate methods</span></div>
       </section>
@@ -202,7 +202,7 @@ export default function HomePage() {
 
       <section className="learning-section" id="approach">
         <div className="section-heading">
-          <div><span className="eyebrow">HOW WE WILL LEARN</span><h2>Understand the ideas. Master the method.</h2></div>
+          <div><span className="eyebrow">HOW TO STUDY</span><h2>Understand the ideas. Master the method.</h2></div>
           <p>The four units build from fundamental mechanics to force analysis, equilibrium and truss structures, with explanations and worked methods to support study and revision.</p>
         </div>
         <div className="feature-grid">
