@@ -83,13 +83,14 @@ function FigureTwo() {
 
 function FigureThree() {
   return (
-    <svg viewBox="0 0 720 440" role="img" aria-label="Three-dimensional eight metre pole at O, cable AC from A at 3 metres to anchor C at coordinates 4, 3, 0, cable BD from B at 8 metres to anchor D at coordinates minus 2, 1, 0, and a 40 kilonewton force acting in the negative y direction at 5 metres">
+    <svg viewBox="0 0 720 440" role="img" aria-label="Free-body diagram of an eight metre pole with weight at its midpoint, three ball-and-socket reactions at O, two cable tensions, and a 40 kilonewton horizontal force at five metres; anchor coordinates C equals 4, 3, 0 and D equals minus 2, 1, 0">
       <defs>
         <marker id="p3-axis" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#314b66"/></marker>
         <marker id="p3-load" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker>
-        <marker id="p3-tension-a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#176b87"/></marker>
+        <marker id="p3-cable" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#176b87"/></marker>
+        <marker id="p3-reaction" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="#2d68b2"/></marker>
       </defs>
-      <g stroke="#314b66" strokeWidth="2" fill="none">
+      <g stroke="#314b66" strokeWidth="1.8" fill="none">
         <path d="M250 330 L105 405" markerEnd="url(#p3-axis)"/>
         <path d="M250 330 H625" markerEnd="url(#p3-axis)"/>
         <path d="M250 330 V38" markerEnd="url(#p3-axis)"/>
@@ -100,10 +101,8 @@ function FigureThree() {
       </g>
 
       <path d="M250 330 V54" stroke="#254d75" strokeWidth="15" strokeLinecap="round"/>
-      <path d="M250 222 L212 406" stroke="#176b87" strokeWidth="4.5" fill="none"/>
-      <path d="M250 54 L364 292" stroke="#176b87" strokeWidth="4.5" fill="none"/>
-      <path d="M250 222 L212 406" stroke="#176b87" strokeWidth="1.2" strokeDasharray="5 5"/>
-      <path d="M250 54 L364 292" stroke="#176b87" strokeWidth="1.2" strokeDasharray="5 5"/>
+      <path d="M250 222 L212 406" stroke="#176b87" strokeWidth="4.5" fill="none" markerEnd="url(#p3-cable)"/>
+      <path d="M250 54 L364 292" stroke="#176b87" strokeWidth="4.5" fill="none" markerEnd="url(#p3-cable)"/>
 
       <g fill="#254d75" fontSize="16" fontWeight="700">
         <text x="265" y="226">A (0,0,3)</text>
@@ -118,9 +117,22 @@ function FigureThree() {
 
       <g stroke="#b54b3b" strokeWidth="3.5" fill="none" markerEnd="url(#p3-load)">
         <path d="M420 150 H270"/>
+        <path d="M250 190 V244"/>
       </g>
       <text x="342" y="137" fill="#a13f32" fontSize="16" fontWeight="700">40 kN in −y</text>
       <text x="342" y="157" fill="#a13f32" fontSize="13">at z = 5 m</text>
+      <text x="264" y="239" fill="#a13f32" fontSize="14" fontWeight="700">W = 19.62 kN</text>
+
+      <g stroke="#2d68b2" strokeWidth="3" fill="none" markerEnd="url(#p3-reaction)">
+        <path d="M250 330 L211 350"/>
+        <path d="M250 330 L298 330"/>
+        <path d="M250 330 L250 282"/>
+      </g>
+      <g fill="#2d68b2" fontSize="13" fontWeight="700">
+        <text x="184" y="365">O_x</text>
+        <text x="302" y="326">O_y</text>
+        <text x="257" y="278">O_z</text>
+      </g>
 
       <g stroke="#b17a21" strokeWidth="1.8" fill="none">
         <path d="M218 330 V222 M213 330 H223 M213 222 H223"/>
@@ -145,7 +157,7 @@ function FigureThree() {
         <rect x="340" y="286" width="48" height="10" rx="2" transform="rotate(-8 364 291)"/>
       </g>
       <circle cx="250" cy="330" r="10" fill="#dce9f8" stroke="#254d75" strokeWidth="3"/>
-      <text x="395" y="407" fill="#61758a" fontSize="13">Ground-anchor coordinates are shown as (x, y, 0).</text>
+      <text x="395" y="407" fill="#61758a" fontSize="13">Blue arrows at O show assumed positive reaction directions.</text>
     </svg>
   );
 }
@@ -302,7 +314,7 @@ export default function April2023PastPaperPage() {
         <div className="section-kicker">PART B · FIGURE 3</div>
         <h2>Problem 4 — Spatial pole supported by two cables (3D)</h2>
         <p className="source-reference">Source: April 2023 examination, page 3, Figure 3. The pole has a mass of 2 Mg, a ball-and-socket support at O, two cables AC and BD, and a 40 kN horizontal force.</p>
-        <div className="exam-figure"><FigureThree/><p className="figure-caption">A separate three-dimensional coordinate model. +x and +y lie in the ground plane; +z is vertical. Cable anchor coordinates are read from the dimensions on the exam figure.</p></div>
+        <div className="exam-figure"><FigureThree/><p className="figure-caption">Three-dimensional free-body and coordinate diagram. The weight acts at the pole midpoint; blue arrows show the assumed positive ball-and-socket reactions, and cable arrows point from the pole toward their anchors. The ground-anchor coordinates follow the examination dimensions.</p></div>
         <div className="solution-block">
           <h3>Step 1 — Identify all unknowns and draw the 3D free-body diagram</h3>
           <p>The ball-and-socket at O supplies three force reactions O<sub>x</sub>, O<sub>y</sub> and O<sub>z</sub>, but no reaction moments. The cables supply two unknown tensions T<sub>AC</sub> and T<sub>BD</sub>. There are five unknown scalar forces.</p>
