@@ -117,7 +117,7 @@
 .fv-end p{color:#6a7e75}
 .force-vectors-page footer{border-top-color:#dce7df;background:#fffefa;color:#6f8279}
 .fv-method-guide-head{background:#fffefa;border-color:#dce7df}
-.fv-method-guide-head .eyebrow,.fv-guide-tag{color:#b66d43}
+.fv-method-guide-head .eyebrow,.fv-guide-tag{color:#965331}
 .fv-method-guide-head p,.fv-guide-grid p{color:#5d736a}
 .fv-guide-grid{background:#edf4ef;border-color:#dce7df}
 .fv-guide-grid article{background:#fffefa;border-color:#dce7df}
@@ -129,3 +129,8 @@
 .fv-check-strip span{background:#eaf2ec;color:#365e53}
 .fv-study-instruction{border-left-color:#c87945;background:#fffefa;color:#566e66}
 .fv-study-instruction b{color:#183f3a}
+
+
+/* Keep key navigation links available on narrow screens */
+@media(max-width:600px){.force-vectors-page .site-header nav a:not(.nav-cta){display:inline-flex}}
+.force-vectors-page .fv-solution summary:focus-visible,.force-vectors-page .fv-jump-links a:focus-visible{outline:3px solid #347a70;outline-offset:3px}
