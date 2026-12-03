@@ -71,7 +71,7 @@ footer{padding:22px max(5vw,24px);display:flex;justify-content:space-between;gap
 
 /* Prominent access card for the April 2023 worked past paper */
 .pastpaper-home-promo{margin:34px max(7vw,28px) 52px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:center;border:1px solid #d7e3ef;border-radius:14px;background:linear-gradient(110deg,#f0f6fc,#fff 70%);box-shadow:0 10px 28px rgba(20,51,83,.06)}
-.pastpaper-promo-copy .eyebrow{color:#a16e18}
+.pastpaper-promo-copy .eyebrow{color:#916313}
 .pastpaper-promo-copy h2{margin:10px 0 8px;color:var(--navy);font-size:clamp(20px,2.3vw,27px);line-height:1.2}
 .pastpaper-promo-copy p{max-width:760px;color:#5c6f83;font-size:13px;line-height:1.75;margin:0 0 16px}
 .pastpaper-promo-button{display:inline-flex;gap:12px;align-items:center;background:var(--navy);color:#fff;padding:12px 16px;border-radius:7px;font-weight:800;font-size:12px}
@@ -105,7 +105,7 @@ h1 em,h2 em{color:#347a70}
 .stats-strip span{color:#e0ebe5}
 .section-heading h2,.unit-card h3,.feature-grid h3{color:#183f3a}
 .unit-number{color:#965331}
-.unit-label{color:#75867f}
+.unit-label{color:#526b63}
 summary{color:#347a70}
 details ol{color:#526b64}
 .resource-status{background:#e8f1ed;color:#285e55}
@@ -114,7 +114,7 @@ details ol{color:#526b64}
 .closing-cta{background:linear-gradient(120deg,#153b37,#285e56)}
 .closing-cta .eyebrow,.closing-cta h2 em{color:#e5b47d}
 .light-button{background:#fffefa;color:#183f3a}
-footer{color:#73857d}
+footer{color:#526b63}
 .pastpaper-home-promo{background:linear-gradient(112deg,#edf4ef,#fffefa 72%);border-color:#d8e5dd;box-shadow:0 10px 28px rgba(24,63,58,.06)}
 .pastpaper-promo-copy .eyebrow{color:#965331}
 .pastpaper-promo-copy h2{color:#183f3a}
