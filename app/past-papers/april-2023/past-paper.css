@@ -14,8 +14,8 @@
 .solution-intro p,.problem-section>p,.solution-block p,.revision-checklist p{color:#52677d;font-size:14px;line-height:1.85}
 .important-note{margin-top:18px;padding:15px 17px;border-left:4px solid #d6a13c;background:#fff;border-radius:7px;color:#465c73;font-size:13px;line-height:1.75}
 .problem-section{padding-top:34px;padding-bottom:48px;border-top:1px solid #e1e8f0}
-.section-kicker{font-size:10px;letter-spacing:.16em;font-weight:900;color:#a16e18}
-.source-reference{font-size:12px!important;color:#728399!important}
+.section-kicker{font-size:10px;letter-spacing:.16em;font-weight:900;color:#916313}
+.source-reference{font-size:12px!important;color:#526b63!important}
 .exam-figure{margin:22px 0 24px;padding:18px 20px 12px;background:#fff;border:1px solid #dce6f0;border-radius:12px;box-shadow:0 8px 25px rgba(25,54,85,.045);overflow:hidden}
 .exam-figure svg{width:100%;height:auto;max-height:470px;display:block;margin:0 auto}
 .figure-caption{border-top:1px solid #edf1f6;margin:10px 0 0;padding-top:10px;color:#6a7e92!important;font-size:11px!important}
@@ -56,7 +56,7 @@
 .solution-intro,.problem-section,.revision-checklist{color:#213b36}
 .problem-section{border-top-color:#dce7df}
 .section-kicker{color:#965331}
-.source-reference,.figure-caption{color:#71847b!important}
+.source-reference,.figure-caption{color:#526b63!important}
 .important-note{border-left-color:#c87945;background:#fffefa;color:#526b62}
 .exam-figure,.solution-block,.revision-grid article{background:#fffefa;border-color:#dce7df;box-shadow:0 8px 25px rgba(24,63,58,.045)}
 .figure-caption{border-top-color:#e3ebe5}
