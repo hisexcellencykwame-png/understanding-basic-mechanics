@@ -292,6 +292,7 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
       }
     ]
   },
+  {
     id: "general-3d",
     number: "04",
     title: "General three-dimensional force systems",
