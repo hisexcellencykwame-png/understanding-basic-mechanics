@@ -2,6 +2,45 @@ import "../course.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+function DesignerCredit() {
+  return (
+    <div
+      className="designer-credit"
+      aria-label="Website designer: Nketia Victor Kwame, MC 1A"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "14px",
+        flexWrap: "wrap",
+        margin: "18px auto",
+        padding: "15px 22px",
+        maxWidth: "1100px",
+        borderRadius: "14px",
+        border: "1px solid rgba(229, 169, 44, 0.42)",
+        background: "linear-gradient(110deg, #102b4e 0%, #173d68 55%, #102b4e 100%)",
+        color: "#fff",
+        boxShadow: "0 8px 24px rgba(16, 43, 78, 0.12)",
+        textAlign: "center",
+      }}
+    >
+      <span aria-hidden="true" style={{ color: "#e5a92c", fontSize: "23px", lineHeight: 1 }}>✦</span>
+      <span style={{ display: "grid", gap: "3px" }}>
+        <span style={{ color: "#e5a92c", fontSize: "10px", fontWeight: 800, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          Designed by
+        </span>
+        <strong style={{ fontSize: "clamp(14px, 2vw, 18px)", letterSpacing: "0.045em", lineHeight: 1.3 }}>
+          NKETIA VICTOR KWAME
+        </strong>
+        <span style={{ color: "#d9e6f5", fontSize: "12px", fontWeight: 700, letterSpacing: "0.14em" }}>
+          MC 1A
+        </span>
+      </span>
+      <span aria-hidden="true" style={{ color: "#e5a92c", fontSize: "23px", lineHeight: 1 }}>✦</span>
+    </div>
+  );
+}
+
 // Expanded teaching notes: definitions, reasoning and exam-use guidance for every listed topic.
 const teachingNotes: Record<string, string[]> = {
 "What is Mechanics?": ["Mechanics describes how bodies behave when forces act on them. In engineering, it helps predict whether bridges, roofs, machine parts and supports can safely carry loads.","Engineering mechanics is commonly grouped into statics and dynamics for rigid bodies. Statics deals with bodies at rest or moving with constant velocity; dynamics studies bodies that accelerate. This course concentrates on statics.","An engineering model simplifies a real object. Treat it as a particle when dimensions and rotation do not matter; use a rigid-body model when dimensions and turning effects matter."],
@@ -991,9 +1030,11 @@ export default async function UnitPage({ params }: { params: Promise<{ unit: str
   if (!unit) notFound();
   return <main className="lesson-page">
     <header className="course-header"><Link href="/" className="course-brand"><span className="brand-mark">∑</span> UNDERSTANDING BASIC MECHANICS</Link><Link href="/course">All course units</Link></header>
+    <DesignerCredit />
     <section className="lesson-intro"><span className="eyebrow">UNIT {unit.number} · ENGINEERING STATICS</span><h1>{unit.title}</h1><p>{unit.intro}</p><div className="lesson-actions"><Link className="text-link" href="/course">← Back to course contents</Link><span>Read · Understand · Practise</span></div>{["unit-2","unit-3","unit-4"].includes(unitId) && <div className="pastpaper-unit-callout"><div><b>April 2023 past-paper practice</b><span>Worked 2D and 3D force diagrams with complete solutions.</span></div><Link href="/past-papers/april-2023">View solved exam figures →</Link></div>}</section>
     <section className="lesson-content"><div className="lesson-main">{unit.lessons.map((lesson, index)=><article className="lesson-card" id={`lesson-${index + 1}`} key={lesson.title}><div className="lesson-index">LESSON {String(index+1).padStart(2,"0")}</div><h2>{lesson.title}</h2><p>{lesson.explanation}</p>{lessonDiagrams[lesson.title] && <EngineeringDiagram {...lessonDiagrams[lesson.title]} />}{teachingNotes[lesson.title] && <div className="teaching-notes"><h3>Learn the concept step by step</h3>{teachingNotes[lesson.title].map((note,i)=><p key={i}>{note}</p>)}</div>}{deeperLearning[lesson.title] && <section className="deep-learning"><h3>Deeper understanding</h3><h4>What is happening physically?</h4><p>{deeperLearning[lesson.title].meaning}</p><h4>Symbols and quantities</h4><p>{deeperLearning[lesson.title].symbols}</p><h4>How to approach an examination question</h4><p>{deeperLearning[lesson.title].method}</p><div className="exam-caution"><b>Common mistake to avoid</b><p>{deeperLearning[lesson.title].caution}</p></div><div className="self-check"><b>Think it through</b><p>{deeperLearning[lesson.title].check}</p></div></section>}{engineeringConnections[lesson.title] && <section className="engineering-connection"><h3>Engineering in the real world</h3><p>{engineeringConnections[lesson.title].application}</p><div><b>Independent mini-task</b><p>{engineeringConnections[lesson.title].miniTask}</p></div></section>}{workedSteps[lesson.title] && <div className="worked-steps"><h3>Worked example — step by step</h3><ol>{workedSteps[lesson.title].map((step,i)=><li key={i}>{step}</li>)}</ol></div>}{lesson.formula && <div className="formula-box"><span>KEY RELATION</span><strong>{lesson.formula}</strong></div>}{lesson.example && <div className="example-box"><b>Worked example</b><p>{lesson.example}</p></div>}<div className="takeaway"><b>Remember</b><span>{lesson.takeaway}</span></div></article>)}</div><aside className="lesson-sidebar"><div className="sidebar-card"><span className="eyebrow">UNIT OVERVIEW</span><h3>{unit.title}</h3><p>{unit.lessons.length} learning sections</p><a href="#practice" className="primary-button">Go to practice <span>↓</span></a></div><div className="sidebar-card lesson-toc"><b>Lessons in this unit</b><nav aria-label="Unit lesson contents"><ol>{unit.lessons.map((lesson, i)=><li key={lesson.title}><a href={`#lesson-${i + 1}`}>{String(i + 1).padStart(2,"0")} · {lesson.title}</a></li>)}</ol></nav></div><div className="sidebar-card"><b>How to study</b><ol><li>Read the explanation.</li><li>Write the formula in your notebook.</li><li>Draw the diagram yourself.</li><li>Attempt the practice questions.</li><li>Check your answer and units.</li></ol></div></aside></section>
     <section className="practice-section" id="practice"><span className="eyebrow">CHECK YOUR UNDERSTANDING</span><h2>Unit {unit.number} practice questions</h2><p>Attempt these questions on paper before checking your class notes or asking for help.</p><ol>{unit.practice.map((q,i)=><li key={q}><p>{q}</p>{unit.practiceSolutions?.[i] && <details className="practice-answer"><summary>Reveal answer and method</summary><p>{unit.practiceSolutions[i]}</p></details>}</li>)}</ol><div className="practice-note"><b>Examination habit:</b> Show your diagram, equation, substitution, answer and unit. A final number without a clear method may not earn full marks.</div><Link href="/course" className="primary-button">Return to all units <span>→</span></Link></section>
+    <DesignerCredit />
     <footer><span>Understanding the Fundamentals of Basic Mechanics</span><span>Engineering Statics · Free educational resource</span></footer>
   </main>;
 }
