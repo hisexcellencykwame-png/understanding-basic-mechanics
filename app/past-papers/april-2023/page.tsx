@@ -58,8 +58,7 @@ function FigureTwo() {
       <g stroke="#254d75" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d="M100 285 L260 285 L420 285 L580 285 L740 285"/>
         <path d="M260 105 L420 105 L580 105"/>
-        <path d="M100 285 L260 105 L260 285 L420 105 L420 285 L580 105 L580 285 L740 285"/>
-        <path d="M420 105 L580 285"/>
+        <path d="M100 285 L260 105 M260 105 V285 M260 285 L420 105 M420 105 V285 M420 105 H580 M420 105 L580 285 M580 105 V285 M580 105 L740 285"/>
         <path d="M580 105 L740 285"/>
       </g>
       <g fill="#254d75" fontSize="17" fontWeight="700"><text x="83" y="310">A</text><text x="250" y="310">B</text><text x="410" y="310">C</text><text x="570" y="310">D</text><text x="740" y="310">E</text><text x="250" y="91">F</text><text x="410" y="91">G</text><text x="570" y="91">H</text></g>
