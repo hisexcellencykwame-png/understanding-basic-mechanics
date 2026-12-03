@@ -151,17 +151,17 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         ref: "Hibbeler 2–89",
         page: "p. 65",
         title: "Recover an endpoint from cable length and force direction",
-        prompt: "A cable AB is 9 m long. The force direction is specified by F = (350i − 250j − 450k) N. Determine the coordinates of A relative to B, following the endpoint orientation shown.",
+        prompt: "A cable AB is 9 m long. The force acting along the cable is F = (350i − 250j − 450k) N, directed from A toward B as shown. Determine the signed Cartesian coordinates of A, taking B as the origin.",
         method: "Normalize a known direction vector, multiply by the cable length, and assign coordinate signs using the diagram.",
         diagram: "cable",
         figureNote: "The coordinate origin is at B. The 9-m cable fixes the distance; the force components fix the direction ratios.",
         steps: [
           "The magnitude of the direction vector is |F| = √(350² + 250² + 450²) = √387,500 = 622.495 N.",
           "The unit direction ratios have magnitudes 350/622.495, 250/622.495, and 450/622.495. Multiplying by the 9-m cable length gives the coordinate distances 9(350/622.495) = 5.06 m, 9(250/622.495) = 3.61 m, and 9(450/622.495) = 6.51 m.",
-          "Use the orientation of A relative to B in the textbook figure to assign the coordinate signs. The three coordinates of A are positive in the shown reference frame.",
+          "Use the orientation of A relative to B in the textbook figure to assign signs. Since F points from A toward B, the vector from B to A has the opposite direction: rBA = (−5.06i + 3.61j + 6.51k) m.",
           "The resulting position vector from B to A is rBA = (5.06i + 3.61j + 6.51k) m. Its magnitude checks: √(5.06² + 3.61² + 6.51²) ≈ 9.00 m."
         ],
-        answer: "A = (5.06 m, 3.61 m, 6.51 m), measured from B in the coordinate directions shown."
+        answer: "A = (−5.06 m, +3.61 m, +6.51 m), measured from B. The printed answer key lists the coordinate magnitudes 5.06 m, 3.61 m, and 6.51 m."
       },
       {
         ref: "Hibbeler 2–90",
@@ -242,18 +242,18 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         ref: "Hibbeler P2–5(c)",
         page: "p. 50",
         title: "Resolve an 800-N force with 60° elevation and 30° azimuth",
-        prompt: "The 800-N force is inclined 60° above the horizontal plane. Its horizontal projection makes 30° with +x. Determine its Cartesian components.",
+        prompt: "The 800-N force is inclined 60° from the positive z-axis. Its projection in the x-y plane makes 30° with +x. Determine its Cartesian components.",
         method: "Elevation-azimuth formulation: calculate the horizontal projection, then split it in the horizontal plane.",
         diagram: "azimuth",
-        figureNote: "The 60° is the elevation above the x-y plane; the 30° is the plan angle from +x.",
+        figureNote: "Following Hibbeler’s transverse/azimuth-angle convention here, 60° is measured from +z and 30° is measured in the x-y plane from +x.",
         steps: [
-          "For elevation ε = 60°, the vertical component is Fz = F sin 60° = 800(0.8660) = 692.8 N.",
-          "The magnitude of the horizontal projection is Fxy = F cos 60° = 800(0.5) = 400 N.",
-          "Resolve the horizontal projection at 30° from +x: Fx = 400 cos 30° = 346.4 N.",
-          "The y component is Fy = 400 sin 30° = 200 N.",
-          "The magnitude check is √(346.4² + 200² + 692.8²) ≈ 800 N. All signs are positive for the directions shown."
+          "The transverse angle from +z is φ = 60°. Therefore the vertical component is Fz = F cos 60° = 800(0.5) = 400 N.",
+          "The horizontal projection has magnitude Fxy = F sin 60° = 800(0.8660) = 692.8 N.",
+          "Resolve the horizontal projection at 30° from +x: Fx = 692.8 cos 30° = 600.0 N.",
+          "The y component is Fy = 692.8 sin 30° = 346.4 N.",
+          "The magnitude check is √(600² + 346.4² + 400²) ≈ 800 N. All signs are positive for the directions shown."
         ],
-        answer: "F = (346i + 200j + 693k) N."
+        answer: "F = (600i + 346j + 400k) N."
       },
       {
         ref: "Hibbeler F2–16",
