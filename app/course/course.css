@@ -97,3 +97,13 @@
 .engineering-connection div{margin-top:13px;padding-top:12px;border-top:1px solid #dce8f4}
 .engineering-connection div b{display:block;font:800 10px Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a2711d;margin-bottom:5px}
 @media(max-width:560px){.engineering-connection{padding:15px}.engineering-connection>p,.engineering-connection div p{font-size:12px}}
+
+
+/* Inline engineering diagrams used throughout all four course units */
+.engineering-diagram{margin:19px 0 20px;padding:16px 18px 14px;background:#fbfdff;border:1px solid #dce7f1;border-radius:12px;overflow:hidden}
+.diagram-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.diagram-heading span{font:800 9px Manrope,sans-serif;letter-spacing:.14em;color:#a2711d}
+.diagram-heading b{font:800 14px Manrope,sans-serif;color:#17395f}
+.engineering-diagram svg{display:block;max-width:100%;max-height:310px;margin:0 auto}
+.engineering-diagram figcaption{margin-top:8px;padding-top:10px;border-top:1px solid #e6edf4;color:#596d83;font-size:12px;line-height:1.75}
+@media(max-width:560px){.engineering-diagram{padding:12px 10px}.diagram-heading b{font-size:13px}.engineering-diagram figcaption{font-size:11px}.engineering-diagram svg{max-height:235px}}
