@@ -202,59 +202,59 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
   {
     id: "azimuth",
     number: "03",
-    title: "Three-dimensional direction, azimuth, and transverse angles",
-    subtitle: "Five different angle-definition problems: plan azimuth, direction-cosine identity, elevation, and horizontal-projection resolution.",
+    title: "Three-dimensional azimuth and transverse-angle force resolution",
+    subtitle: "Five different textbook cases: one inclined force with a plan angle, a pair of 3–4–5 projections, an elevation-and-azimuth force, and two spatial cable directions.",
     items: [
       {
-        ref: "Hibbeler F2–13",
-        page: "p. 51",
-        title: "Resolve a force below the horizontal plane using azimuth",
-        prompt: "A 75-lb force acts in the direction shown. Its projection in the x-y plane is at 45° to the positive x and y directions, and the force is 30° below the horizontal plane. Determine the Cartesian components and coordinate direction angles.",
-        method: "Resolve first into horizontal projection and vertical component, then split the plan projection using azimuth.",
+        ref: "Hibbeler P2–5(a)",
+        page: "p. 50",
+        title: "Resolve a 600-N force with an inclination and plan angle",
+        prompt: "A 600-N force has a 45° angle with the positive z-axis. Its projection in the x-y plane is 20° from +y toward +x. Determine its x, y, and z components.",
+        method: "Two-stage trigonometry: separate vertical and horizontal projection, then resolve the plan projection using its azimuth from +y.",
         diagram: "azimuth",
-        figureNote: "The vertical component is negative because the force points below the x-y plane.",
+        figureNote: "The horizontal projection is 600 sin45°. Because the plan angle is measured from +y, use sine for Fx and cosine for Fy.",
         steps: [
-          "Fxy = 75 cos30° = 64.95 lb.",
-          "Fx = Fxy sin45° = 45.93 lb and Fy = Fxy cos45° = 45.93 lb.",
-          "Fz = −75 sin30° = −37.50 lb.",
-          "Check: √(45.93² + 45.93² + (−37.50)²) = 75.0 lb.",
-          "α = cos⁻¹(45.93/75) = 52.2°, β = 52.2°, and γ = cos⁻¹(−37.5/75) = 120°."
+          "The vertical component is Fz = 600 cos45° = 424.3 N.",
+          "The horizontal projection has magnitude Fxy = 600 sin45° = 424.3 N.",
+          "Resolve the projection from +y: Fx = Fxy sin20° = 424.3(0.3420) = 145.1 N.",
+          "Fy = Fxy cos20° = 424.3(0.9397) = 398.7 N.",
+          "All components are positive for the directions shown. Their magnitude check is √(145.1² + 398.7² + 424.3²) ≈ 600 N."
         ],
-        answer: "F = (45.9i + 45.9j − 37.5k) lb; α = 52.2°, β = 52.2°, γ = 120°."
+        answer: "F = (145i + 399j + 424k) N."
       },
       {
-        ref: "Hibbeler F2–14",
-        page: "p. 51",
-        title: "Find an unknown coordinate direction angle",
-        prompt: "A 500-N force has coordinate direction angle α = 120° and γ = 60°. Determine β, then express the force as a Cartesian vector.",
-        method: "Use the direction-cosine identity and select the sign from the spatial orientation in the figure.",
-        diagram: "cartesian",
-        figureNote: "The force component along y points in the negative direction, so β is obtuse.",
+        ref: "Hibbeler P2–5(b)",
+        page: "p. 50",
+        title: "Resolve a 500-N force using two 3–4–5 triangles",
+        prompt: "A 500-N force has a vertical-plane 3–4–5 triangle and a horizontal-plan 3–4–5 triangle as shown. The plan projection points toward −x and +y. Determine Fx, Fy, and Fz.",
+        method: "Use proportional sides in two perpendicular planes, avoiding inverse-trigonometric calculations.",
+        diagram: "azimuth",
+        figureNote: "First find the 400-N horizontal projection from the vertical 3–4–5 triangle; then use the plan 3–4–5 triangle to split that projection.",
         steps: [
-          "cos²α + cos²β + cos²γ = 1.",
-          "cos²β = 1 − cos²120° − cos²60° = 0.50.",
-          "The diagram shows a negative y component, so cosβ = −0.7071 and β = 135°.",
-          "F = 500(cos120° i + cos135° j + cos60° k).",
-          "F = (−250i − 353.6j + 250k) N."
+          "From the vertical-plane triangle, Fxy = (4/5)(500) = 400 N and Fz = (3/5)(500) = 300 N.",
+          "The plan triangle gives the x component magnitude as (3/5)(400) = 240 N.",
+          "The plan triangle gives the y component as (4/5)(400) = 320 N.",
+          "The plan points toward −x and +y, so Fx = −240 N and Fy = +320 N.",
+          "F = (−240i + 320j + 300k) N. Check: √(240² + 320² + 300²) = 500 N."
         ],
-        answer: "β = 135°; F = (−250i − 354j + 250k) N."
+        answer: "F = (−240i + 320j + 300k) N."
       },
       {
-        ref: "Hibbeler F2–15",
-        page: "p. 51",
-        title: "Find a missing x-direction angle",
-        prompt: "A 500-N force has coordinate direction angles β = 135° and γ = 120°. Determine α and express the force in Cartesian vector form.",
-        method: "Use the direction-cosine identity to find the remaining direction cosine, then apply its sign from the figure.",
-        diagram: "cartesian",
-        figureNote: "The force points toward +x, −y, and −z in the coordinate system shown.",
+        ref: "Hibbeler P2–5(c)",
+        page: "p. 50",
+        title: "Resolve an 800-N force with elevation and azimuth",
+        prompt: "An 800-N force is inclined 60° above the x-y plane. Its horizontal projection makes 30° with +x toward −y. Determine the Cartesian components.",
+        method: "Elevation-azimuth method: resolve into horizontal projection and vertical component, then split the projection in the x-y plane.",
+        diagram: "azimuth",
+        figureNote: "The elevation angle is measured from the x-y plane, while the 30° azimuth is measured from +x toward −y.",
         steps: [
-          "cos²α + cos²135° + cos²120° = 1.",
-          "cos²α = 1 − 0.50 − 0.25 = 0.25.",
-          "The force points toward +x, so cosα = +0.5 and α = 60°.",
-          "F = 500(cos60° i + cos135° j + cos120° k).",
-          "F = (250i − 353.6j − 250k) N."
+          "The horizontal projection is Fxy = 800 cos60° = 400 N.",
+          "The vertical component is Fz = 800 sin60° = 692.8 N.",
+          "Resolve the horizontal projection: Fx = 400 cos30° = 346.4 N.",
+          "The projection points toward −y, so Fy = −400 sin30° = −200 N.",
+          "F = (346.4i − 200j + 692.8k) N. Its magnitude checks to 800 N."
         ],
-        answer: "α = 60°; F = (250i − 354j − 250k) N."
+        answer: "F = (346i − 200j + 693k) N."
       },
       {
         ref: "Hibbeler F2–16",
@@ -267,7 +267,7 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         steps: [
           "Fz = 50 sin45° = 35.36 lb.",
           "Fxy = 50 cos45° = 35.36 lb.",
-          "|Fx| = (3/5)(35.36) = 21.21 lb and |Fy| = (4/5)(35.36) = 28.28 lb.",
+          "The plan triangle gives |Fx| = (3/5)(35.36) = 21.21 lb and |Fy| = (4/5)(35.36) = 28.28 lb.",
           "Apply the directions: Fx = −21.21 lb and Fy = +28.28 lb.",
           "F = (−21.21i + 28.28j + 35.36k) lb. Its magnitude checks to 50 lb."
         ],
@@ -286,13 +286,12 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
           "Fxy = 750 cos45° = 530.33 N.",
           "Fx = Fxy cos60° = 265.17 N.",
           "Fy = −Fxy sin60° = −459.28 N.",
-          "Therefore F = (265.17i − 459.28j + 530.33k) N. Its magnitude is 750 N."
+          "F = (265.17i − 459.28j + 530.33k) N. Its magnitude checks to 750 N."
         ],
         answer: "F = (265i − 459j + 530k) N."
       }
     ]
   },
-  {
     id: "general-3d",
     number: "04",
     title: "General three-dimensional force systems",
