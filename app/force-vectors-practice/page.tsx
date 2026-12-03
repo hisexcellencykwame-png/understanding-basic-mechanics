@@ -305,15 +305,15 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
         prompt: "A bolt is subjected to an 80-N force. Its coordinate direction angles are α = 60° and γ = 45°. Determine the magnitudes of its x, y, and z components.",
         method: "Use the known direction cosines for x and z, then use the vector-magnitude equation for the remaining y component.",
         diagram: "3d-261",
-        figureNote: "The problem requests component magnitudes. Report positive magnitudes while retaining the directions indicated by the figure separately.",
+        figureNote: "The force lies in the +x, −y, +z octant. The question asks for component magnitudes; retain these signs when writing the Cartesian vector.",
         steps: [
-          "|Fx| = 80 cos60° = 40.0 N.",
-          "|Fz| = 80 cos45° = 56.57 N.",
-          "|Fy| = √(80² − 40² − 56.57²) = 40.0 N.",
-          "Therefore the three component magnitudes are 40.0 N, 40.0 N, and 56.6 N.",
-          "Check: √(40² + 40² + 56.57²) = 80 N."
+          "The x-component magnitude is |Fx| = 80 cos60° = 40.0 N. From the figure its direction is +x, so Fx = +40.0 N.",
+          "The z-component magnitude is |Fz| = 80 cos45° = 56.57 N. Its direction is +z, so Fz = +56.57 N.",
+          "The remaining component magnitude is |Fy| = √(80² − 40² − 56.57²) = 40.0 N. The figure shows it acting opposite +y, so Fy = −40.0 N.",
+          "The direction angle with +y is therefore β = cos⁻¹(Fy/F) = cos⁻¹(−40/80) = 120°. The required magnitudes are |Fx| = 40.0 N, |Fy| = 40.0 N, and |Fz| = 56.6 N.",
+          "Signed-vector check: F = (40i − 40j + 56.57k) N and √(40² + (−40)² + 56.57²) = 80 N."
         ],
-        answer: "|Fx| = 40.0 N, |Fy| = 40.0 N, |Fz| = 56.6 N."
+        answer: "|Fx| = 40.0 N, |Fy| = 40.0 N, |Fz| = 56.6 N; F = (40i − 40j + 56.6k) N."
       },
       {
         ref: "Hibbeler 2–62", page: "p. 52",
@@ -418,7 +418,7 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
     "3d-f216":{x:-21.2,y:28.3,z:35.4,tag:"F = 50 lb",detail:"45° elevation · plan ratio 3-4-5 · −x,+y"},
     "3d-f217":{x:265,y:-459,z:530,tag:"F = 750 N",detail:"45° elevation · 60° plan angle · +x,−y"},
     "3d-260":{x:40,y:56.6,z:40,tag:"F = 80 lb",detail:"α = 60° · β = 45° · γ = 60°"},
-    "3d-261":{x:40,y:40,z:56.6,tag:"F = 80 N",detail:"α = 60° · γ = 45° · β = 60°"},
+    "3d-261":{x:40,y:-40,z:56.6,tag:"F = 80 N",detail:"α = 60° · γ = 45° · β = 120° (−y)"},
     "3d-262":{x:5.36,y:-4.5,z:4.04,tag:"F",detail:"Fxy = 7 kN · 30° elevation · 40° from +x toward −y"}
   };
   const spec=vectorData[kind];
