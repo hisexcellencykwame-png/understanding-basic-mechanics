@@ -289,9 +289,6 @@ const units: Record<string, { number: string; title: string; intro: string; less
 };
 
 
-// Additional depth across every unit: expanded teaching notes, physical interpretation,
-// engineering applications, checks for understanding and selected worked calculations.
-const allUnitsDepthExpansion = true;
 Object.assign(teachingNotes, {
 "Introduction to Three-Dimensional Force Systems": [
 "Use a right-handed x-y-z coordinate system. Sketch the axes before resolving forces so that positive and negative directions are unambiguous.",
