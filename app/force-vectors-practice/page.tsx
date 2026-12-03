@@ -405,7 +405,7 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
       <path d="M55 178 H405 M95 225 V24" stroke="#52677e" strokeWidth="2" />
       <circle cx="95" cy="178" r="4" fill="#203b5b" />
       <g fill="#52677e" fontSize="14" fontWeight="700"><text x="410" y="183">+x</text><text x="103" y="22">+y</text><text x="105" y="195">O</text></g>
-      {kind === "oblique" ? null : kind === "two-force" ? <>
+      {kind === "two-force" ? <>
         <path d="M95 178 L250 62" stroke="#2464a6" strokeWidth="4" markerEnd={`url(#${marker})`} />
         <path d="M95 178 L325 246" stroke="#d49a2a" strokeWidth="4" markerEnd={`url(#${marker}gold)`} />
         <g fill="#203b5b" fontSize="15" fontWeight="700"><text x="247" y="50">800 lb</text><text x="315" y="237">500 lb</text><text x="166" y="95">40° from +y</text><text x="260" y="205">35°</text></g>
