@@ -159,7 +159,7 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
           "The magnitude of the direction vector is |F| = √(350² + 250² + 450²) = √387,500 = 622.495 N.",
           "The unit direction ratios have magnitudes 350/622.495, 250/622.495, and 450/622.495. Multiplying by the 9-m cable length gives the coordinate distances 9(350/622.495) = 5.06 m, 9(250/622.495) = 3.61 m, and 9(450/622.495) = 6.51 m.",
           "Use the orientation of A relative to B in the textbook figure to assign signs. Since F points from A toward B, the vector from B to A has the opposite direction: rBA = (−5.06i + 3.61j + 6.51k) m.",
-          "The resulting position vector from B to A is rBA = (5.06i + 3.61j + 6.51k) m. Its magnitude checks: √(5.06² + 3.61² + 6.51²) ≈ 9.00 m."
+          "The resulting position vector from B to A is rBA = (−5.06i + 3.61j + 6.51k) m. Its magnitude checks: √[(−5.06)² + 3.61² + 6.51²] ≈ 9.00 m."
         ],
         answer: "A = (−5.06 m, +3.61 m, +6.51 m), measured from B. The printed answer key lists the coordinate magnitudes 5.06 m, 3.61 m, and 6.51 m."
       },
