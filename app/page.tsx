@@ -93,6 +93,7 @@ export default function HomePage() {
         <nav>
           <a href="#course">Course units</a>
           <a href="#approach">Learning approach</a>
+          <Link href="/past-papers/april-2023">Past paper solutions</Link>
           <a className="nav-cta" href="#course">Explore course</a>
         </nav>
       </header>
