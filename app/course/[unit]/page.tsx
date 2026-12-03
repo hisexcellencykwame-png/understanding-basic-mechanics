@@ -774,9 +774,9 @@ const lessonDiagrams: Record<string, DiagramDetail> = {
   "Introduction to Equilibrium and the Conditions for Equilibrium": { kind: "particle-equilibrium", title: "Equilibrium means no resultant force", caption: "For a particle in a plane, both component sums must be zero. A rigid body also requires the resultant moment to be zero." },
   "Free-Body Diagrams: Isolation and External Forces": { kind: "beam-fbd", title: "Isolate the beam and show external actions", caption: "The support contacts are replaced by reaction components. Only forces acting on the isolated beam belong on its FBD." },
   "Equilibrium of a Particle in Two Dimensions": { kind: "particle-equilibrium", title: "Two-dimensional particle equilibrium", caption: "Resolve each cable tension and applied load into x and y components, then apply ΣFx = 0 and ΣFy = 0." },
-  "Equilibrium of a Particle in Three Dimensions": { kind: "space-vector", title: "Three-dimensional particle equilibrium", caption: "A spatial joint must satisfy ΣFx = 0, ΣFy = 0 and ΣFz = 0." },
+  "Equilibrium of a Particle in Three Dimensions": { kind: "spatial-equilibrium", title: "Three-dimensional particle equilibrium", caption: "Resolve each force acting on the joint into x, y and z components; all three component sums must be zero." },
   "Equilibrium of a Rigid Body in Two Dimensions": { kind: "beam-fbd", title: "Rigid-body equilibrium of a beam", caption: "A planar rigid body needs two force equations and one moment equation to satisfy equilibrium." },
-  "Equilibrium of a Rigid Body in Three Dimensions": { kind: "space-vector", title: "Spatial force and moment components", caption: "In 3D, equilibrium requires three force equations and three moment equations, one about each coordinate axis." },
+  "Equilibrium of a Rigid Body in Three Dimensions": { kind: "rigid-equilibrium-3d", title: "Six equilibrium conditions for a rigid body", caption: "A spatial rigid body is in equilibrium only when the three resultant force components and the three resultant moment components are all zero." },
   "Types of Supports and Their Reaction Components": { kind: "beam-fbd", title: "Idealised pin and roller supports", caption: "A planar pin supplies two force components; a smooth roller supplies one reaction normal to its contact surface." },
   "Solving Support Reactions for Beams": { kind: "beam-fbd", title: "Support reactions on a simply supported beam", caption: "Take moments about one support to eliminate its reactions, then use force equilibrium to find the remaining reaction." },
   "Distributed Loads and Equivalent Resultant Loads": { kind: "distributed-load-types", title: "Uniform and triangular distributed loads", caption: "The equivalent resultant equals the area under the loading diagram. Its line of action passes through the diagram centroid: at midspan for a uniform load and one-third of the base from the larger end for a triangular load." },
@@ -800,15 +800,15 @@ const lessonDiagrams: Record<string, DiagramDetail> = {
   "Varignon's Theorem": { kind: "moment-arm", title: "Moments of force components", caption: "Varignon's theorem states that the moment of a force equals the sum of the moments of its components about the same point." },
   "Vector Product of Two Vectors": { kind: "cross-product", title: "Cross product and right-hand rule", caption: "A × B is perpendicular to the plane containing A and B. Its direction follows the right-hand rule and reverses when the order is reversed." },
   "Introduction to Three-Dimensional Force Systems": { kind: "space-vector", title: "Cartesian axes for a 3D force", caption: "Define mutually perpendicular x, y and z axes, then express the force as three signed components." },
-  "Position Vectors and Coordinate Geometry in 3D": { kind: "space-vector", title: "Position vector between two points", caption: "The vector from A to B is found by subtracting A's coordinates from B's coordinates." },
-  "Forces Along Cables and 3D Members": { kind: "space-vector", title: "A cable force follows the cable direction", caption: "Find the cable's unit vector from its end-point coordinates, then multiply that unit vector by the cable tension." },
-  "Resultant of Several 3D Forces": { kind: "space-vector", title: "Resultant of spatial forces", caption: "Sum the x, y and z components separately to obtain the 3D resultant vector." },
-  "Moment of a 3D Force about a Point": { kind: "space-vector", title: "3D moment vector", caption: "The cross product r × F gives moment components about the x, y and z axes." },
-  "Moment of a Force about a Coordinate Axis": { kind: "space-vector", title: "Projecting moment onto an axis", caption: "The moment about a selected axis is the scalar projection of the moment vector onto that axis." },
-  "Couples and Equivalent Systems in 3D": { kind: "couple", title: "Couple moment in space", caption: "A 3D couple has zero resultant force but a moment vector whose direction follows the right-hand rule." },
+  "Position Vectors and Coordinate Geometry in 3D": { kind: "position-vector", title: "Position vector from A to B", caption: "The directed vector r_AB starts at A and ends at B. Its components are the signed coordinate differences Δx, Δy and Δz." },
+  "Forces Along Cables and 3D Members": { kind: "cable-vector", title: "Cable tension acts along the cable", caption: "A cable can pull but cannot push. At A, the tension force points from A towards B and equals T times the unit vector u_AB." },
+  "Resultant of Several 3D Forces": { kind: "spatial-resultant", title: "Resultant of concurrent spatial forces", caption: "Add the signed x, y and z components of every force. The resultant is the single vector representing their vector sum." },
+  "Moment of a 3D Force about a Point": { kind: "moment-3d", title: "Moment of a spatial force about O", caption: "The position vector r runs from O to the force application point P. The moment vector is M_O = r × F and follows the right-hand rule." },
+  "Moment of a Force about a Coordinate Axis": { kind: "axis-moment", title: "Moment component about a selected axis", caption: "First find M_O = r × F. The scalar moment about axis a is the projection M_a = u_a · M_O onto that axis." },
+  "Couples and Equivalent Systems in 3D": { kind: "couple-3d", title: "A couple creates a spatial moment", caption: "Two equal, opposite and parallel forces have zero resultant force. Their separation creates a free couple-moment vector M = r × F." },
   "Static Determinacy, Stability and Equilibrium Checks": { kind: "beam-fbd", title: "Check restraints and equilibrium equations", caption: "Compare the unknown support reactions with the available independent equilibrium equations, then inspect the geometry for stability." },
   "System of Units": { kind: "unit-conversion", title: "Keeping engineering units consistent", caption: "Convert prefixes before substituting into equations: kilonewtons to newtons and millimetres to metres." },
-  "Equilibrium of a Particle in 3D": { kind: "space-vector", title: "Three-dimensional particle equilibrium", caption: "Resolve all forces into x, y and z components and set each component sum to zero." },
+  "Equilibrium of a Particle in 3D": { kind: "spatial-equilibrium", title: "Forces balance at a spatial particle", caption: "All applied forces and cable tensions act on the isolated joint. Equilibrium requires zero net force in x, y and z." },
 };
 
 function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
@@ -1010,6 +1010,148 @@ function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
         <text x="442" y="146" fill="#916313">2 m</text>
         <text x="410" y="270" textAnchor="middle">Two cut-member lines meet at O</text>
       </g>
+    </svg>
+  );
+  else if (kind === "position-vector") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <g stroke="#294f73" strokeWidth="2.5" fill="none"><path d="M105 230 H560"/><path d="M105 230 L35 165"/><path d="M105 230 V25"/></g>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="568" y="235">x</text><text x="22" y="161">y</text><text x="96" y="19">z</text><text x="88" y="251">O</text></g>
+      <path d="M185 190 L300 160 L390 75" stroke="#b17a21" strokeWidth="2.5" fill="none" strokeDasharray="6 5"/>
+      <path d="M185 190 L390 75" stroke="#0f766e" strokeWidth="4" fill="none"/>
+      <path d="M390 75 l-18 3 9 14 z" fill="#0f766e"/>
+      <circle cx="185" cy="190" r="6" fill="#fff" stroke="#294f73" strokeWidth="2.5"/>
+      <circle cx="390" cy="75" r="6" fill="#fff" stroke="#294f73" strokeWidth="2.5"/>
+      <g fill="#294f73" fontSize="15" fontWeight="700"><text x="164" y="213">A</text><text x="400" y="72">B</text><text x="275" y="110" fill="#0f766e">r_AB</text></g>
+      <g fill="#916313" fontSize="13" fontWeight="700"><text x="228" y="182">Δx</text><text x="305" y="149">Δy</text><text x="398" y="125">Δz</text></g>
+      <text x="365" y="260" fill="#647b70" fontSize="13">r_AB = (xB−xA)i + (yB−yA)j + (zB−zA)k</text>
+    </svg>
+  );
+  else if (kind === "cable-vector") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <g stroke="#294f73" strokeWidth="2.2" fill="none"><path d="M75 235 H555"/><path d="M75 235 L25 190"/><path d="M75 235 V30"/></g>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="562" y="240">x</text><text x="15" y="188">y</text><text x="66" y="23">z</text><text x="59" y="256">O</text></g>
+      <path d="M190 70 L465 205" stroke="#647b70" strokeWidth="7" strokeLinecap="round"/>
+      <path d="M190 70 L465 205" stroke="#0f766e" strokeWidth="3.8" fill="none"/>
+      <path d="M465 205 l-19 -1 8 -15 z" fill="#0f766e"/>
+      <circle cx="190" cy="70" r="8" fill="#fff" stroke="#294f73" strokeWidth="3"/>
+      <circle cx="465" cy="205" r="8" fill="#fff" stroke="#294f73" strokeWidth="3"/>
+      <g fill="#294f73" fontSize="16" fontWeight="700"><text x="169" y="55">A</text><text x="478" y="215">B</text></g>
+      <g fill="#0f766e" fontSize="15" fontWeight="800"><text x="300" y="105">T_AB u_AB</text><text x="325" y="132">F_AB</text></g>
+      <path d="M190 70 L190 205 L465 205" stroke="#b17a21" strokeWidth="1.8" strokeDasharray="6 5" fill="none"/>
+      <g fill="#916313" fontSize="13" fontWeight="700"><text x="198" y="150">Direction from A to B</text><text x="280" y="230">Cable length |r_AB|</text></g>
+      <text x="78" y="276" fill="#647b70" fontSize="13">F_AB = T u_AB</text>
+    </svg>
+  );
+  else if (kind === "spatial-resultant") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <defs>
+        <marker id="spatialR1" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6"/></marker>
+        <marker id="spatialR2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8f5a11"/></marker>
+        <marker id="spatialR3" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b58"/></marker>
+        <marker id="spatialRR" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L9 5 L0 10Z" fill="#b4533c"/></marker>
+      </defs>
+      <path d="M150 220 H555 M150 220 L70 150 M150 220 V25" stroke="#294f73" strokeWidth="2.2" fill="none"/>
+      <circle cx="150" cy="220" r="7" fill="#294f73"/>
+      <path d="M150 220 L300 75" stroke="#2464a6" strokeWidth="4" fill="none" markerEnd="url(#spatialR1)"/>
+      <path d="M150 220 L390 190" stroke="#8f5a11" strokeWidth="4" fill="none" markerEnd="url(#spatialR2)"/>
+      <path d="M150 220 L85 65" stroke="#176b58" strokeWidth="4" fill="none" markerEnd="url(#spatialR3)"/>
+      <path d="M150 220 L500 80" stroke="#b4533c" strokeWidth="4.5" fill="none" markerEnd="url(#spatialRR)"/>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="562" y="225">x</text><text x="56" y="145">y</text><text x="141" y="20">z</text><text x="131" y="244">O</text></g>
+      <g fontSize="15" fontWeight="800"><text x="306" y="70" fill="#2464a6">F₁</text><text x="396" y="190" fill="#8f5a11">F₂</text><text x="52" y="60" fill="#176b58">F₃</text><text x="510" y="73" fill="#b4533c">F_R</text></g>
+      <text x="320" y="263" fill="#647b70" fontSize="13">R = F₁ + F₂ + F₃ (add signed x, y and z components)</text>
+    </svg>
+  );
+  else if (kind === "spatial-equilibrium") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <defs>
+        <marker id="spatialEqA" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2464a6"/></marker>
+        <marker id="spatialEqB" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8f5a11"/></marker>
+        <marker id="spatialEqC" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#176b58"/></marker>
+        <marker id="spatialEqD" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker>
+      </defs>
+      <path d="M320 145 H560 M320 145 L245 80 M320 145 V20" stroke="#294f73" strokeWidth="2" fill="none"/>
+      <circle cx="320" cy="145" r="12" fill="#fff" stroke="#294f73" strokeWidth="3"/>
+      <path d="M320 145 L150 62" stroke="#2464a6" strokeWidth="4" markerEnd="url(#spatialEqA)"/>
+      <path d="M320 145 L500 65" stroke="#8f5a11" strokeWidth="4" markerEnd="url(#spatialEqB)"/>
+      <path d="M320 145 L470 245" stroke="#176b58" strokeWidth="4" markerEnd="url(#spatialEqC)"/>
+      <path d="M320 145 L150 240" stroke="#b4533c" strokeWidth="4" markerEnd="url(#spatialEqD)"/>
+      <g fontSize="14" fontWeight="800"><text x="118" y="54" fill="#2464a6">T₁</text><text x="507" y="60" fill="#8f5a11">T₂</text><text x="478" y="255" fill="#176b58">T₃</text><text x="113" y="256" fill="#b4533c">P</text></g>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="570" y="150">x</text><text x="235" y="76">y</text><text x="310" y="16">z</text><text x="337" y="166">Joint O</text></g>
+      <g fill="#365e53" fontSize="13" fontWeight="800"><text x="320" y="281" textAnchor="middle">ΣFₓ = 0　 ΣFᵧ = 0　 ΣF_z = 0</text></g>
+    </svg>
+  );
+  else if (kind === "moment-3d") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <defs>
+        <marker id="moment3dR" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker>
+        <marker id="moment3dF" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker>
+      </defs>
+      <path d="M105 230 H555 M105 230 L35 170 M105 230 V25" stroke="#294f73" strokeWidth="2.2" fill="none"/>
+      <circle cx="105" cy="230" r="7" fill="#294f73"/>
+      <path d="M105 230 L360 125" stroke="#0f766e" strokeWidth="4" markerEnd="url(#moment3dR)"/>
+      <circle cx="360" cy="125" r="7" fill="#fff" stroke="#294f73" strokeWidth="2.5"/>
+      <path d="M360 125 L470 45" stroke="#b4533c" strokeWidth="4" markerEnd="url(#moment3dF)"/>
+      <path d="M105 230 L105 75" stroke="#8f5a11" strokeWidth="4" fill="none"/>
+      <path d="M105 75 l-8 16 h16 z" fill="#8f5a11"/>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="560" y="235">x</text><text x="20" y="165">y</text><text x="96" y="18">z</text><text x="83" y="250">O</text><text x="370" y="143">P</text></g>
+      <g fontSize="15" fontWeight="800"><text x="235" y="160" fill="#0f766e">r</text><text x="475" y="43" fill="#b4533c">F</text><text x="118" y="73" fill="#8f5a11">M_O</text></g>
+      <text x="295" y="260" fill="#647b70" fontSize="14">M_O = r × F</text>
+    </svg>
+  );
+  else if (kind === "axis-moment") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <defs>
+        <marker id="axisMomentA" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker>
+        <marker id="axisMomentM" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker>
+      </defs>
+      <path d="M105 230 H560 M105 230 V25 M105 230 L35 170" stroke="#294f73" strokeWidth="2.2" fill="none"/>
+      <path d="M105 230 L515 80" stroke="#0f766e" strokeWidth="4" markerEnd="url(#axisMomentA)"/>
+      <path d="M105 230 L330 55" stroke="#b4533c" strokeWidth="4" markerEnd="url(#axisMomentM)"/>
+      <path d="M330 55 L270 170 L105 230" stroke="#8f5a11" strokeWidth="2" strokeDasharray="6 5" fill="none"/>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="565" y="235">x</text><text x="20" y="165">y</text><text x="96" y="18">z</text><text x="83" y="250">O</text><text x="520" y="76">Axis a</text></g>
+      <g fontSize="15" fontWeight="800"><text x="205" y="170" fill="#0f766e">u_a</text><text x="336" y="53" fill="#b4533c">M_O</text><text x="287" y="155" fill="#8f5a11">M_a</text></g>
+      <text x="305" y="270" fill="#647b70" fontSize="13">M_a = u_a · M_O = u_a · (r × F)</text>
+    </svg>
+  );
+  else if (kind === "rigid-equilibrium-3d") drawing = (
+    <svg viewBox="0 0 640 300" {...common}>
+      <defs>
+        <marker id="rigidForce" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker>
+        <marker id="rigidMoment" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker>
+      </defs>
+      <g stroke="#294f73" strokeWidth="2.5" fill="#edf4ef" strokeLinejoin="round">
+        <path d="M230 125 L365 125 L415 160 L280 160 Z"/>
+        <path d="M230 125 L230 215 L280 250 L280 160 Z"/>
+        <path d="M280 160 L415 160 L415 250 L280 250 Z"/>
+      </g>
+      <circle cx="320" cy="185" r="6" fill="#294f73"/>
+      <path d="M320 185 L500 185" stroke="#0f766e" strokeWidth="3.5" markerEnd="url(#rigidForce)"/>
+      <path d="M320 185 L235 100" stroke="#0f766e" strokeWidth="3.5" markerEnd="url(#rigidForce)"/>
+      <path d="M320 185 V42" stroke="#0f766e" strokeWidth="3.5" markerEnd="url(#rigidForce)"/>
+      <path d="M320 185 A64 64 0 1 1 257 130" stroke="#b4533c" strokeWidth="3" fill="none" markerEnd="url(#rigidMoment)"/>
+      <path d="M320 185 A48 48 0 0 0 365 230" stroke="#b4533c" strokeWidth="3" fill="none" markerEnd="url(#rigidMoment)"/>
+      <path d="M320 185 A38 38 0 0 1 355 150" stroke="#b4533c" strokeWidth="3" fill="none" markerEnd="url(#rigidMoment)"/>
+      <g fontSize="14" fontWeight="800"><text x="508" y="190" fill="#0f766e">Fₓ</text><text x="210" y="96" fill="#0f766e">Fᵧ</text><text x="330" y="47" fill="#0f766e">F_z</text><text x="210" y="245" fill="#b4533c">Mₓ</text><text x="365" y="243" fill="#b4533c">Mᵧ</text><text x="365" y="145" fill="#b4533c">M_z</text></g>
+      <text x="320" y="284" textAnchor="middle" fill="#365e53" fontSize="13" fontWeight="800">ΣF = 0　 and　 ΣM = 0 (three components each)</text>
+    </svg>
+  );
+  else if (kind === "couple-3d") drawing = (
+    <svg viewBox="0 0 640 290" {...common}>
+      <defs>
+        <marker id="couple3dA" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker>
+        <marker id="couple3dB" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker>
+        <marker id="couple3dM" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#b4533c"/></marker>
+      </defs>
+      <path d="M90 220 H555 M90 220 V25 M90 220 L30 160" stroke="#294f73" strokeWidth="2.2" fill="none"/>
+      <path d="M210 75 L400 190" stroke="#647b70" strokeWidth="7" strokeLinecap="round"/>
+      <path d="M210 75 L300 20" stroke="#0f766e" strokeWidth="4" markerEnd="url(#couple3dA)"/>
+      <path d="M400 190 L310 245" stroke="#0f766e" strokeWidth="4" markerEnd="url(#couple3dB)"/>
+      <path d="M210 75 L400 190" stroke="#8f5a11" strokeWidth="2" strokeDasharray="6 5"/>
+      <path d="M305 135 L305 45" stroke="#b4533c" strokeWidth="4" markerEnd="url(#couple3dM)"/>
+      <circle cx="210" cy="75" r="7" fill="#fff" stroke="#294f73" strokeWidth="2.5"/><circle cx="400" cy="190" r="7" fill="#fff" stroke="#294f73" strokeWidth="2.5"/>
+      <g fill="#294f73" fontSize="14" fontWeight="700"><text x="195" y="62">A</text><text x="412" y="205">B</text><text x="565" y="225">x</text><text x="80" y="18">z</text><text x="15" y="155">y</text></g>
+      <g fontSize="15" fontWeight="800"><text x="305" y="28" fill="#0f766e">F</text><text x="292" y="260" fill="#0f766e">−F</text><text x="315" y="42" fill="#b4533c">M</text><text x="300" y="158" fill="#8f5a11">d</text></g>
+      <text x="310" y="285" textAnchor="middle" fill="#647b70" fontSize="13">Resultant force = 0; couple moment = Fd</text>
     </svg>
   );
   else if (kind === "frame-system") drawing = (
