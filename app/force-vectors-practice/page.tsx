@@ -333,19 +333,20 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
       },
       {
         ref: "Hibbeler 2–65", page: "p. 53",
-        title: "Add two spatial forces using coordinate direction angles",
-        prompt: "A screw eye is subjected to F1 = 300 N and F2 = 500 N. The coordinate direction angles of F1 are α1 = 120°, β1 = 45°, γ1 = 60°. Those of F2 are α2 = 60°, β2 = 45°, γ2 = 120°. Express each force in Cartesian form, then find the resultant, its magnitude, and its coordinate direction angles.",
-        method: "Use Fx = F cosα, Fy = F cosβ and Fz = F cosγ for each force. Keep the signs of the direction cosines, then add the vectors component by component.",
+        title: "Add two spatial forces with different 3D angle descriptions",
+        prompt: "A screw eye is subjected to F1 = 300 N and F2 = 500 N. For F1, use the 60° inclination and 45° plan angle shown in the figure. For F2, the figure gives 60° with +x, 45° with +y and 120° with +z. Express both forces in Cartesian vector form, then find the resultant, its magnitude and its coordinate direction angles.",
+        method: "Use the plan-angle projection and vertical component for F1. Use coordinate direction cosines for F2. Then add the Cartesian components.",
         diagram: "3d-265",
-        figureNote: "Both vectors are specified by their three coordinate direction angles measured from the positive x, y and z axes.",
+        figureNote: "The marked angles describe two different constructions: F1 uses an inclination plus a plan direction, while F2 uses coordinate direction angles. Do not apply the same formula to both forces.",
         steps: [
-          "For F1: F1 = 300(cos120° i + cos45° j + cos60° k) = (−150i + 212.13j + 150k) N.",
-          "For F2: F2 = 500(cos60° i + cos45° j + cos120° k) = (250i + 353.55j − 250k) N.",
-          "Add corresponding components: FR = (−150+250)i + (212.13+353.55)j + (150−250)k = (100i + 565.69j − 100k) N.",
-          "|FR| = √(100² + 565.69² + (−100)²) = 583.10 N.",
-          "αR = cos⁻¹(100/583.10) = 80.1°; βR = cos⁻¹(565.69/583.10) = 14.0°; γR = cos⁻¹(−100/583.10) = 99.9°. The obtuse γR follows from the negative z component."
+          "For F1, its horizontal projection is 300 cos60° = 150 N and its vertical component is 300 sin60° = 259.81 N.",
+          "The plan angle is 45° from +y toward −x: F1x = −150 sin45° = −106.07 N and F1y = 150 cos45° = 106.07 N. Thus F1 = (−106.07i + 106.07j + 259.81k) N.",
+          "For F2, use coordinate direction cosines: F2 = 500(cos60° i + cos45° j + cos120° k) = (250i + 353.55j − 250k) N.",
+          "Add components: FR = F1 + F2 = (143.93i + 459.62j + 9.81k) N.",
+          "|FR| = √(143.93² + 459.62² + 9.81²) = 481.73 N ≈ 482 N.",
+          "The resultant direction angles are α = cos⁻¹(143.93/481.73) = 72.6°, β = cos⁻¹(459.62/481.73) = 17.4°, and γ = cos⁻¹(9.81/481.73) = 88.8°."
         ],
-        answer: "F1 = (−150i + 212.1j + 150k) N; F2 = (250i + 353.6j − 250k) N; FR = (100i + 565.7j − 100k) N; |FR| = 583.1 N; αR = 80.1°, βR = 14.0°, γR = 99.9°"
+        answer: "F1 = (−106i + 106j + 260k) N; F2 = (250i + 354j − 250k) N; FR = (144i + 460j + 9.81k) N; |FR| = 482 N; α = 72.6°, β = 17.4°, γ = 88.8°"
       },
       {
         ref: "Hibbeler 2–74", page: "p. 54",
@@ -450,7 +451,7 @@ function Diagram({ kind, label, id }: { kind: string; label: string; id: string 
         <path d="M145 177 L62 95" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
         <path d="M145 177 L285 98" stroke="#b87922" strokeWidth="4" markerEnd={"url(#"+marker2+")"}/>
         <path d="M145 177 L205 40" stroke="#2c8b75" strokeWidth="3" strokeDasharray="5 4" markerEnd={"url(#"+marker3+")"}/>
-        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="35" y="83">F₁ = 300 N</text><text x="292" y="92">F₂ = 500 N</text><text x="218" y="39">z component</text><text x="260" y="238">F₁: α=120°, β=45°, γ=60°</text><text x="260" y="256">F₂: α=60°, β=45°, γ=120°</text></g>
+        <g fill="#155a70" fontSize="14" fontWeight="700"><text x="35" y="83">F₁ = 300 N</text><text x="292" y="92">F₂ = 500 N</text><text x="218" y="39">z component</text><text x="260" y="238">F₁: 60° inclination · 45° plan</text><text x="260" y="256">F₂: x=60° · y=45° · z=120°</text></g>
       </> : <>
         <path d="M145 177 L55 80" stroke="#176b87" strokeWidth="4" markerEnd={"url(#"+marker+")"}/>
         <path d="M145 177 L270 108" stroke="#b87922" strokeWidth="4" markerEnd={"url(#"+marker2+")"}/>
