@@ -53,7 +53,7 @@ function FigureOneB() {
 
 function FigureTwo() {
   return (
-    <svg viewBox="0 0 900 390" role="img" aria-label="Two-dimensional pin-jointed truss with five bottom joints and three upper joints, vertical and diagonal members, applied loads and supports">
+    <svg viewBox="0 0 900 390" role="img" aria-label="Two-dimensional pin-jointed truss with a pin support at A and a roller support at E, five bottom joints, three upper joints, vertical and diagonal members, and applied loads">
       <defs><marker id="truss-load" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker><marker id="truss-left" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b54b3b"/></marker><marker id="truss-reaction" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#176b87"/></marker></defs>
       <g stroke="#254d75" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d="M100 285 L260 285 L420 285 L580 285 L740 285"/>
@@ -68,7 +68,8 @@ function FigureTwo() {
       <g fill="#a13f32" fontSize="17" fontWeight="700"><text x="222" y="22">10 kN</text><text x="382" y="22">16 kN</text><text x="542" y="22">16 kN</text></g>
       <path d="M675 105 H590" stroke="#b54b3b" strokeWidth="3" fill="none" markerEnd="url(#truss-left)"/><text x="678" y="98" fill="#a13f32" fontSize="17" fontWeight="700">8 kN left</text>
       <g stroke="#254d75" strokeWidth="2.5" fill="#edf3f8"><path d="M100 290 L80 322 H120 Z"/><path d="M740 290 L720 322 H760 Z"/></g>
-      <g stroke="#8799aa" strokeWidth="2"><path d="M65 325 H135 M705 326 H775"/></g>
+      <g stroke="#8799aa" strokeWidth="2"><path d="M65 325 H135 M705 332 H775"/></g>
+      <g stroke="#8799aa" strokeWidth="2" fill="#edf3f8"><circle cx="730" cy="327" r="5"/><circle cx="750" cy="327" r="5"/></g>
       <g stroke="#176b87" strokeWidth="3" fill="none" markerEnd="url(#truss-reaction)"><path d="M100 285 H174"/><path d="M100 285 V224"/><path d="M740 285 V224"/></g>
       <g fill="#176b87" fontSize="14" fontWeight="700"><text x="145" y="270">Aₓ = 8</text><text x="108" y="230">Aᵧ = 22.5</text><text x="750" y="230">Eᵧ = 19.5</text></g>
       <path d="M500 66 V326" stroke="#b54b3b" strokeWidth="3" strokeDasharray="8 6"/>
@@ -91,8 +92,8 @@ function FigureThree() {
       <path d="M250 75 L510 195" stroke="#176b87" strokeWidth="5" fill="none"/>
       <path d="M250 237 L490 360 M250 75 L510 195" stroke="#176b87" strokeWidth="1" strokeDasharray="5 5"/>
       <g fill="#254d75" fontSize="18" fontWeight="700"><text x="265" y="232">A (0,0,3)</text><text x="265" y="68">B (0,0,8)</text><text x="492" y="381">C (4,3,0)</text><text x="518" y="195">D (−3,1,0)</text></g>
-      <g stroke="#b54b3b" strokeWidth="3.5" fill="none" markerEnd="url(#p3-load)"><path d="M420 205 H275"/></g>
-      <text x="342" y="190" fill="#a13f32" fontSize="18" fontWeight="700">40 kN in −y</text>
+      <g stroke="#b54b3b" strokeWidth="3.5" fill="none" markerEnd="url(#p3-load)"><path d="M420 172.5 H275"/></g>
+      <text x="342" y="155" fill="#a13f32" fontSize="18" fontWeight="700">40 kN in −y at z = 5 m</text>
       <g stroke="#b17a21" strokeWidth="2" fill="none"><path d="M220 335 H208 V237 H220"/><path d="M208 237 V75"/><path d="M208 75 V35"/></g>
       <g fill="#916313" fontSize="15" fontWeight="700"><text x="155" y="292">3 m</text><text x="155" y="158">2 m</text><text x="155" y="54">3 m</text><text x="385" y="290">T_AC</text><text x="370" y="125">T_BD</text></g>
       <g fill="#61758a" fontSize="14"><text x="360" y="410">Ground anchors are located by the x-y coordinates shown.</text></g>
