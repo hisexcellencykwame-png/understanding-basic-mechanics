@@ -607,6 +607,19 @@ const lessonDiagrams: Record<string, DiagramDetail> = {
   "Choosing Between the Method of Joints and Sections": { kind: "section", title: "Choose the analysis method to suit the unknowns", caption: "Use joints for a complete member-force schedule; use a section cut when only a few selected member forces are needed." },
   "Truss Stability, Determinacy and Common Structural Forms": { kind: "truss", title: "Triangulation provides geometric stability", caption: "Triangular panels resist changes in shape more effectively than an unbraced pin-jointed rectangle." },
   "Complete Truss Analysis and Engineering Applications": { kind: "section", title: "From global reactions to member forces", caption: "A complete truss solution combines whole-structure equilibrium with joint or section analysis." }
+  "Addition of Forces": { kind: "force-system", title: "Adding vectors head to tail", caption: "Place each vector head-to-tail. The resultant runs from the tail of the first vector to the head of the last." },
+  "Resultant of Several Concurrent Forces": { kind: "force-system", title: "Resultant of concurrent forces", caption: "The component totals define the single resultant through the common point of the force system." },
+  "Addition by Summing Components": { kind: "force-components", title: "Summing signed force components", caption: "Add all horizontal components together and all vertical components together. The two totals define the resultant." },
+  "Varignon's Theorem": { kind: "moment-arm", title: "Moments of force components", caption: "Varignon's theorem states that the moment of a force equals the sum of the moments of its components about the same point." },
+  "Vector Product of Two Vectors": { kind: "space-vector", title: "Cross-product direction", caption: "The cross product is perpendicular to the plane of its two vectors; the right-hand rule determines its direction." },
+  "Introduction to Three-Dimensional Force Systems": { kind: "space-vector", title: "Cartesian axes for a 3D force", caption: "Define mutually perpendicular x, y and z axes, then express the force as three signed components." },
+  "Position Vectors and Coordinate Geometry in 3D": { kind: "space-vector", title: "Position vector between two points", caption: "The vector from A to B is found by subtracting A's coordinates from B's coordinates." },
+  "Forces Along Cables and 3D Members": { kind: "space-vector", title: "A cable force follows the cable direction", caption: "Find the cable's unit vector from its end-point coordinates, then multiply that unit vector by the cable tension." },
+  "Resultant of Several 3D Forces": { kind: "space-vector", title: "Resultant of spatial forces", caption: "Sum the x, y and z components separately to obtain the 3D resultant vector." },
+  "Moment of a 3D Force about a Point": { kind: "space-vector", title: "3D moment vector", caption: "The cross product r × F gives moment components about the x, y and z axes." },
+  "Moment of a Force about a Coordinate Axis": { kind: "space-vector", title: "Projecting moment onto an axis", caption: "The moment about a selected axis is the scalar projection of the moment vector onto that axis." },
+  "Couples and Equivalent Systems in 3D": { kind: "couple", title: "Couple moment in space", caption: "A 3D couple has zero resultant force but a moment vector whose direction follows the right-hand rule." },
+  "Static Determinacy, Stability and Equilibrium Checks": { kind: "beam-fbd", title: "Check restraints and equilibrium equations", caption: "Compare the unknown support reactions with the available independent equilibrium equations, then inspect the geometry for stability." },
 };
 
 function EngineeringDiagram({ kind, title, caption }: DiagramDetail) {
