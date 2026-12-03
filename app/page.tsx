@@ -140,6 +140,22 @@ export default function HomePage() {
 
       <DesignerCredit />
 
+      <aside className="accuracy-notice" role="note" aria-labelledby="accuracy-notice-title">
+        <span className="accuracy-notice-icon" aria-hidden="true">!</span>
+        <div className="accuracy-notice-copy">
+          <span className="accuracy-notice-label">Important academic notice</span>
+          <h2 id="accuracy-notice-title">Please verify information before relying on it</h2>
+          <p>
+            This website is intended to support your learning. Although care is taken to make
+            the explanations, diagrams and worked solutions accurate, errors or omissions may
+            occasionally occur. Always cross-check formulas, assumptions, units and final
+            answers with your prescribed textbooks, lecture notes and lecturer’s guidance.
+            Use this website as a study aid, not as your only academic reference—especially
+            when preparing assignments or examinations.
+          </p>
+        </div>
+      </aside>
+
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">FIRST-YEAR UNIVERSITY ENGINEERING</span>
