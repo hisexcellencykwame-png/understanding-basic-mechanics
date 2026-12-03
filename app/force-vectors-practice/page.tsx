@@ -21,114 +21,89 @@ const sections: { id: string; number: string; title: string; subtitle: string; i
     subtitle: "Five different 2D problems: oblique components, rectangular components, slope-triangle resolution, and a minimum-force condition.",
     items: [
       {
-        ref: "Hibbeler 2–4",
-        page: "p. 29",
-        title: "Resolve a vertical force along two inclined members",
-        prompt: "A 500-N vertical force acts downward at A on the two-member frame. Resolve it into components along the axes of AB and AC. AB is 45° from the vertical; AC is 30° below the horizontal.",
-        method: "Oblique components: express the vertical force as the sum of two components along non-perpendicular member axes.",
-        diagram: "oblique",
-        figureNote: "The member axes meet at A. The force along AB is opposite the assumed A-to-B direction; the AC component follows A-to-C.",
+        ref: "Hibbeler 2–32",
+        page: "p. 40",
+        title: "Find a resultant when one angle is measured from the y-axis",
+        prompt: "Two forces act at a point: F1 = 200 N is 45° to the right of +y, and F2 = 150 N is 30° below +x. Determine the resultant magnitude and its counterclockwise direction from +x.",
+        method: "Resolve each force using the axis from which its angle is actually measured, then add signed x and y components.",
+        diagram: "2d-232",
+        figureNote: "F1 lies in quadrant I and its 45° is measured from +y. F2 lies in quadrant IV and its 30° is measured below +x.",
         steps: [
-          "Choose +x to the right and +y upward. Let P be the signed component along A-to-B, and Q the signed component along A-to-C. The applied force is F = (0i − 500j) N.",
-          "The direction unit vectors are uAB = (cos45°)i + (sin45°)j and uAC = (cos30°)i − (sin30°)j.",
-          "Resolve x: 0 = P cos45° + Q cos30°. Hence P = −(cos30°/cos45°)Q = −1.2247Q.",
-          "Resolve y: −500 = P sin45° − Q sin30°. Substitute P: −500 = −0.8660Q − 0.5000Q = −1.3660Q.",
-          "Q = 500/1.3660 = 366 N. Then P = −1.2247(366) = −448 N. The negative sign means the AB component acts from B toward A."
+          "For F1: F1x = 200 sin45° = 141.42 N and F1y = 200 cos45° = 141.42 N.",
+          "For F2: F2x = 150 cos30° = 129.90 N and F2y = −150 sin30° = −75.00 N.",
+          "Rx = 141.42 + 129.90 = 271.33 N; Ry = 141.42 − 75.00 = 66.42 N.",
+          "R = √(271.33² + 66.42²) = 279.34 N.",
+          "θ = tan⁻¹(66.42/271.33) = 13.76°. Both components are positive, so R lies in quadrant I."
         ],
-        answer: "Component along AB = 448 N, acting from B toward A; component along AC = 366 N, acting from A toward C."
+        answer: "R = 279 N at 13.8° counterclockwise from +x."
       },
       {
-        ref: "Hibbeler 2–10",
-        page: "p. 30",
-        title: "Find the resultant of two forces using rectangular components",
-        prompt: "Two cable forces act at a ring. One is 800 lb at 40° from the positive y-axis toward +x; the other is 500 lb at 35° below the positive x-axis. Determine the resultant magnitude and its counterclockwise direction from +x.",
-        method: "Rectangular components: resolve each force into x and y components, sum the components, and reconstruct the resultant.",
-        diagram: "two-force",
-        figureNote: "The 800-lb angle is measured from +y. The 500-lb force is measured below +x.",
+        ref: "Hibbeler 2–33",
+        page: "p. 40",
+        title: "Find a resultant with one force below the x-axis",
+        prompt: "Two forces act at B. A 400-N force is 30° above +x. An 800-N force points down and right, making 45° with −y. Determine the resultant and measure its direction clockwise from +x.",
+        method: "Resolve both forces into rectangular components, paying particular attention to the quadrant of the 800-N force.",
+        diagram: "2d-233",
+        figureNote: "The 400-N force lies in quadrant I. The 800-N force lies in quadrant IV: positive x and negative y.",
         steps: [
-          "For the 800-lb force, Fx1 = 800 sin40° = 514.2 lb and Fy1 = 800 cos40° = 612.8 lb.",
-          "For the 500-lb force, Fx2 = 500 cos35° = 409.6 lb and Fy2 = −500 sin35° = −286.8 lb.",
-          "Sum x components: Rx = 514.2 + 409.6 = 923.8 lb.",
-          "Sum y components: Ry = 612.8 − 286.8 = 326.0 lb.",
-          "R = √(923.8² + 326.0²) = 979.7 lb. θ = tan⁻¹(326.0/923.8) = 19.4°. Both components are positive, so the resultant is in Quadrant I."
+          "For 400 N: F1x = 400 cos30° = 346.41 N; F1y = 400 sin30° = 200.00 N.",
+          "For 800 N, measured from −y: F2x = 800 sin45° = 565.69 N; F2y = −800 cos45° = −565.69 N.",
+          "Rx = 346.41 + 565.69 = 912.10 N; Ry = 200.00 − 565.69 = −365.69 N.",
+          "R = √(912.10² + (−365.69)²) = 982.67 N.",
+          "R lies in quadrant IV. Its clockwise angle is tan⁻¹(365.69/912.10) = 21.85°."
         ],
-        answer: "R = 980 lb at 19.4° counterclockwise from the positive x-axis."
+        answer: "R = 983 N at 21.8° clockwise from +x."
       },
       {
         ref: "Hibbeler 2–38",
         page: "p. 41",
-        title: "Combine three forces using a direction triangle",
-        prompt: "At a support, F1 = 50 N follows a 3–4–5 direction triangle in the first quadrant; F2 = 80 N is 15° to the left of the negative y-axis; and F3 = 30 N acts along +x. Find the resultant and its direction clockwise from +x.",
-        method: "Mixed component methods: use a 3–4–5 ratio for one force and trigonometry for another.",
-        diagram: "three-force",
-        figureNote: "F1 uses a 3–4–5 triangle; F2 is 15° left of the downward vertical; F3 acts to the right.",
+        title: "Combine a slope triangle, an inclined force, and an axial force",
+        prompt: "At the support, F1 = 50 N follows the 3–4–5 triangle shown, F2 = 80 N is 15° to the left of −y, and F3 = 30 N acts along +x. Express each force in Cartesian form and determine the resultant magnitude and its clockwise angle from +x.",
+        method: "Use direction ratios for F1, trigonometry for F2, and direct components for the axial force F3.",
+        diagram: "2d-238",
+        figureNote: "F1 has positive x and y components. F2 points down-left. F3 lies along +x.",
         steps: [
-          "F1x = (3/5)(50) = 30 N and F1y = (4/5)(50) = 40 N.",
-          "F2x = −80 sin15° = −20.7 N and F2y = −80 cos15° = −77.3 N.",
-          "F3x = 30 N and F3y = 0.",
-          "Rx = 30 − 20.7 + 30 = 39.3 N; Ry = 40 − 77.3 = −37.3 N.",
-          "R = √(39.3² + (−37.3)²) = 54.2 N. The vector is in Quadrant IV, so θ = tan⁻¹(37.3/39.3) = 43.5° clockwise from +x."
+          "F1 = (3/5)(50)i + (4/5)(50)j = (30i + 40j) N.",
+          "For F2: F2x = −80 sin15° = −20.71 N; F2y = −80 cos15° = −77.27 N.",
+          "F3 = 30i N. Therefore Rx = 30 − 20.71 + 30 = 39.29 N; Ry = 40 − 77.27 = −37.27 N.",
+          "R = √(39.29² + (−37.27)²) = 54.16 N.",
+          "The resultant lies in quadrant IV. Its clockwise angle is tan⁻¹(37.27/39.29) = 43.49°."
         ],
-        answer: "R = 54.2 N at 43.5° clockwise from +x."
+        answer: "F1 = (30i + 40j) N; F2 = (−20.7i − 77.3j) N; F3 = 30i N; R = 54.2 N at 43.5° clockwise from +x."
+      },
+      {
+        ref: "Hibbeler 2–43",
+        page: "p. 41",
+        title: "Resolve three concurrent forces and locate the resultant quadrant",
+        prompt: "Three forces act at the support: F1 = 850 N points down and right with a 3–4–5 triangle; F2 = 625 N is 30° left of −y; and F3 = 750 N is 45° left of +y. Determine the resultant magnitude and its counterclockwise direction from +x.",
+        method: "Resolve all three forces into signed x and y components, then use quadrant analysis for the final angle.",
+        diagram: "2d-243",
+        figureNote: "F1 lies in quadrant IV, F2 in quadrant III, and F3 in quadrant II. This is a strictly 2D system.",
+        steps: [
+          "For F1: F1x = (4/5)(850) = +680 N; F1y = −(3/5)(850) = −510 N.",
+          "For F2: F2x = −625 sin30° = −312.50 N; F2y = −625 cos30° = −541.27 N.",
+          "For F3: F3x = −750 sin45° = −530.33 N; F3y = +750 cos45° = +530.33 N.",
+          "Rx = 680 − 312.50 − 530.33 = −162.83 N; Ry = −510 − 541.27 + 530.33 = −520.94 N.",
+          "R = √[(-162.83)² + (-520.94)²] = 545.79 N. Both components are negative, so R is in quadrant III: θ = 180° + tan⁻¹(520.94/162.83) = 252.64°."
+        ],
+        answer: "R = 545.8 N at 252.6° counterclockwise from +x (72.6° below −x)."
       },
       {
         ref: "Hibbeler 2–44",
         page: "p. 41",
-        title: "Use two different slope triangles in one resultant",
-        prompt: "Three forces act at a point: 30 lb to the right, 40 lb up and to the right with a 3–4–5 direction triangle, and 91 lb down and to the right with a 5–12–13 direction triangle. Determine the resultant magnitude and its clockwise direction from +x.",
-        method: "Proportional components: use the direction-triangle ratios directly rather than calculating the angles first.",
-        diagram: "slope-triangles",
-        figureNote: "The 40-lb force uses 3–4–5; the 91-lb force uses 5–12–13 and points downward.",
+        title: "Use two slope triangles without calculating their angles",
+        prompt: "Three forces act at the ring: 30 lb to the right, 40 lb up and right with a 3–4–5 triangle, and 91 lb down and right with a 5–12–13 triangle. Determine the resultant magnitude and its clockwise direction from +x.",
+        method: "Read component ratios directly from each right triangle; no inverse-trigonometric calculation is needed until the final direction.",
+        diagram: "2d-244",
+        figureNote: "The 40-lb force uses 3–4–5. The 91-lb force uses 5–12–13, with its vertical component downward.",
         steps: [
-          "The 30-lb force has components (30, 0) lb.",
-          "For 40 lb, Fx = (3/5)(40) = 24 lb and Fy = (4/5)(40) = 32 lb.",
-          "For 91 lb, Fx = (5/13)(91) = 35 lb and Fy = −(12/13)(91) = −84 lb.",
+          "The 30-lb force is (30i + 0j) lb.",
+          "For 40 lb: Fx = (3/5)(40) = 24 lb; Fy = (4/5)(40) = 32 lb.",
+          "For 91 lb: Fx = (5/13)(91) = 35 lb; Fy = −(12/13)(91) = −84 lb.",
           "Rx = 30 + 24 + 35 = 89 lb; Ry = 32 − 84 = −52 lb.",
-          "R = √(89² + 52²) = 103.1 lb. θ = tan⁻¹(52/89) = 30.3° clockwise from +x."
+          "R = √(89² + 52²) = 103.08 lb. In quadrant IV, θ = tan⁻¹(52/89) = 30.30° clockwise from +x."
         ],
         answer: "R = 103 lb at 30.3° clockwise from +x."
-      },
-      {
-        ref: "Hibbeler 2–31",
-        page: "p. 32",
-        title: "Find the minimum second force for a horizontal resultant",
-        prompt: "Two tugboats pull a vessel. FA = 2 kN at 30° above +x. The second force FB must make the resultant point along +x. Determine the minimum possible magnitude of FB, and the corresponding resultant.",
-        method: "Minimum-vector geometry: the shortest vector that cancels a specified perpendicular component is perpendicular to the required resultant direction.",
-        diagram: "minimum",
-        figureNote: "For the resultant to be horizontal, FB must cancel the upward component of FA. Its shortest possible value is vertical.",
-        steps: [
-          "Resolve FA: FAx = 2 cos30° = 1.732 kN and FAy = 2 sin30° = 1.000 kN upward.",
-          "A horizontal resultant requires ΣFy = 0, so FB must have a downward component of 1.000 kN.",
-          "For a fixed downward component, the smallest force occurs when FB has no horizontal component. Any horizontal component would increase its magnitude.",
-          "Thus FB,min = 1.000 kN vertically downward, corresponding to θ = 90° below +x.",
-          "The resultant is FR = FAx + FBx = 1.732 + 0 = 1.732 kN along +x."
-        ],
-        answer: "FB,min = 1.00 kN vertically downward; FR = 1.73 kN along +x."
-      }
-    ]
-  },
-  {
-    id: "position-vectors",
-    number: "02",
-    title: "Three-dimensional position vectors",
-    subtitle: "Five distinct spatial-geometry problems: coordinate subtraction, rod geometry, position-to-force conversion, and endpoint recovery.",
-    items: [
-      {
-        ref: "Hibbeler F2–19",
-        page: "p. 64",
-        title: "Form a position vector and determine its direction angles",
-        prompt: "Use the coordinate dimensions in the figure. The coordinate changes from A to B are Δx = −6 m, Δy = +6 m, and Δz = +3 m. Form rAB and determine its magnitude and coordinate direction angles.",
-        method: "Head-minus-tail subtraction, followed by the 3D distance formula and direction cosines.",
-        diagram: "position",
-        figureNote: "The vector rAB begins at A and points to B. Its components are read from the three signed coordinate changes.",
-        steps: [
-          "The coordinate changes are Δx = −6 m, Δy = +6 m, and Δz = +3 m.",
-          "Therefore rAB = (−6i + 6j + 3k) m.",
-          "|rAB| = √[(-6)² + 6² + 3²] = √81 = 9 m.",
-          "cosα = −6/9, cosβ = 6/9, and cosγ = 3/9.",
-          "Thus α = 131.8°, β = 48.2°, and γ = 70.5°. The obtuse α follows from the negative x component."
-        ],
-        answer: "rAB = (−6i + 6j + 3k) m; |rAB| = 9.00 m; α = 131.8°, β = 48.2°, γ = 70.5°."
       },
       {
         ref: "Hibbeler F2–20",
