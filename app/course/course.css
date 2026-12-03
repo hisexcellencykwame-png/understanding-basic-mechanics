@@ -107,3 +107,10 @@
 .engineering-diagram svg{display:block;max-width:100%;max-height:310px;margin:0 auto}
 .engineering-diagram figcaption{margin-top:8px;padding-top:10px;border-top:1px solid #e6edf4;color:#596d83;font-size:12px;line-height:1.75}
 @media(max-width:560px){.engineering-diagram{padding:12px 10px}.diagram-heading b{font-size:13px}.engineering-diagram figcaption{font-size:11px}.engineering-diagram svg{max-height:235px}}
+
+.pastpaper-unit-callout{margin-top:18px;padding:14px 17px;background:#f0f6fc;border:1px solid #cfdeed;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.pastpaper-unit-callout div{display:grid;gap:4px}
+.pastpaper-unit-callout b{font:800 13px Manrope;color:#173e65}
+.pastpaper-unit-callout span{font-size:11px;color:#60758c;line-height:1.5}
+.pastpaper-unit-callout a{font-size:11px;font-weight:800;color:#1c5b8d;white-space:nowrap}
+@media(max-width:620px){.pastpaper-unit-callout{align-items:flex-start;flex-direction:column}}
