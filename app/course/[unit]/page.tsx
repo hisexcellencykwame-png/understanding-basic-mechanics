@@ -176,7 +176,7 @@ Object.assign(engineeringConnections, {
 "Couples and Equivalent Systems in 3D": {application:"A machine base can be loaded by forces at several points and by applied torques. Reducing these to a force and moment at one reference point makes support analysis manageable.",miniTask:"Explain why a 3D equivalent system needs both a resultant force vector and a resultant moment vector."}
 });
 
-const units: Record<string, { number: string; title: string; intro: string; lessons: { title: string; explanation: string; formula?: string; example?: string; takeaway: string }[]; practice: string[] }> = {
+const units: Record<string, { number: string; title: string; intro: string; lessons: { title: string; explanation: string; formula?: string; example?: string; takeaway: string }[]; practice: string[]; practiceSolutions?: string[] }> = {
   "unit-1": {
     number: "01", title: "Introduction and Fundamental Concepts",
     intro: "This unit introduces the language and basic ideas used throughout Engineering Statics. Before solving force systems or analysing structures, become comfortable with the quantities, units and principles used to describe physical systems.",
